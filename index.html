@@ -259,6 +259,22 @@
       margin-bottom: 0 !important;
     }
 
+    /* 生徒閲覧モード（?student=1）のUI制限スタイル */
+    body.student-mode .controls-bar {
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 4px 10px;
+    }
+    body.student-mode .group-testing,
+    body.student-mode .admin-only-ctrl,
+    body.student-mode #btn-signage-toggle {
+      display: none !important;
+    }
+    body.student-mode #app-version {
+      cursor: default !important;
+      pointer-events: none;
+    }
+
     #btn-signage-toggle {
       position: absolute;
       top: 14px;
@@ -432,7 +448,6 @@
       outline: none;
       box-sizing: border-box;
     }
-    /* 省エネ時刻欄の時計アイコンを非表示 */
     .sleep-time-input::-webkit-calendar-picker-indicator {
       display: none;
       -webkit-appearance: none;
@@ -1908,8 +1923,8 @@
             <button id="btn-grade-all" class="btn-clickable" onclick="setGrade('all')">全学年</button>
           </div>
 
-          <span class="plain-label" style="margin-left: 2px;">日課:</span>
-          <div class="btn-segmented-wrap">
+          <span class="plain-label admin-only-ctrl" style="margin-left: 2px;">日課:</span>
+          <div class="btn-segmented-wrap admin-only-ctrl">
             <button id="btn-auto" class="btn-clickable active" onclick="setSchedule('auto')">自動判別</button>
             <button id="btn-normal" class="btn-clickable" onclick="setSchedule('normal')">50分</button>
             <button id="btn-short" class="btn-clickable" onclick="setSchedule('short')">45分</button>
@@ -1920,20 +1935,20 @@
 
         <div class="ctrl-group-box group-settings">
           <button id="btn-fullscreen" class="ctrl-btn btn-clickable" onclick="toggleFullScreen()">🖥️ 全画面</button>
-          <button id="btn-lock" class="ctrl-btn btn-clickable" onclick="toggleSignageMode()" style="color: #38bdf8; border-color: #0284c7;" title="操作バーを隠してサイネージ表示に固定 (Ctrl+H)">🔒 固定</button>
+          <button id="btn-lock" class="ctrl-btn btn-clickable admin-only-ctrl" onclick="toggleSignageMode()" style="color: #38bdf8; border-color: #0284c7;" title="操作バーを隠してサイネージ表示に固定 (Ctrl+H)">🔒 固定</button>
           <span class="plain-label">テーマ:</span>
           <button id="btn-theme" class="ctrl-btn btn-clickable" onclick="toggleTheme()" title="テーマカラーを切り替え">🎨 名鉄標準</button>
 
-          <span class="plain-label" style="margin-left: 2px;">省エネ:</span>
-          <div class="time-stepper-wrap sleep-stepper" title="省エネ開始時刻（▲で10分戻る / ▼で10分進む）">
+          <span class="plain-label admin-only-ctrl" style="margin-left: 2px;">省エネ:</span>
+          <div class="time-stepper-wrap sleep-stepper admin-only-ctrl" title="省エネ開始時刻（▲で10分戻る / ▼で10分進む）">
             <input type="time" id="input-sleep-start" class="sleep-time-input" value="18:00" onchange="onSleepTimeSettingsChange()">
             <div class="time-stepper-btns">
               <button type="button" class="time-step-btn" onclick="stepSleepTime('input-sleep-start', -10)" title="10分戻す">▲</button>
               <button type="button" class="time-step-btn" onclick="stepSleepTime('input-sleep-start', 10)" title="10分進める">▼</button>
             </div>
           </div>
-          <span class="plain-label">〜</span>
-          <div class="time-stepper-wrap sleep-stepper" title="省エネ解除時刻（▲で10分戻る / ▼で10分進む）">
+          <span class="plain-label admin-only-ctrl">〜</span>
+          <div class="time-stepper-wrap sleep-stepper admin-only-ctrl" title="省エネ解除時刻（▲で10分戻る / ▼で10分進む）">
             <input type="time" id="input-sleep-end" class="sleep-time-input" value="07:00" onchange="onSleepTimeSettingsChange()">
             <div class="time-stepper-btns">
               <button type="button" class="time-step-btn" onclick="stepSleepTime('input-sleep-end', -10)" title="10分戻す">▲</button>
@@ -2281,19 +2296,23 @@
     const paramLock = urlParams.get('lock');
     const paramSound = urlParams.get('sound');
     const paramSchedule = urlParams.get('schedule');
+    const paramStudent = urlParams.get('student') || urlParams.get('readonly');
+
+    const isStudentMode = (paramStudent !== null) &&
+      (paramStudent === '1' || paramStudent.toLowerCase() === 'true' || paramStudent.toLowerCase() === 'on');
 
     let currentGrade = paramGrade || localStorage.getItem('timetable_grade') || '1';
-    let userSelectedSchedule = paramSchedule || localStorage.getItem('timetable_schedule') || 'auto';
+    let userSelectedSchedule = isStudentMode ? 'auto' : (paramSchedule || localStorage.getItem('timetable_schedule') || 'auto');
     let atsumiDisplayMode = (paramAtsumi === 'always' || paramAtsumi === 'auto')
       ? paramAtsumi
       : (localStorage.getItem('timetable_atsumi_mode') || 'auto');
     let currentTheme = paramTheme || localStorage.getItem('timetable_theme') || 'normal';
     let isSoundEnabled = (paramSound !== null)
       ? (paramSound === '1' || paramSound.toLowerCase() === 'true' || paramSound.toLowerCase() === 'on')
-      : (localStorage.getItem('timetable_sound') !== 'false');
+      : (isStudentMode ? false : (localStorage.getItem('timetable_sound') !== 'false'));
     let isSignageLocked = (paramLock !== null)
       ? (paramLock === '1' || paramLock.toLowerCase() === 'true' || paramLock.toLowerCase() === 'on')
-      : (localStorage.getItem('timetable_signage_locked') === 'true');
+      : (isStudentMode ? false : (localStorage.getItem('timetable_signage_locked') === 'true'));
 
     let userDismissalOffsetMin = parseInt(localStorage.getItem('timetable_dismissal_offset'), 10);
     if (isNaN(userDismissalOffsetMin) || userDismissalOffsetMin < 0) userDismissalOffsetMin = 5;
@@ -2310,7 +2329,7 @@
     const onDemandAudioCache = {};
     const onDemandPendingPromises = {};
 
-    // ▼ ブラウザ内永続キャッシュ（IndexedDB）ヘルパー（リロード後も音声データを即座に復元）
+    // ▼ ブラウザ内永続キャッシュ（IndexedDB）ヘルパー
     const AUDIO_IDB_NAME = 'jishukan_timetable_audio_cache_v1';
     const AUDIO_IDB_STORE = 'audio_blobs';
     let audioIdbPromise = null;
@@ -2378,7 +2397,6 @@
       }
 
       const promise = (async () => {
-        // 1. まずブラウザ内永続キャッシュ（IndexedDB）を確認（Hitすれば通信0秒で即復帰）
         const cachedDataUrl = await getAudioFromIdb(fileId);
         if (cachedDataUrl) {
           onDemandAudioCache[fileId] = cachedDataUrl;
@@ -2386,7 +2404,6 @@
           return cachedDataUrl;
         }
 
-        // 2. 未キャッシュの場合のみGASへオンデマンド取得リクエスト
         return await new Promise((resolve, reject) => {
           const cbName = `_odAudioCb_${fileId.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
           const script = document.createElement('script');
@@ -2485,7 +2502,6 @@
         const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
         const tDay = todayCfg.timetableDay || dayNames[workingDate.getDay()];
 
-        // 1. 現在時刻から「これから鳴る直近のコマ」を先に並べ、終了済みコマを後ろに回す
         const baseList = (schedType === 'short') ? scheduleShort : scheduleNormal;
         const upcomingPeriods = [];
         const pastPeriods = [];
@@ -2497,17 +2513,14 @@
         });
         const orderedPeriods = [...upcomingPeriods, ...pastPeriods];
 
-        // 2. 優先度順に候補リストを構築（直近コマ → 残りコマ → 1限前テスト用 → 自考自成 → 下校音楽 → 動画配信音声）
         const orderedCandidateNames = [];
         orderedPeriods.forEach(p => {
           orderedCandidateNames.push(...buildCandidatesForPeriod(p, workingDate));
         });
-        // テストボタン（🔔音 / 1限前）用の1限チャイムも上位確保
         orderedCandidateNames.push(...buildCandidatesForPeriod("1限", workingDate));
         orderedCandidateNames.push(...expandAudioBaseNames(['自考自成タイム', '自考自成', 'jiko']));
         orderedCandidateNames.push(...expandAudioBaseNames(['gekou', '下校']));
 
-        // 本日の動画配信シートに設定された音声ファイルも先読み対象に追加
         if (Array.isArray(cachedTimetableData.videoSchedules)) {
           const curY = workingDate.getFullYear();
           const curM = workingDate.getMonth() + 1;
@@ -2521,7 +2534,6 @@
           });
         }
 
-        // ドライブ上に存在するfileIdを優先順位を保ったまま重複排除
         const fileIdsToPreload = [];
         const seenIds = new Set();
         [...new Set(orderedCandidateNames)].forEach(name => {
@@ -2535,13 +2547,11 @@
           }
         });
 
-        // 3. 最優先の1曲（直近で鳴るチャイム）は単独で即座に取得完了させる
         if (fileIdsToPreload.length > 0 && isSoundEnabled) {
           const firstItem = fileIdsToPreload.shift();
           try { await fetchOnDemandAudioDataUrl(firstItem.id); } catch (e) {}
         }
 
-        // 4. 残りの曲は 3並列ワーカーで高速ダウンロード（所要時間を約1/3に短縮）
         const CONCURRENCY = 3;
         let cursor = 0;
         async function worker() {
@@ -2676,6 +2686,7 @@
     }
 
     function stepDismissalNum(inputId, delta) {
+      if (isStudentMode) return;
       const el = document.getElementById(inputId);
       if (!el) return;
       const minVal = parseInt(el.min, 10);
@@ -2690,6 +2701,7 @@
     }
 
     function stepSleepTime(inputId, deltaMin) {
+      if (isStudentMode) return;
       const el = document.getElementById(inputId);
       if (!el) return;
       let hh = 18, mm = 0;
@@ -2709,6 +2721,7 @@
     }
 
     function onDismissalSettingsChange() {
+      if (isStudentMode) return;
       const offsetInput = document.getElementById('input-dismissal-offset');
       const durationInput = document.getElementById('input-dismissal-duration');
       if (offsetInput) {
@@ -2728,6 +2741,7 @@
     }
 
     function onSleepTimeSettingsChange() {
+      if (isStudentMode) return;
       const sInput = document.getElementById('input-sleep-start');
       const eInput = document.getElementById('input-sleep-end');
       if (sInput && sInput.value) {
@@ -2837,8 +2851,17 @@
     }
 
     function initSavedSettings() {
+      if (isStudentMode) {
+        document.body.classList.add('student-mode');
+        const banner = document.getElementById('audio-unlock-banner');
+        if (banner && !isSoundEnabled) banner.style.display = 'none';
+      }
+
       const verElem = document.getElementById('app-version');
-      if (verElem) verElem.textContent = APP_VERSION;
+      if (verElem) {
+        verElem.textContent = APP_VERSION;
+        if (isStudentMode) verElem.removeAttribute('title');
+      }
       document.title = `時習館附属中学校 授業案内 ${APP_VERSION}`;
 
       const offsetInput = document.getElementById('input-dismissal-offset');
@@ -2928,6 +2951,7 @@
     }
 
     function toggleSignageMode() {
+      if (isStudentMode) return;
       isSignageLocked = !isSignageLocked;
       localStorage.setItem('timetable_signage_locked', isSignageLocked);
       applySignageMode();
@@ -2945,7 +2969,7 @@
         if (isSignageLocked) {
           controls.classList.add('signage-locked');
           document.body.classList.add('signage-mode');
-          if (toggleBtn) toggleBtn.style.display = 'block';
+          if (toggleBtn) toggleBtn.style.display = isStudentMode ? 'none' : 'block';
         } else {
           controls.classList.remove('signage-locked');
           document.body.classList.remove('signage-mode');
@@ -2957,7 +2981,7 @@
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
         e.preventDefault();
-        toggleSignageMode();
+        if (!isStudentMode) toggleSignageMode();
       }
       if (e.key === 'Escape' || e.key === 'Esc') {
         stopVideoPlayback(true);
@@ -3086,6 +3110,7 @@
     }
 
     function toggleSound() {
+      if (isStudentMode) return;
       isSoundEnabled = !isSoundEnabled;
       localStorage.setItem('timetable_sound', isSoundEnabled);
       const btn = document.getElementById('btn-sound');
@@ -3250,6 +3275,7 @@
     }
 
     function testPlayAudioChime() {
+      if (isStudentMode) return;
       unlockAudioManual();
       alert("チャイム音声を再生します（OKを押してください）");
       playAlertChime("1限");
@@ -3368,6 +3394,7 @@
     }
 
     function testDismissalCountdown() {
+      if (isStudentMode) return;
       unlockAudioManual();
       const now = new Date();
       let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -3466,8 +3493,9 @@
     }
 
     function setSchedule(type, shouldUpdate = true) {
+      if (isStudentMode) type = 'auto';
       userSelectedSchedule = type;
-      localStorage.setItem('timetable_schedule', type);
+      if (!isStudentMode) localStorage.setItem('timetable_schedule', type);
 
       ['auto', 'normal', 'short', 'special', 'event'].forEach(t => {
         const btn = document.getElementById(`btn-${t}`);
@@ -3490,7 +3518,6 @@
       const k = String(rawKey).trim();
       if (!k) return false;
 
-      // 1. ISO形式（UTC時刻付き）は日本時間（JST）として月日を照合
       if (k.includes('T') && (k.endsWith('Z') || /[+-]\d{2}:?\d{2}$/.test(k))) {
         const parsed = new Date(k);
         if (!isNaN(parsed.getTime())) {
@@ -3501,7 +3528,6 @@
         }
       }
 
-      // 2. スプレッドシート日付シリアル値（例: 46339）対応
       if (/^\d{5}(\.\d+)?$/.test(k)) {
         const serial = Math.floor(Number(k));
         if (serial >= 40000 && serial <= 65000) {
@@ -3513,7 +3539,6 @@
         }
       }
 
-      // 3. 数値配列抽出による照合（M/D, M-D, YYYY/M/D, YYYY-M-D, M月D日 等）
       const nums = k.match(/\d+/g);
       if (!nums) return false;
       if (nums.length === 2) {
@@ -3537,7 +3562,6 @@
       const mPad = String(m).padStart(2, '0');
       const dPad = String(d).padStart(2, '0');
 
-      // 配列形式の場合（[{ 日付: "11/13", ... }, ...]）
       if (Array.isArray(cal)) {
         for (let i = 0; i < cal.length; i++) {
           const row = cal[i];
@@ -3550,7 +3574,6 @@
         return null;
       }
 
-      // 連想配列（オブジェクト）形式の場合
       let c = cal[`${m}-${d}`] ||
               cal[`${mPad}-${dPad}`] ||
               cal[`${y}-${mPad}-${dPad}`] ||
@@ -3601,7 +3624,6 @@
       if (c) {
         config._matchedRow = true;
 
-        // C列: 登校区分（英語キー・日本語ヘッダー両対応）
         let rawStatus = String(c.status || getFlexibleValue(c, "登校区分") || getFlexibleValue(c, "status") || "").trim();
         if (rawStatus !== "") {
           const sLower = rawStatus.toLowerCase();
@@ -3616,7 +3638,6 @@
           config.isHoliday = isDefaultWeekend;
         }
 
-        // D列: 日課設定（英語キー・日本語ヘッダー両対応）
         let rawSchedule = normalize(String(c.schedule || getFlexibleValue(c, "日課設定") || getFlexibleValue(c, "日課") || getFlexibleValue(c, "schedule") || "")).toLowerCase();
         if (rawSchedule.includes("short") || rawSchedule.includes("45")) {
           config.scheduleType = "short";
@@ -3628,26 +3649,21 @@
           config.scheduleType = "normal";
         }
 
-        // F列: 行事日課トリガー（入力されているときに行事日課を取り入れる）
         let rawEventTrigger = String(c.eventSchedule || c.eventTitle || getFlexibleValue(c, "行事日課") || getFlexibleValue(c, "eventschedule") || getFlexibleValue(c, "eventtitle") || "").trim();
         if (rawEventTrigger !== "" && rawEventTrigger !== "なし" && rawEventTrigger !== "無" && rawEventTrigger !== "-") {
           config.eventTitle = rawEventTrigger;
           config.hasEvent = true;
         }
 
-        // E列: 時間割（振替曜日）
         const rawTargetDay = String(c.targetDay || getFlexibleValue(c, "時間割") || getFlexibleValue(c, "targetday") || "").trim();
         if (rawTargetDay) config.timetableDay = rawTargetDay;
 
-        // G列: 行事・連絡（テロップ）
         const rawEventNotice = String(c.eventNotice || getFlexibleValue(c, "行事・連絡") || getFlexibleValue(c, "行事連絡") || getFlexibleValue(c, "連絡") || getFlexibleValue(c, "eventnotice") || "").trim();
         if (rawEventNotice) config.eventNotice = rawEventNotice;
 
-        // H列: 自考自成タイム
         const rawJiko = String(c.jikoStatus || getFlexibleValue(c, "自考自成") || getFlexibleValue(c, "jikostatus") || "").trim();
         if (rawJiko) config.jikoStatus = rawJiko;
 
-        // I列: 下校放送
         const rawGekou = (c.gekouStatus !== undefined && c.gekouStatus !== null && c.gekouStatus !== "")
           ? String(c.gekouStatus).trim()
           : getFlexibleValue(c, "下校放送") || getFlexibleValue(c, "gekoustatus");
@@ -3699,6 +3715,7 @@
     }
 
     function showDiagnostics() {
+      if (isStudentMode) return;
       const now = getWorkingDate();
       const nextDate = getNextSchoolDate(now);
       const todayRow = findCalendarRowForDate(now);
@@ -3774,6 +3791,7 @@
     }
 
     function testNextSchoolDayFirstPeriod() {
+      if (isStudentMode) return;
       unlockAudioManual();
       const now = new Date();
       let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -3801,6 +3819,7 @@
     }
 
     function formatDateWithDay(elem) {
+      if (isStudentMode) return;
       const val = elem.value; if (!val) return;
       let dateVal = val.includes('(') ? val.split(' ')[0].replace(/\//g, '-') : val;
       const d = new Date(dateVal); if (isNaN(d.getTime())) return;
@@ -3811,6 +3830,7 @@
     }
 
     function stepSimulatedTime(deltaMin) {
+      if (isStudentMode) return;
       const timeInput = document.getElementById('sim-time');
       const dateInput = document.getElementById('sim-date');
       if (!timeInput) return;
@@ -3847,6 +3867,7 @@
     }
 
     function updateSimulatedDateTime() {
+      if (isStudentMode) return;
       const dateVal = document.getElementById('sim-date').value;
       const timeVal = document.getElementById('sim-time').value;
       if (dateVal) {
@@ -3866,6 +3887,7 @@
     }
 
     function resetToToday() {
+      if (isStudentMode) return;
       simulatedDateObj = null; simBaseRealTime = null;
       const input = document.getElementById('sim-date');
       input.type = 'text'; input.value = "";
@@ -3879,7 +3901,9 @@
     }
 
     function getWorkingDate() {
-      if (simulatedDateObj && simBaseRealTime) return new Date(simulatedDateObj.getTime() + (Date.now() - simBaseRealTime));
+      if (!isStudentMode && simulatedDateObj && simBaseRealTime) {
+        return new Date(simulatedDateObj.getTime() + (Date.now() - simBaseRealTime));
+      }
       return new Date();
     }
 
@@ -4118,7 +4142,6 @@
       return String(text).replace(/[0-9]/g, s => String.fromCharCode(s.charCodeAt(0) + 0xFEE0));
     }
 
-    // チームデータ(A, B, C)に基づいて、表示モード（全体、1組・2組、チームA/B/C）を厳密に判定
     function checkDisplayMode(classData, isEvent = false) {
       if (isEvent) return 'all';
       if (!classData || !classData.A) return 'normal';
@@ -4138,22 +4161,10 @@
       const hasB = (normalize(subjB) !== '' && normalize(subjB) !== '---');
       const hasC = (normalize(subjC) !== '' && normalize(subjC) !== '---');
 
-      // ルール1: B・Cともに空欄の場合は「全体」表示
-      if (!hasB && !hasC) {
-        return 'all';
-      }
+      if (!hasB && !hasC) return 'all';
+      if (hasB && !hasC) return 'class';
+      if (hasA && hasB && hasC) return 'normal';
 
-      // ルール2: Bには入力があり、Cのみ空欄の場合は「1組・2組」表示
-      if (hasB && !hasC) {
-        return 'class';
-      }
-
-      // ルール3: A・B・Cすべて入っている場合は「チームA/B/C」表示
-      if (hasA && hasB && hasC) {
-        return 'normal';
-      }
-
-      // フォールバック（キーワードによる判定）
       if (normA.includes("学活") || normA.includes("学級活動") || normA.includes("道徳") || normA.includes("総合") || normA.includes("ST") || normA.includes("ｓｔ")) {
         return 'class';
       }
@@ -4452,6 +4463,7 @@
     }
 
     function testPlayVideoPrompt() {
+      if (isStudentMode) return;
       const src = prompt("テスト再生する動画・音声のURLまたはファイル名を入力してください:\n例:\n・動画: School life.mp4（ドライブ内も自動認識）または YouTube URL\n・音声: gekou.m4a (または gekou.mp3)", "gekou.m4a");
       if (src) {
         startVideoPlayback({
@@ -4461,7 +4473,6 @@
       }
     }
 
-    // 柔軟なキー名から値を取得するヘルパー
     function getRowField(row, ...keys) {
       if (!row) return '';
       for (let k in row) {
@@ -4488,9 +4499,7 @@
     }
 
     function checkVideoSchedules(now, currentTotalMin, remainingSchedule) {
-      // 1. 現在再生中の動画・音声がある場合、終了条件をチェック（ただし新規開始スケジュールは後から上書き可能）
       if (currentActiveVideo) {
-        // E列「終了時刻」が明示的に指定されている場合はその時刻で停止
         if (currentActiveVideo.endTime) {
           const endMin = parseTimeToMinutes(currentActiveVideo.endTime);
           if (endMin !== null && currentTotalMin >= endMin) {
@@ -4498,8 +4507,6 @@
             stopVideoPlayback();
           }
         }
-        // 動画（音声以外の映像メディア）の場合は、再生開始後に始まった「次のコマ」が来たら停止
-        // ※音声ファイル（E列空欄）はコマ切り替わりでは強制停止せず、曲の終わりまで自然に再生する
         if (currentActiveVideo && !currentActiveVideo.isAudio && remainingSchedule && remainingSchedule.length > 0) {
           const startedMin = (typeof currentActiveVideo.startedAtTotalMin === 'number') ? currentActiveVideo.startedAtTotalMin : currentTotalMin;
           const futurePeriod = remainingSchedule.find(p => {
@@ -4524,7 +4531,6 @@
       const curHour = now.getHours();
       const curMin = now.getMinutes();
 
-      // 2. スケジュール表を走査し、現在時刻に該当する新規アイテムがあれば再生開始（前の再生が残っていても後勝ちで切り替え）
       cachedTimetableData.videoSchedules.forEach((item, rowIdx) => {
         const rawDate = getRowField(item, "日付", "date");
         const rawTime = getRowField(item, "開始時刻", "時刻", "time");
@@ -4534,7 +4540,6 @@
 
         if (!rawDate || !rawTime || !rawSrc) return;
 
-        // 日付の一致判定
         let isDateMatch = false;
         const dateNums = String(rawDate).match(/\d+/g);
         if (dateNums) {
@@ -4563,7 +4568,6 @@
 
         if (!isDateMatch) return;
 
-        // 時刻の一致判定
         let isTimeMatch = false;
         const timeNums = String(rawTime).match(/\d+/g);
         if (timeNums && timeNums.length >= 2) {
@@ -4574,11 +4578,9 @@
 
         if (!isTimeMatch) return;
 
-        // 学年マッチ判定
         const targetGrade = rawGrade || "全学年";
         if (!matchesGradeForVideo(targetGrade, currentGrade)) return;
 
-        // 同一日付・同一時刻・同一行の二重再生防止（別の行・時刻なら前の再生を止めて上書き再生）
         const videoKey = `${curY}-${curM}-${curD}_${rawTime}_${rawSrc}_${rowIdx}`;
         if (playedVideoKeys[videoKey]) return;
 
@@ -4758,7 +4760,6 @@
       const upper = teamLetter.toUpperCase();
       const lower = teamLetter.toLowerCase();
 
-      // 1. ネストオブジェクト形式 (row.A = { subject, room, teacher } 等)
       const nested = row[upper] || row[lower] || row[`team${upper}`] || row[`Team${upper}`];
       if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
         const subj = String(nested.subject || nested.lesson || nested.class || nested.name || getFlexibleValue(nested, "授業") || getFlexibleValue(nested, "科目") || "").trim();
@@ -4771,7 +4772,6 @@
         };
       }
 
-      // 2. フラット英語キー & 日本語ヘッダー両対応
       const subj = String(
         row[`subject${upper}`] || row[`${lower}Subject`] || row[`subject_${lower}`] ||
         row[`lesson${upper}`] || row[`${lower}Lesson`] || row[`class${upper}`] ||
@@ -4821,7 +4821,6 @@
         cachedTimetableData["行事日課"]
       )) || [];
 
-      // 学年フィルタ（行事は全学年共通も含む）
       const gradeMatchedEvents = rawEvents.filter(ev => {
         const t = normalize(ev.target || getFlexibleValue(ev, "対象") || "").toLowerCase();
         if (!t || t.includes("全") || t.includes("all")) return true;
@@ -4829,7 +4828,6 @@
         return false;
       });
 
-      // カレンダーF列（行事日課）に行事名（例：「秋祭」）が指定されている場合、一致する行事を優先抽出
       let matchedEvents = gradeMatchedEvents;
       const cleanEventTitle = normalize(eventTitle || "").toLowerCase();
       const genericTriggers = ["", "あり", "有", "〇", "○", "true", "on", "行事", "行事日課"];
@@ -5201,7 +5199,7 @@
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
         if (dispDateElem) {
-          dispDateElem.textContent = `最終下校案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日)${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+          dispDateElem.textContent = `最終下校案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日)${autoLabel}${(!isStudentMode && simulatedDateObj) ? " [テスト]" : ""}`;
         }
         if (dispSubElem) {
           dispSubElem.textContent = "Final Dismissal Countdown Announcement";
@@ -5266,7 +5264,7 @@
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
         if (dispDateElem) {
-          dispDateElem.textContent = `次回登校日の授業案内【${gradeTitlePrefix}】 (${nextDate.getMonth()+1}月${nextDate.getDate()}日 ${nextDayStr}曜日${furikaeLabel})${nextAutoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+          dispDateElem.textContent = `次回登校日の授業案内【${gradeTitlePrefix}】 (${nextDate.getMonth()+1}月${nextDate.getDate()}日 ${nextDayStr}曜日${furikaeLabel})${nextAutoLabel}${(!isStudentMode && simulatedDateObj) ? " [テスト]" : ""}`;
         }
         if (dispSubElem) dispSubElem.textContent = `Next School Day Lesson Information (${nextDate.toLocaleString('en-US', { month: 'short' })} ${nextDate.getDate()}, ${nextDayEnStr})`;
 
@@ -5414,7 +5412,7 @@
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
         if (dispDateElem) {
-          dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+          dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${(!isStudentMode && simulatedDateObj) ? " [テスト]" : ""}`;
         }
         if (dispSubElem) dispSubElem.textContent = `Jishukan J.H.S. Lesson Information (${now.toLocaleString('en-US', { month: 'short' })} ${now.getDate()}, ${dayEnStr})`;
 
@@ -5578,7 +5576,7 @@
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
         if (dispDateElem) {
-          dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+          dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${(!isStudentMode && simulatedDateObj) ? " [テスト]" : ""}`;
         }
         if (dispSubElem) dispSubElem.textContent = `Jishukan J.H.S. Lesson Information (${now.toLocaleString('en-US', { month: 'short' })} ${now.getDate()}, ${dayEnStr})`;
 
