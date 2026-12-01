@@ -3,6 +3,7 @@
   <title>時習館附属中学校 授業案内 Ver.10.0</title>
   <style>
     :root {
+      /* 名鉄LCDスタイル（デフォルト） */
       --meitetsu-blue-top: #155bc7;
       --meitetsu-blue-mid: #0d43a6;
       --meitetsu-blue-bot: #082d75;
@@ -12,34 +13,44 @@
       --header-border-bottom: 2px solid #001a4d;
       --header-box-bg: rgba(0, 0, 0, 0.28);
       --header-box-border: 1.5px solid rgba(255, 255, 255, 0.45);
+      
       --label-bar-bg: #d2d6de;
       --label-bar-border: #808694;
       --label-bar-text: #050811;
+      
       --board-bg: #090a10;
       --row-bg: #000000;
       --row-border: #222736;
+      
       --text-white: #FFFFFF;
       --text-yellow: #FFEE00;
-      --type-running-bg: #e60012;
+      
+      /* 種別カラー */
+      --type-running-bg: #e60012;     /* 進行中（名鉄特急風・赤） */
       --type-running-text: #FFFFFF;
-      --type-next-bg: #0092d6;
+      --type-next-bg: #0092d6;        /* 開始前（名鉄急行風・青） */
       --type-next-text: #FFFFFF;
-      --type-warn-bg: #FFFFFF;
+      --type-warn-bg: #FFFFFF;        /* まもなく（白地赤枠） */
       --type-warn-text: #e60012;
       --type-warn-border: #e60012;
-      --type-sched-bg: rgba(255, 255, 255, 0.05);
+      --type-sched-bg: rgba(255, 255, 255, 0.05); /* 予定 */
       --type-sched-text: #9ab0d4;
       --type-sched-border: rgba(255, 255, 255, 0.22);
+      
+      /* 教室・担当プレート色 */
       --room-border-color: #00e575;
       --room-text-color: #85ffb8;
       --teacher-border-color: #ffffff;
       --teacher-text-color: #ffffff;
       --cars-plate-frame-bg: rgba(255, 255, 255, 0.06);
       --progress-bar-color: linear-gradient(90deg, #00f0ff, #00ff88);
+
+      /* 動的ジャストフィット用変数 */
       --single-period-height: 263.6px;
       --ag-card-height: 387px;
       --ag-card-preview-height: 250px;
     }
+
     body.theme-airport {
       --meitetsu-blue-top: #0a256a;
       --meitetsu-blue-mid: #06184a;
@@ -60,6 +71,7 @@
       --room-text-color: #a3ff70;
     }
     body.theme-airport .sub-en { color: #d0e4ff; }
+
     body.theme-jr-zairaisen {
       --header-bg: #FFFFFF;
       --header-text-main: #000000;
@@ -98,6 +110,7 @@
     body.theme-jr-zairaisen .env-weather-item { color: #0f172a; }
     body.theme-jr-zairaisen .env-temp-text { color: #ea580c; }
     body.theme-jr-zairaisen .sub-en { color: #94a3b8; }
+
     body.theme-shinkansen {
       --header-bg: linear-gradient(180deg, #0284c7 0%, #0369a1 50%, #075985 100%);
       --header-text-main: #FFFFFF;
@@ -130,6 +143,7 @@
       --progress-bar-color: linear-gradient(90deg, #dc2626, #facc15);
     }
     body.theme-shinkansen .sub-en { color: #94a3b8; }
+
     body.theme-school {
       --meitetsu-blue-top: #6b0f1a;
       --meitetsu-blue-mid: #4c0710;
@@ -163,104 +177,638 @@
       --progress-bar-color: linear-gradient(90deg, #b91c1c, #fbbf24);
     }
     body.theme-school .sub-en { color: #fde68a; }
+
     * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; padding: 0; background-color: #050608; overflow: hidden; }
-    body { user-select: none; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
-    #board-outer { position: relative; width: 100%; height: 100%; overflow: hidden; }
-    #board-wrapper { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; display: flex; flex-direction: column; flex-shrink: 0; padding: 8px 14px; box-sizing: border-box; }
-    #audio-unlock-banner {
-      position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 10000;
-      background: linear-gradient(135deg, #e60012 0%, #b8000e 100%); color: #FFFFFF;
-      border: 2px solid #ff9999; border-radius: 30px; padding: 8px 26px; font-size: 17px; font-weight: 900;
-      cursor: pointer; display: flex; align-items: center; gap: 12px;
-      box-shadow: 0 4px 18px rgba(230, 0, 18, 0.7); animation: pulse-unlock 1.2s infinite alternate; letter-spacing: 1px;
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #050608;
+      overflow: hidden;
     }
-    @keyframes pulse-unlock { 0% { transform: translateX(-50%) scale(0.97); } 100% { transform: translateX(-50%) scale(1.03); } }
-    .controls-bar { flex-shrink: 0; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; background-color: #0b0e17; padding: 3px 5px; border-radius: 8px; border: 1.5px solid #1f2738; white-space: nowrap; overflow: hidden; gap: 3px; width: 100%; }
-    .controls-bar.signage-locked { display: none !important; margin-bottom: 0 !important; }
-    #btn-signage-toggle { position: absolute; top: 14px; right: 24px; z-index: 5000; background: rgba(15, 23, 42, 0.75); border: 1px solid #475569; color: #94a3b8; border-radius: 20px; padding: 4px 12px; font-size: 13px; font-weight: 700; cursor: pointer; opacity: 0.25; transition: all 0.2s; }
-    #btn-signage-toggle:hover { opacity: 1; background: #1e293b; color: #38bdf8; border-color: #38bdf8; }
-    .ctrl-group-box { display: flex; align-items: center; gap: 3px; padding: 2px 4px; border-radius: 6px; box-sizing: border-box; flex-shrink: 0; }
-    .group-operation { background: rgba(13, 56, 128, 0.25); border: 1.5px solid #1d4ed8; box-shadow: inset 0 0 6px rgba(29, 78, 216, 0.2); }
-    .group-settings { background: rgba(30, 41, 59, 0.5); border: 1.5px solid #475569; }
-    .group-testing { background: rgba(120, 53, 15, 0.25); border: 1.5px solid #b45309; box-shadow: inset 0 0 6px rgba(180, 83, 9, 0.2); }
-    .plain-label { font-size: 11.5px; font-weight: 800; color: #94a3b8; letter-spacing: 0.5px; cursor: default; user-select: none; white-space: nowrap; padding: 0 1px; display: inline-flex; align-items: center; gap: 2px; }
-    .btn-clickable { cursor: pointer; user-select: none; transition: all 0.15s ease-out; outline: none; box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.4); }
-    .btn-clickable:hover { filter: brightness(1.22); transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6); }
-    .btn-clickable:active { transform: translateY(1px); filter: brightness(0.95); box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.4); }
-    .btn-segmented-wrap { display: inline-flex; background: rgba(0, 0, 0, 0.45); border-radius: 5px; padding: 1.5px; border: 1px solid rgba(255, 255, 255, 0.12); gap: 1.5px; }
-    .btn-segmented-wrap button { border: 1px solid transparent !important; background: transparent; color: #94a3b8; padding: 2px 5px; font-size: 11px; border-radius: 3px; font-weight: 700; white-space: nowrap; }
-    .btn-segmented-wrap button:hover { background: rgba(255, 255, 255, 0.15); color: #ffffff; border-color: rgba(255, 255, 255, 0.2) !important; }
-    .btn-segmented-wrap button.active { background: #FFEE00 !important; color: #000000 !important; border-color: #ffcc00 !important; font-weight: 900; box-shadow: 0 1px 4px rgba(0,0,0,0.6); }
-    .controls-bar button.ctrl-btn { background-color: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 2px 5.5px; font-size: 11px; border-radius: 4px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
-    .controls-bar button.ctrl-btn:hover { background-color: #334155; color: #ffffff; border-color: #64748b; }
-    #btn-theme { width: auto !important; min-width: 106px; padding: 2px 6px !important; text-align: center; justify-content: center; white-space: nowrap; overflow: visible !important; }
+    body {
+      user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    }
+
+    #board-outer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #board-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 8px 14px;
+      box-sizing: border-box;
+    }
+
+    #audio-unlock-banner {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      background: linear-gradient(135deg, #e60012 0%, #b8000e 100%);
+      color: #FFFFFF;
+      border: 2px solid #ff9999;
+      border-radius: 30px;
+      padding: 8px 26px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(230, 0, 18, 0.7);
+      animation: pulse-unlock 1.2s infinite alternate;
+      letter-spacing: 1px;
+    }
+    @keyframes pulse-unlock {
+      0% { transform: translateX(-50%) scale(0.97); }
+      100% { transform: translateX(-50%) scale(1.03); }
+    }
+
+    .controls-bar {
+      flex-shrink: 0;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0b0e17;
+      padding: 3px 5px;
+      border-radius: 8px;
+      border: 1.5px solid #1f2738;
+      white-space: nowrap;
+      overflow: hidden;
+      gap: 3px;
+      width: 100%;
+    }
+    .controls-bar.signage-locked {
+      display: none !important;
+      margin-bottom: 0 !important;
+    }
+
+    #btn-signage-toggle {
+      position: absolute;
+      top: 14px;
+      right: 24px;
+      z-index: 5000;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #475569;
+      color: #94a3b8;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.25;
+      transition: all 0.2s;
+    }
+    #btn-signage-toggle:hover {
+      opacity: 1;
+      background: #1e293b;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    .ctrl-group-box {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 4px;
+      border-radius: 6px;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+
+    .group-operation {
+      background: rgba(13, 56, 128, 0.25);
+      border: 1.5px solid #1d4ed8;
+      box-shadow: inset 0 0 6px rgba(29, 78, 216, 0.2);
+    }
+    .group-settings {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1.5px solid #475569;
+    }
+    .group-testing {
+      background: rgba(120, 53, 15, 0.25);
+      border: 1.5px solid #b45309;
+      box-shadow: inset 0 0 6px rgba(180, 83, 9, 0.2);
+    }
+
+    .plain-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+      cursor: default;
+      user-select: none;
+      white-space: nowrap;
+      padding: 0 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .btn-clickable {
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease-out;
+      outline: none;
+      box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.4);
+    }
+    .btn-clickable:hover {
+      filter: brightness(1.22);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+    }
+    .btn-clickable:active {
+      transform: translateY(1px);
+      filter: brightness(0.95);
+      box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-segmented-wrap {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 5px;
+      padding: 1.5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 1.5px;
+    }
+    .btn-segmented-wrap button {
+      border: 1px solid transparent !important;
+      background: transparent;
+      color: #94a3b8;
+      padding: 2px 5px;
+      font-size: 11px;
+      border-radius: 3px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn-segmented-wrap button:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+    .btn-segmented-wrap button.active {
+      background: #FFEE00 !important;
+      color: #000000 !important;
+      border-color: #ffcc00 !important;
+      font-weight: 900;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .controls-bar button.ctrl-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 2px 5.5px;
+      font-size: 11px;
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .controls-bar button.ctrl-btn:hover {
+      background-color: #334155;
+      color: #ffffff;
+      border-color: #64748b;
+    }
+
+    #btn-theme {
+      width: auto !important;
+      min-width: 106px;
+      padding: 2px 6px !important;
+      text-align: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: visible !important;
+    }
+
     #btn-sound.sound-off { background-color: #334155 !important; color: #94a3b8 !important; border-color: #475569 !important; }
     #btn-sound.sound-on { background-color: #b91c1c !important; color: #ffffff !important; border-color: #ef4444 !important; }
-    .dismissal-num-input { background-color: transparent; color: #FFEE00; border: none; padding: 1px 1px; font-size: 11px; font-weight: 900; font-family: monospace; width: 22px; text-align: center; outline: none; -moz-appearance: textfield; }
-    .dismissal-num-input::-webkit-outer-spin-button, .dismissal-num-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .sleep-time-input { background-color: transparent; color: #38bdf8; border: none; padding: 1px 1px; font-size: 11px; font-weight: 800; font-family: monospace; width: 44px; text-align: center; outline: none; box-sizing: border-box; }
-    .sleep-time-input::-webkit-calendar-picker-indicator { display: none; -webkit-appearance: none; }
-    .time-input::-webkit-calendar-picker-indicator { filter: invert(0.85); cursor: pointer; padding: 0; margin-left: 1px; width: 11px; height: 11px; }
-    .time-stepper-wrap { display: inline-flex; align-items: center; background-color: #1c1917; border: 1px solid #57534e; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
-    .time-stepper-wrap.sleep-stepper { background-color: #0f172a; border-color: #0284c7; }
-    .time-stepper-wrap.dismissal-stepper { background-color: #1c1917; border-color: #f59e0b; }
-    .time-stepper-wrap:focus-within { border-color: #38bdf8; }
-    .time-stepper-btns { display: flex; flex-direction: column; border-left: 1px solid #44403c; background-color: #292524; }
-    .sleep-stepper .time-stepper-btns { border-left-color: #0369a1; background-color: #1e293b; }
-    .dismissal-stepper .time-stepper-btns { border-left-color: #b45309; background-color: #292524; }
-    .time-step-btn { border: none; background: transparent; color: #d6d3d1; font-size: 6.5px; line-height: 1; padding: 1.5px 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; }
-    .time-step-btn:hover { background-color: #44403c; color: #FFEE00; }
-    .sleep-stepper .time-step-btn:hover { background-color: #0284c7; color: #FFFFFF; }
-    .time-step-btn:active { background-color: #57534e; }
-    .time-step-btn + .time-step-btn { border-top: 1px solid #44403c; }
-    .sleep-stepper .time-step-btn + .time-step-btn { border-top-color: #0369a1; }
-    .dismissal-stepper .time-step-btn + .time-step-btn { border-top-color: #b45309; }
-    .btn-test-action { background-color: #292524 !important; color: #f5f5f4 !important; border: 1px solid #57534e !important; padding: 2px 4.5px !important; font-size: 10.5px !important; border-radius: 4px; font-weight: 700; white-space: nowrap; }
-    .btn-test-action:hover { background-color: #44403c !important; border-color: #78716c !important; }
+
+    .dismissal-num-input {
+      background-color: transparent;
+      color: #FFEE00;
+      border: none;
+      padding: 1px 1px;
+      font-size: 11px;
+      font-weight: 900;
+      font-family: monospace;
+      width: 22px;
+      text-align: center;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .dismissal-num-input::-webkit-outer-spin-button,
+    .dismissal-num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .sleep-time-input {
+      background-color: transparent;
+      color: #38bdf8;
+      border: none;
+      padding: 1px 1px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: monospace;
+      width: 44px;
+      text-align: center;
+      outline: none;
+      box-sizing: border-box;
+    }
+    /* 省エネ時刻欄の時計アイコンを非表示 */
+    .sleep-time-input::-webkit-calendar-picker-indicator {
+      display: none;
+      -webkit-appearance: none;
+    }
+    .time-input::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+      cursor: pointer;
+      padding: 0;
+      margin-left: 1px;
+      width: 11px;
+      height: 11px;
+    }
+    .time-stepper-wrap {
+      display: inline-flex;
+      align-items: center;
+      background-color: #1c1917;
+      border: 1px solid #57534e;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .time-stepper-wrap.sleep-stepper {
+      background-color: #0f172a;
+      border-color: #0284c7;
+    }
+    .time-stepper-wrap.dismissal-stepper {
+      background-color: #1c1917;
+      border-color: #f59e0b;
+    }
+    .time-stepper-wrap:focus-within {
+      border-color: #38bdf8;
+    }
+    .time-stepper-btns {
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #44403c;
+      background-color: #292524;
+    }
+    .sleep-stepper .time-stepper-btns {
+      border-left-color: #0369a1;
+      background-color: #1e293b;
+    }
+    .dismissal-stepper .time-stepper-btns {
+      border-left-color: #b45309;
+      background-color: #292524;
+    }
+    .time-step-btn {
+      border: none;
+      background: transparent;
+      color: #d6d3d1;
+      font-size: 6.5px;
+      line-height: 1;
+      padding: 1.5px 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .time-step-btn:hover {
+      background-color: #44403c;
+      color: #FFEE00;
+    }
+    .sleep-stepper .time-step-btn:hover {
+      background-color: #0284c7;
+      color: #FFFFFF;
+    }
+    .time-step-btn:active {
+      background-color: #57534e;
+    }
+    .time-step-btn + .time-step-btn {
+      border-top: 1px solid #44403c;
+    }
+    .sleep-stepper .time-step-btn + .time-step-btn {
+      border-top-color: #0369a1;
+    }
+    .dismissal-stepper .time-step-btn + .time-step-btn {
+      border-top-color: #b45309;
+    }
+
+    .btn-test-action {
+      background-color: #292524 !important;
+      color: #f5f5f4 !important;
+      border: 1px solid #57534e !important;
+      padding: 2px 4.5px !important;
+      font-size: 10.5px !important;
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn-test-action:hover {
+      background-color: #44403c !important;
+      border-color: #78716c !important;
+    }
     .btn-test-period { border-color: #22c55e !important; color: #86efac !important; }
     .btn-test-dismissal { border-color: #f97316 !important; color: #fdba74 !important; }
     .btn-test-chime { border-color: #f43f5e !important; color: #fda4af !important; }
     .btn-test-delivery { border-color: #38bdf8 !important; color: #7dd3fc !important; }
     .btn-test-reset { background-color: #3f3f46 !important; border-color: #71717a !important; color: #ffffff !important; }
-    .date-input { background-color: #1c1917; color: #FFF; border: 1px solid #57534e; padding: 2px 3px; font-size: 10.5px; border-radius: 4px; font-family: monospace; width: 96px; flex-shrink: 0; }
-    .time-input { background-color: transparent; color: #FFF; border: none; padding: 2px 2px; font-size: 10.5px; font-family: monospace; width: 58px; text-align: center; outline: none; flex-shrink: 0; }
-    .version-badge { background-color: #0f172a; color: #38bdf8; border: 1.5px solid #0284c7; border-radius: 4px; padding: 1px 6px; font-size: 11.5px; font-weight: 900; font-family: monospace; letter-spacing: 0.5px; box-shadow: inset 0 0 4px rgba(56, 189, 248, 0.25); }
-    .meitetsu-header { flex-shrink: 0; background: var(--header-bg); border-bottom: var(--header-border-bottom); border-radius: 6px 6px 0 0; display: flex; justify-content: space-between; align-items: center; padding: 8px 20px; gap: 16px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.4); }
-    .header-left-wrap { display: flex; align-items: center; gap: 14px; flex: 1 1 auto; min-width: 0; }
-    .school-logo-img { height: 52px; width: auto; max-width: 70px; object-fit: contain; background: transparent; flex-shrink: 0; }
-    .header-text-group { display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; min-width: 0; }
-    .header-title-main { font-size: 25px; font-weight: 900; color: var(--header-text-main); letter-spacing: 0.5px; line-height: 1.2; text-shadow: 0 2px 4px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 10px; white-space: nowrap; min-width: 0; }
-    #display-date { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
-    .header-title-sub { font-size: 13px; font-weight: 700; color: var(--header-text-sub); letter-spacing: 0.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .jiko-status-badge { display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; border-radius: 6px; padding: 3px 14px; letter-spacing: 1px; line-height: 1.15; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
-    .jiko-badge-on { background: linear-gradient(180deg, #ffc107 0%, #ff8f00 100%); color: #000000; border: 2px solid #ffecb3; box-shadow: 0 0 12px rgba(255, 179, 0, 0.6); text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4); }
-    .jiko-badge-off { background: rgba(30, 41, 59, 0.9); color: #94a3b8; border: 2px solid #475569; }
-    .page-indicator-badge { display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: #FFEE00; background-color: rgba(0, 0, 0, 0.5); border: 2px solid #FFEE00; border-radius: 6px; padding: 2px 8px; letter-spacing: 1px; box-shadow: 0 0 6px rgba(255, 238, 0, 0.4); flex-shrink: 0; white-space: nowrap; }
-    .header-right-group { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .header-env-box { display: flex; align-items: center; gap: 8px; background: var(--header-box-bg); border: var(--header-box-border); padding: 4px 10px; border-radius: 6px; height: 56px; box-sizing: border-box; flex-shrink: 0; }
-    .env-weather-item { display: flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 900; color: var(--header-text-main); }
+
+    .date-input {
+      background-color: #1c1917;
+      color: #FFF;
+      border: 1px solid #57534e;
+      padding: 2px 3px;
+      font-size: 10.5px;
+      border-radius: 4px;
+      font-family: monospace;
+      width: 96px;
+      flex-shrink: 0;
+    }
+    .time-input {
+      background-color: transparent;
+      color: #FFF;
+      border: none;
+      padding: 2px 2px;
+      font-size: 10.5px;
+      font-family: monospace;
+      width: 58px;
+      text-align: center;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .version-badge {
+      background-color: #0f172a;
+      color: #38bdf8;
+      border: 1.5px solid #0284c7;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      font-family: monospace;
+      letter-spacing: 0.5px;
+      box-shadow: inset 0 0 4px rgba(56, 189, 248, 0.25);
+    }
+
+    .meitetsu-header {
+      flex-shrink: 0;
+      background: var(--header-bg);
+      border-bottom: var(--header-border-bottom);
+      border-radius: 6px 6px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 20px;
+      gap: 16px;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+    }
+    .header-left-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .school-logo-img {
+      height: 52px;
+      width: auto;
+      max-width: 70px;
+      object-fit: contain;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .header-text-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    
+    .header-title-main {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--header-text-main);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    #display-date {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 1;
+    }
+    .header-title-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--header-text-sub);
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .jiko-status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      border-radius: 6px;
+      padding: 3px 14px;
+      letter-spacing: 1px;
+      line-height: 1.15;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .jiko-badge-on {
+      background: linear-gradient(180deg, #ffc107 0%, #ff8f00 100%);
+      color: #000000;
+      border: 2px solid #ffecb3;
+      box-shadow: 0 0 12px rgba(255, 179, 0, 0.6);
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+    .jiko-badge-off {
+      background: rgba(30, 41, 59, 0.9);
+      color: #94a3b8;
+      border: 2px solid #475569;
+    }
+
+    .page-indicator-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #FFEE00;
+      background-color: rgba(0, 0, 0, 0.5);
+      border: 2px solid #FFEE00;
+      border-radius: 6px;
+      padding: 2px 8px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 6px rgba(255, 238, 0, 0.4);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .header-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-env-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--header-box-bg);
+      border: var(--header-box-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      height: 56px;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    .env-weather-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--header-text-main);
+    }
     .env-weather-icon { font-size: 24px; line-height: 1; }
-    .env-temp-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-variant-numeric: tabular-nums; font-size: 21px; color: #00f0ff; }
-    .wbgt-pill-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 4px; font-weight: 900; line-height: 1.1; border: 1.5px solid rgba(255, 255, 255, 0.8); min-width: 60px; }
+    .env-temp-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 21px;
+      color: #00f0ff;
+    }
+    .wbgt-pill-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 900;
+      line-height: 1.1;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      min-width: 60px;
+    }
     .wbgt-label { font-size: 9px; letter-spacing: 0.5px; opacity: 0.9; }
     .wbgt-val-text { font-size: 15px; letter-spacing: 1px; }
-    .wbgt-safe { background: #0077b6; color: #ffffff; }
+
+    .wbgt-safe    { background: #0077b6; color: #ffffff; }
     .wbgt-caution { background: #0096c7; color: #ffffff; }
     .wbgt-warning { background: #f59e0b; color: #000000; }
-    .wbgt-severe { background: #e65100; color: #ffffff; }
-    .wbgt-danger { background: #d00000; color: #ffffff; animation: meitetsu-flash 0.8s infinite alternate; }
-    .header-clock-box { flex-shrink: 0; width: 230px; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--header-box-bg); border: var(--header-box-border); padding: 2px 8px; border-radius: 6px; box-sizing: border-box; }
-    .clock-title-wrap { display: flex; align-items: baseline; justify-content: center; gap: 6px; line-height: 1; margin-bottom: 1px; width: 100%; }
+    .wbgt-severe  { background: #e65100; color: #ffffff; }
+    .wbgt-danger  { background: #d00000; color: #ffffff; animation: meitetsu-flash 0.8s infinite alternate; }
+
+    .header-clock-box {
+      flex-shrink: 0;
+      width: 230px;
+      height: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--header-box-bg);
+      border: var(--header-box-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .clock-title-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      line-height: 1;
+      margin-bottom: 1px;
+      width: 100%;
+    }
     .clock-label-ja { font-size: 12px; font-weight: bold; color: var(--header-text-main); }
     .clock-label-en { font-size: 10px; font-weight: 600; color: var(--header-text-sub); }
-    .offline-badge { display: none; background-color: #d11717; color: #ffffff; font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 4px; border: 1px solid #ff4d4d; letter-spacing: 1px; animation: meitetsu-flash 1s infinite alternate; margin-left: 6px; }
-    .clock-time-val { font-size: 38px; font-weight: 900; color: var(--header-text-main); display: flex; align-items: center; justify-content: center; line-height: 1; }
+    
+    .offline-badge {
+      display: none;
+      background-color: #d11717;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid #ff4d4d;
+      letter-spacing: 1px;
+      animation: meitetsu-flash 1s infinite alternate;
+      margin-left: 6px;
+    }
+
+    .clock-time-val {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--header-text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
     .clock-digit { display: inline-block; width: 24px; text-align: center; flex-shrink: 0; }
     .clock-colon { display: inline-block; width: 12px; text-align: center; flex-shrink: 0; position: relative; top: -2px; }
-    .header-label-bar { flex-shrink: 0; display: flex; align-items: center; background-color: var(--label-bar-bg); border-top: 1px solid #ffffff; border-bottom: 2px solid var(--label-bar-border); height: 46px; color: var(--label-bar-text); font-weight: 900; font-size: 20px; }
-    .label-col { display: flex; align-items: center; justify-content: center; height: 100%; border-right: 1px solid rgba(0, 0, 0, 0.15); white-space: nowrap; gap: 6px; }
+
+    .header-label-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      background-color: var(--label-bar-bg);
+      border-top: 1px solid #ffffff;
+      border-bottom: 2px solid var(--label-bar-border);
+      height: 46px;
+      color: var(--label-bar-text);
+      font-weight: 900;
+      font-size: 20px;
+    }
+    .label-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      border-right: 1px solid rgba(0, 0, 0, 0.15);
+      white-space: nowrap;
+      gap: 6px;
+    }
     .sub-en { font-size: 13px; font-weight: 700; color: #333a4d; }
+
     .col-period { width: 8.5%; }
     .col-status { width: 19.0%; }
     .col-time { width: 16.5%; }
@@ -269,157 +817,1063 @@
     .col-subject { width: 50.5%; }
     .col-room { width: 18.0%; }
     .col-teacher { width: 18.0%; }
-    .display-container { flex: 1 1 auto; min-height: 0; background-color: var(--board-bg); display: flex; flex-direction: column; border-left: 2px solid #202636; border-right: 2px solid #202636; border-bottom: 2px solid #202636; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2e4475 #090a10; scroll-snap-type: y mandatory; }
+
+    .display-container {
+      flex: 1 1 auto;
+      min-height: 0;
+      background-color: var(--board-bg);
+      display: flex;
+      flex-direction: column;
+      border-left: 2px solid #202636;
+      border-right: 2px solid #202636;
+      border-bottom: 2px solid #202636;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #2e4475 #090a10;
+      scroll-snap-type: y mandatory;
+    }
     .display-container::-webkit-scrollbar { width: 10px; }
     .display-container::-webkit-scrollbar-track { background: #090a10; }
     .display-container::-webkit-scrollbar-thumb { background: #2e4475; border-radius: 5px; border: 2px solid #090a10; }
     .display-container::-webkit-scrollbar-thumb:hover { background: #4162a8; }
-    .display-container.preview-mode { overflow-y: hidden !important; justify-content: flex-start !important; }
-    .period-block { position: relative; display: flex; flex-shrink: 0; height: var(--single-period-height, 263.6px); min-height: var(--single-period-height, 263.6px); max-height: var(--single-period-height, 263.6px); background-color: var(--row-bg); border-bottom: 3px solid var(--row-border); align-items: center; box-sizing: border-box; scroll-snap-align: start; }
+
+    .display-container.preview-mode {
+      overflow-y: hidden !important;
+      justify-content: flex-start !important;
+    }
+
+    .period-block {
+      position: relative;
+      display: flex;
+      flex-shrink: 0;
+      height: var(--single-period-height, 263.6px);
+      min-height: var(--single-period-height, 263.6px);
+      max-height: var(--single-period-height, 263.6px);
+      background-color: var(--row-bg);
+      border-bottom: 3px solid var(--row-border);
+      align-items: center;
+      box-sizing: border-box;
+      scroll-snap-align: start;
+    }
     .period-block:last-child { border-bottom: none; }
-    .display-container.preview-mode .period-block { flex: 0 0 var(--single-period-height, 33.333%) !important; height: var(--single-period-height, 33.333%) !important; max-height: var(--single-period-height, 33.333%) !important; min-height: 0 !important; }
+
+    .display-container.preview-mode .period-block {
+      flex: 0 0 var(--single-period-height, 33.333%) !important;
+      height: var(--single-period-height, 33.333%) !important;
+      max-height: var(--single-period-height, 33.333%) !important;
+      min-height: 0 !important;
+    }
+
     .cell { display: flex; align-items: center; justify-content: center; height: 100%; font-weight: bold; }
     .period-cell { border-right: 2px solid var(--row-border); }
-    .track-box-meitetsu { width: 86%; height: 82%; background: #FFFFFF; border: 3.5px solid #d4d4d8; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #000000; font-size: 52px; font-weight: 900; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.65), inset 0 0 4px rgba(0,0,0,0.15); }
+
+    .track-box-meitetsu {
+      width: 86%;
+      height: 82%;
+      background: #FFFFFF;
+      border: 3.5px solid #d4d4d8;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000000;
+      font-size: 52px;
+      font-weight: 900;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.65), inset 0 0 4px rgba(0,0,0,0.15);
+    }
+
     .status-cell { border-right: 2px solid var(--row-border); padding: 8px 10px; display: flex; align-items: center; justify-content: center; }
-    .badge-rapid-warn { width: 96%; height: 86%; background-color: var(--type-warn-bg); border: 4.5px solid var(--type-warn-border); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; animation: meitetsu-flash 0.8s ease-in-out infinite alternate; }
+    
+    .badge-rapid-warn {
+      width: 96%;
+      height: 86%;
+      background-color: var(--type-warn-bg);
+      border: 4.5px solid var(--type-warn-border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      animation: meitetsu-flash 0.8s ease-in-out infinite alternate;
+    }
     .warn-title { color: var(--type-warn-text); font-size: 52px; font-weight: 900; letter-spacing: 3px; line-height: 1; white-space: nowrap; }
-    .warn-sub-badge { background-color: var(--type-warn-text); color: var(--type-warn-bg); font-size: 30px; font-weight: 900; padding: 4px 24px; border-radius: 6px; letter-spacing: 6px; line-height: 1.1; white-space: nowrap; }
-    @keyframes meitetsu-flash { 0% { opacity: 0.35; transform: scale(0.98); } 100% { opacity: 1.0; transform: scale(1.0); } }
-    .badge-scheduled { width: 96%; height: 86%; background-color: var(--type-sched-bg); border: 2.5px solid var(--type-sched-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--type-sched-text); font-size: 56px; font-weight: 900; letter-spacing: 12px; padding-left: 12px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+    .warn-sub-badge {
+      background-color: var(--type-warn-text);
+      color: var(--type-warn-bg);
+      font-size: 30px;
+      font-weight: 900;
+      padding: 4px 24px;
+      border-radius: 6px;
+      letter-spacing: 6px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    @keyframes meitetsu-flash {
+      0% { opacity: 0.35; transform: scale(0.98); }
+      100% { opacity: 1.0; transform: scale(1.0); }
+    }
+    
+    .badge-scheduled {
+      width: 96%;
+      height: 86%;
+      background-color: var(--type-sched-bg);
+      border: 2.5px solid var(--type-sched-border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--type-sched-text);
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 12px;
+      padding-left: 12px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
     .badge-wrap-ltd { display: flex; align-items: stretch; width: 96%; height: 86%; gap: 8px; }
-    .badge-ltd-main { flex: 1.25; background-color: var(--type-running-bg); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--type-running-text); gap: 4px; padding: 6px 2px; min-width: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+    .badge-ltd-main {
+      flex: 1.25;
+      background-color: var(--type-running-bg);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--type-running-text);
+      gap: 4px;
+      padding: 6px 2px;
+      min-width: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
     .ltd-text-ja { font-size: 44px; font-weight: 900; letter-spacing: 1.5px; line-height: 1.05; white-space: nowrap; }
     .ltd-text-en { font-size: 18px; font-weight: 800; color: inherit; opacity: 0.95; letter-spacing: 0.5px; line-height: 1; white-space: nowrap; }
-    .badge-ltd-sub { flex: 1; background: #FFFFFF; border: 4px solid var(--type-running-bg); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 2px; gap: 3px; min-width: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+    .badge-ltd-sub {
+      flex: 1;
+      background: #FFFFFF;
+      border: 4px solid var(--type-running-bg);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 2px;
+      gap: 3px;
+      min-width: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
     .ltd-sub-top { font-size: 24px; font-weight: 900; color: var(--type-running-bg); line-height: 1.1; letter-spacing: 1px; white-space: nowrap; }
     .ltd-sub-val-wrap { display: flex; align-items: baseline; justify-content: center; line-height: 1; white-space: nowrap; }
-    .ltd-sub-num { font-size: 64px; font-weight: 900; color: #000000; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-variant-numeric: tabular-nums; letter-spacing: -2px; }
+    .ltd-sub-num {
+      font-size: 64px;
+      font-weight: 900;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -2px;
+    }
     .ltd-sub-unit { font-size: 32px; font-weight: 900; color: #000000; margin-left: 2px; }
-    .badge-express-main { flex: 1.25; background-color: var(--type-next-bg); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--type-next-text); gap: 4px; padding: 6px 2px; min-width: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
-    .badge-express-sub { flex: 1; background: #FFFFFF; border: 4px solid var(--type-next-bg); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 2px; gap: 3px; min-width: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+
+    .badge-express-main {
+      flex: 1.25;
+      background-color: var(--type-next-bg);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--type-next-text);
+      gap: 4px;
+      padding: 6px 2px;
+      min-width: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .badge-express-sub {
+      flex: 1;
+      background: #FFFFFF;
+      border: 4px solid var(--type-next-bg);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 2px;
+      gap: 3px;
+      min-width: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
     .express-sub-top { font-size: 24px; font-weight: 900; color: var(--type-next-bg); line-height: 1.1; letter-spacing: 1px; white-space: nowrap; }
     .express-text-ja { font-size: 44px; font-weight: 900; letter-spacing: 2px; line-height: 1.05; white-space: nowrap; }
     .express-text-en { font-size: 18px; font-weight: 800; color: inherit; opacity: 0.95; white-space: nowrap; }
-    .time-cell { border-right: 2px solid var(--row-border); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-variant-numeric: tabular-nums; justify-content: flex-end; padding-right: 28px; }
+
+    .time-cell {
+      border-right: 2px solid var(--row-border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-variant-numeric: tabular-nums;
+      justify-content: flex-end;
+      padding-right: 28px;
+    }
     .time-display-wrap { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; }
     .time-start-large { font-size: 84px; color: #FFFFFF; font-weight: 900; line-height: 0.95; letter-spacing: 2px; text-align: right; }
     .time-arrow-end { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 50px; font-weight: 900; color: #00f0ff; white-space: nowrap; line-height: 1; }
     .time-arrow { font-size: 38px; color: #00f0ff; line-height: 1; }
+
     .teams-container { display: flex; flex-direction: column; width: 56.0%; height: 100%; }
     .team-row { display: flex; align-items: center; border-bottom: 1.5px solid rgba(255, 255, 255, 0.12); }
     .team-row:last-child { border-bottom: none; }
     .team-sub-cell { display: flex; align-items: center; height: 100%; font-weight: bold; box-sizing: border-box; }
     .team-label-wrap { justify-content: center; padding: 0 6px; border-right: 1.5px solid rgba(255, 255, 255, 0.12); }
-    .station-number-badge { width: 90%; height: 74%; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #FFFFFF; border: 2px solid rgba(255,255,255,0.75); box-shadow: 0 2px 4px rgba(0,0,0,0.6); letter-spacing: 1px; }
-    .team-A-badge { background-color: #005bac; }
-    .team-B-badge { background-color: #d11717; }
-    .team-C-badge { background-color: #00873c; }
-    .class-1-badge { background-color: #e86389; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
-    .class-2-badge { background-color: #38bdf8; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    .station-number-badge {
+      width: 90%;
+      height: 74%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      color: #FFFFFF;
+      border: 2px solid rgba(255,255,255,0.75);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+      letter-spacing: 1px;
+    }
+    .team-A-badge   { background-color: #005bac; }
+    .team-B-badge   { background-color: #d11717; }
+    .team-C-badge   { background-color: #00873c; }
+    .class-1-badge  { background-color: #e86389; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    .class-2-badge  { background-color: #38bdf8; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
     .class-all-badge{ background-color: #7b2cbf; }
-    .team-subject { justify-content: flex-start; padding-left: 20px; padding-right: 10px; color: #FFFFFF; border-right: 1.5px solid rgba(255, 255, 255, 0.12); font-size: 40px; font-weight: 900; letter-spacing: 0.5px; }
+
+    .team-subject {
+      justify-content: flex-start;
+      padding-left: 20px;
+      padding-right: 10px;
+      color: #FFFFFF;
+      border-right: 1.5px solid rgba(255, 255, 255, 0.12);
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
     .team-room-wrap, .team-teacher-wrap { justify-content: center; padding: 0 8px; border-right: 1.5px solid rgba(255, 255, 255, 0.12); }
     .team-teacher-wrap { border-right: none; }
-    .cars-plate-frame { width: 92%; height: 76%; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; letter-spacing: 1px; }
+    
+    .cars-plate-frame {
+      width: 92%;
+      height: 76%;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
     .plate-room { border: 2.5px solid var(--room-border-color); color: var(--room-text-color); background: rgba(0, 229, 117, 0.08); }
     .plate-teacher { border: 2.5px solid var(--teacher-border-color); color: var(--teacher-text-color); background: rgba(255, 255, 255, 0.06); }
+
     .progress-bar-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 8px; background: rgba(255, 255, 255, 0.15); }
     .progress-bar-fill { height: 100%; background: var(--progress-bar-color); box-shadow: 0 0 10px #00e5ff; transition: width 0.5s linear; }
-    .no-lessons-box { width: 100%; height: 100%; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #94a3b8; }
-    .no-lessons-plate { background: rgba(255, 255, 255, 0.04); border: 2px dashed rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 36px 60px; text-align: center; box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5); }
-    .no-lessons-text-ja { font-size: 38px; font-weight: 900; color: #cbd5e1; letter-spacing: 2px; }
-    .no-lessons-text-en { font-size: 18px; font-weight: 700; color: #64748b; letter-spacing: 1px; margin-top: 6px; }
-    .all-grades-grid { display: flex; width: 100%; height: 100%; background-color: var(--board-bg); flex: 1 1 auto; min-height: 0; }
-    .grade-column { flex: 1; display: flex; flex-direction: column; border-right: 3px solid #283347; background-color: #060911; min-width: 0; height: 100%; }
+
+    .no-lessons-box {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #94a3b8;
+    }
+    .no-lessons-plate {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 36px 60px;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+    .no-lessons-text-ja {
+      font-size: 38px;
+      font-weight: 900;
+      color: #cbd5e1;
+      letter-spacing: 2px;
+    }
+    .no-lessons-text-en {
+      font-size: 18px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 1px;
+      margin-top: 6px;
+    }
+
+    .all-grades-grid {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      background-color: var(--board-bg);
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .grade-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-right: 3px solid #283347;
+      background-color: #060911;
+      min-width: 0;
+      height: 100%;
+    }
     .grade-column:last-child { border-right: none; }
-    .grade-col-header { position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, #1b263b 0%, #0d1527 100%); border-bottom: 3.5px solid #38bdf8; padding: 6px 16px; display: flex; justify-content: flex-start; align-items: center; gap: 14px; flex-shrink: 0; height: 48px; box-sizing: border-box; box-shadow: 0 4px 8px rgba(0,0,0,0.6); }
+    
+    .grade-col-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: linear-gradient(180deg, #1b263b 0%, #0d1527 100%);
+      border-bottom: 3.5px solid #38bdf8;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      height: 48px;
+      box-sizing: border-box;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+    }
     .grade-col-header.header-grade-1 { border-bottom-color: #10b981; }
     .grade-col-header.header-grade-2 { border-bottom-color: #0284c7; }
     .grade-col-header.header-grade-3 { border-bottom-color: #f97316; }
-    .grade-track-pill { background: #FFFFFF; border: 2px solid #cbd5e1; color: #000000; font-size: 22px; font-weight: 900; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-    .grade-col-title { font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: 1px; }
-    .grade-col-body { display: flex; flex-direction: column; gap: 6px; padding: 6px; box-sizing: border-box; flex: 1 1 auto; min-height: 0; overflow: hidden; }
-    .ag-card { position: relative; background-color: #0c101d; border: 2px solid #1f293d; border-radius: 8px; padding: 8px 12px; box-sizing: border-box; box-shadow: inset 0 0 10px rgba(0,0,0,0.4); height: var(--ag-card-height, 387px); min-height: var(--ag-card-height, 387px); max-height: var(--ag-card-height, 387px); flex-shrink: 0; display: flex; flex-direction: column; scroll-snap-align: start; scroll-margin-top: 54px; }
-    .display-container.preview-mode .all-grades-grid { height: 100% !important; overflow: hidden !important; }
-    .display-container.preview-mode .all-grades-grid .grade-column { height: 100% !important; overflow: hidden !important; }
-    .display-container.preview-mode .all-grades-grid .grade-col-body { height: calc(100% - 48px) !important; overflow: hidden !important; gap: 6px !important; padding: 6px !important; justify-content: flex-start !important; }
-    .display-container.preview-mode .all-grades-grid .ag-card { height: var(--ag-card-preview-height, 250px) !important; max-height: var(--ag-card-preview-height, 250px) !important; min-height: var(--ag-card-preview-height, 250px) !important; scroll-margin-top: 0; }
-    .ag-top-bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 44px; padding-bottom: 6px; border-bottom: 2px solid rgba(255,255,255,0.12); flex-shrink: 0; }
-    .ag-period-badge { background: #FFFFFF; border: 2px solid #d4d4d8; color: #000000; font-size: 24px; font-weight: 900; width: 74px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 6px; letter-spacing: -1px; font-variant-numeric: tabular-nums; flex-shrink: 0; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.4); }
-    .ag-time-text { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 28px; font-weight: 900; color: #00f0ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: 1px; z-index: 1; }
-    .ag-status-pill { font-size: 18px; font-weight: 900; padding: 3px 12px; border-radius: 6px; white-space: nowrap; text-align: center; flex-shrink: 0; z-index: 2; }
+
+    .grade-track-pill {
+      background: #FFFFFF;
+      border: 2px solid #cbd5e1;
+      color: #000000;
+      font-size: 22px;
+      font-weight: 900;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .grade-col-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .grade-col-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      box-sizing: border-box;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .ag-card {
+      position: relative;
+      background-color: #0c101d;
+      border: 2px solid #1f293d;
+      border-radius: 8px;
+      padding: 8px 12px;
+      box-sizing: border-box;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.4);
+      height: var(--ag-card-height, 387px);
+      min-height: var(--ag-card-height, 387px);
+      max-height: var(--ag-card-height, 387px);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+      scroll-margin-top: 54px;
+    }
+
+    .display-container.preview-mode .all-grades-grid {
+      height: 100% !important;
+      overflow: hidden !important;
+    }
+    .display-container.preview-mode .all-grades-grid .grade-column {
+      height: 100% !important;
+      overflow: hidden !important;
+    }
+    .display-container.preview-mode .all-grades-grid .grade-col-body {
+      height: calc(100% - 48px) !important;
+      overflow: hidden !important;
+      gap: 6px !important;
+      padding: 6px !important;
+      justify-content: flex-start !important;
+    }
+    .display-container.preview-mode .all-grades-grid .ag-card {
+      height: var(--ag-card-preview-height, 250px) !important;
+      max-height: var(--ag-card-preview-height, 250px) !important;
+      min-height: var(--ag-card-preview-height, 250px) !important;
+      scroll-margin-top: 0;
+    }
+
+    .ag-top-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+    
+    .ag-period-badge {
+      background: #FFFFFF;
+      border: 2px solid #d4d4d8;
+      color: #000000;
+      font-size: 24px;
+      font-weight: 900;
+      width: 74px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+    .ag-time-text {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 28px;
+      font-weight: 900;
+      color: #00f0ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      letter-spacing: 1px;
+      z-index: 1;
+    }
+    .ag-status-pill {
+      font-size: 18px;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      text-align: center;
+      flex-shrink: 0;
+      z-index: 2;
+    }
     .ag-status-running { background: var(--type-running-bg); color: var(--type-running-text); }
-    .ag-status-next { background: var(--type-next-bg); color: var(--type-next-text); }
-    .ag-status-sched { background: var(--type-sched-bg); color: var(--type-sched-text); border: 1.5px solid var(--type-sched-border); }
-    .ag-status-warn { background: var(--type-warn-bg); color: var(--type-warn-text); border: 2.5px solid var(--type-warn-border); animation: meitetsu-flash 0.8s infinite alternate; }
-    .ag-teams-list { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin-top: 4px; gap: 4px; }
-    .ag-team-item { display: flex; align-items: center; background: rgba(255,255,255,0.04); padding: 6px 10px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.08); height: 100%; max-height: 80px; }
-    .ag-badge { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; border-radius: 6px; color: #fff; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.6); }
-    .ag-badge.class-all-badge, .ag-badge.class-1-badge, .ag-badge.class-2-badge { width: 58px; font-size: 18px; }
-    .ag-subj { flex: 1; font-size: 28px; font-weight: 900; color: #ffffff; padding: 0 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px; }
+    .ag-status-next    { background: var(--type-next-bg); color: var(--type-next-text); }
+    .ag-status-sched   { background: var(--type-sched-bg); color: var(--type-sched-text); border: 1.5px solid var(--type-sched-border); }
+    .ag-status-warn    { background: var(--type-warn-bg); color: var(--type-warn-text); border: 2.5px solid var(--type-warn-border); animation: meitetsu-flash 0.8s infinite alternate; }
+
+    .ag-teams-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      margin-top: 4px;
+      gap: 4px;
+    }
+    .ag-team-item {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.04);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.08);
+      height: 100%;
+      max-height: 80px;
+    }
+    .ag-badge {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      border-radius: 6px;
+      color: #fff;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255,255,255,0.6);
+    }
+    .ag-badge.class-all-badge, .ag-badge.class-1-badge, .ag-badge.class-2-badge {
+      width: 58px;
+      font-size: 18px;
+    }
+    .ag-subj {
+      flex: 1;
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffffff;
+      padding: 0 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.5px;
+    }
+    
     .ag-loc-box { display: flex; gap: 6px; flex-shrink: 0; }
-    .ag-room-pill { border: 2px solid var(--room-border-color); color: var(--room-text-color); background: rgba(0,229,117,0.1); font-size: 19px; font-weight: 900; width: 86px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px; }
-    .ag-tch-pill { border: 2px solid #ffffff; color: #ffffff; background: rgba(255,255,255,0.08); font-size: 19px; font-weight: 900; width: 86px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px; }
-    .atsumi-full-block { display: flex; gap: 14px; height: var(--single-period-height, 263.6px); min-height: var(--single-period-height, 263.6px); max-height: var(--single-period-height, 263.6px); flex-shrink: 0; padding: 6px 12px; box-sizing: border-box; background-color: var(--row-bg); border-bottom: 3px solid var(--row-border); align-items: stretch; width: 100%; }
-    .atsumi-full-card { flex: 1; min-width: 0; height: 100%; background: #02050a; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9), 0 4px 14px rgba(0,0,0,0.65); }
-    .atsumi-card-aidaimae { border: 3px solid #0284c7; }
-    .atsumi-card-minamisakae { border: 3px solid #059669; }
-    .atsumi-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 16px; background: rgba(2, 132, 199, 0.16); border-bottom: 1.5px solid rgba(56, 189, 248, 0.38); white-space: nowrap; flex-shrink: 0; }
-    .atsumi-card-minamisakae .atsumi-card-header { background: rgba(5, 150, 105, 0.16); border-bottom-color: rgba(52, 211, 153, 0.38); }
-    .atsumi-station-title { font-size: 32px; font-weight: 900; color: #FFFFFF; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
-    .atsumi-dest-title { font-size: 20px; font-weight: 900; padding: 3px 12px; border-radius: 6px; letter-spacing: 0.5px; background: rgba(2, 132, 199, 0.28); border: 1.5px solid #38bdf8; color: #7dd3fc; white-space: nowrap; }
-    .atsumi-dest-title.dest-tahara { background: rgba(5, 150, 105, 0.28); border: 1.5px solid #34d399; color: #a7f3d0; }
-    .atsumi-train-row { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 16px 8px 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .atsumi-dep-group { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; flex-shrink: 0; }
-    .atsumi-train-tag { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; font-size: 26px; font-weight: 900; color: #cbd5e1; letter-spacing: 0.5px; }
-    .atsumi-time-val { font-size: 74px; font-weight: 900; color: #FFEE00; line-height: 0.92; letter-spacing: -1px; text-shadow: 0 0 14px rgba(255, 238, 0, 0.45); }
-    .atsumi-remain-badge { display: inline-flex; align-items: center; justify-content: center; width: 146px; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; font-size: 25px; font-weight: 900; padding: 5px 0; border-radius: 7px; background: #e60012; color: #FFFFFF; border: 1.5px solid #ff6666; letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
-    .atsumi-remain-badge.pill-soon { background: #f59e0b; color: #000000; border-color: #fbbf24; text-shadow: none; }
-    .atsumi-next-wrap { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; white-space: nowrap; flex-shrink: 0; }
-    .atsumi-sub-tag { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; font-size: 25px; font-weight: 900; color: #cbd5e1; letter-spacing: 0.5px; }
-    .atsumi-sub-time { font-size: 46px; font-weight: 900; color: #cbd5e1; letter-spacing: -1px; line-height: 0.95; }
-    .dismissal-train-panel { display: flex; gap: 20px; width: 96%; max-width: 1620px; margin: 8px 0; flex-shrink: 0; }
-    .dismissal-train-card { flex: 1; min-width: 0; background: #02050a; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9); }
+    .ag-room-pill {
+      border: 2px solid var(--room-border-color);
+      color: var(--room-text-color);
+      background: rgba(0,229,117,0.1);
+      font-size: 19px;
+      font-weight: 900;
+      width: 86px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.5px;
+    }
+    .ag-tch-pill {
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      background: rgba(255,255,255,0.08);
+      font-size: 19px;
+      font-weight: 900;
+      width: 86px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.5px;
+    }
+
+    .atsumi-full-block {
+      display: flex;
+      gap: 14px;
+      height: var(--single-period-height, 263.6px);
+      min-height: var(--single-period-height, 263.6px);
+      max-height: var(--single-period-height, 263.6px);
+      flex-shrink: 0;
+      padding: 6px 12px;
+      box-sizing: border-box;
+      background-color: var(--row-bg);
+      border-bottom: 3px solid var(--row-border);
+      align-items: stretch;
+      width: 100%;
+    }
+    .atsumi-full-card {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      background: #02050a;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9), 0 4px 14px rgba(0,0,0,0.65);
+    }
+    .atsumi-card-aidaimae {
+      border: 3px solid #0284c7;
+    }
+    .atsumi-card-minamisakae {
+      border: 3px solid #059669;
+    }
+    .atsumi-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(2, 132, 199, 0.16);
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.38);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .atsumi-card-minamisakae .atsumi-card-header {
+      background: rgba(5, 150, 105, 0.16);
+      border-bottom-color: rgba(52, 211, 153, 0.38);
+    }
+    .atsumi-station-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+    .atsumi-dest-title {
+      font-size: 20px;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      background: rgba(2, 132, 199, 0.28);
+      border: 1.5px solid #38bdf8;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .atsumi-dest-title.dest-tahara {
+      background: rgba(5, 150, 105, 0.28);
+      border: 1.5px solid #34d399;
+      color: #a7f3d0;
+    }
+    .atsumi-train-row {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 16px 8px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .atsumi-dep-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .atsumi-train-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+    .atsumi-time-val {
+      font-size: 74px;
+      font-weight: 900;
+      color: #FFEE00;
+      line-height: 0.92;
+      letter-spacing: -1px;
+      text-shadow: 0 0 14px rgba(255, 238, 0, 0.45);
+    }
+    .atsumi-remain-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 146px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      padding: 5px 0;
+      border-radius: 7px;
+      background: #e60012;
+      color: #FFFFFF;
+      border: 1.5px solid #ff6666;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .atsumi-remain-badge.pill-soon {
+      background: #f59e0b;
+      color: #000000;
+      border-color: #fbbf24;
+      text-shadow: none;
+    }
+    .atsumi-next-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .atsumi-sub-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+    .atsumi-sub-time {
+      font-size: 46px;
+      font-weight: 900;
+      color: #cbd5e1;
+      letter-spacing: -1px;
+      line-height: 0.95;
+    }
+
+    .dismissal-train-panel {
+      display: flex;
+      gap: 20px;
+      width: 96%;
+      max-width: 1620px;
+      margin: 8px 0;
+      flex-shrink: 0;
+    }
+    .dismissal-train-card {
+      flex: 1;
+      min-width: 0;
+      background: #02050a;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+    }
     .dt-aidaimae { border: 3px solid #0284c7; }
     .dt-minamisakae { border: 3px solid #059669; }
-    .dt-header-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 18px; background: rgba(2, 132, 199, 0.14); border-bottom: 1.5px solid rgba(56, 189, 248, 0.35); white-space: nowrap; }
-    .dt-minamisakae .dt-header-strip { background: rgba(5, 150, 105, 0.14); border-bottom-color: rgba(52, 211, 153, 0.35); }
-    .dt-station-name { font-size: 36px; font-weight: 900; color: #FFFFFF; letter-spacing: 1px; white-space: nowrap; }
-    .dt-dest-en { font-size: 21px; font-weight: 800; color: #7dd3fc; background: rgba(2, 132, 199, 0.25); border: 1.5px solid #38bdf8; border-radius: 6px; padding: 3px 12px; letter-spacing: 0.5px; white-space: nowrap; }
-    .dt-minamisakae .dt-dest-en { color: #a7f3d0; background: rgba(5, 150, 105, 0.25); border-color: #34d399; }
-    .dt-train-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px 14px 18px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .dt-dep-group { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; flex-shrink: 0; }
-    .dt-kind-tag { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; font-size: 25px; font-weight: 900; color: #94a3b8; letter-spacing: 0.5px; }
-    .dt-time-val { font-size: 82px; font-weight: 900; color: #FFEE00; letter-spacing: -1px; line-height: 0.92; text-shadow: 0 0 14px rgba(255, 238, 0, 0.4); }
-    .dt-remain-pill { display: inline-flex; align-items: center; justify-content: center; width: 152px; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; font-size: 26px; font-weight: 900; background: #e60012; color: #FFFFFF; border: 1.5px solid #ff6666; padding: 5px 0; border-radius: 7px; letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0; }
-    .dt-remain-pill.soon { background: #f59e0b; color: #000000; border-color: #fbbf24; }
-    .dt-next-wrap { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; white-space: nowrap; flex-shrink: 0; }
-    .dt-next-label { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; font-size: 25px; font-weight: 900; color: #94a3b8; }
-    .dt-next-val { font-size: 56px; font-weight: 900; color: #cbd5e1; letter-spacing: -1px; line-height: 0.92; }
-    .meitetsu-footer-marquee { flex-shrink: 0; margin-top: 6px; height: 86px; background-color: #000000; border: 3px solid #242a3a; border-radius: 6px; overflow: hidden; position: relative; display: flex; align-items: center; box-shadow: inset 0 0 12px rgba(0,0,0,0.95); }
-    .marquee-content { display: inline-block; white-space: nowrap; position: absolute; font-size: 52px; font-weight: 900; color: var(--text-yellow); letter-spacing: 2px; line-height: 1; will-change: transform; text-shadow: 0 0 6px rgba(255, 238, 0, 0.55); }
-    #sleep-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(3, 5, 10, 0.96); z-index: 9999; display: none; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(4px); }
+    .dt-header-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(2, 132, 199, 0.14);
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+    .dt-minamisakae .dt-header-strip {
+      background: rgba(5, 150, 105, 0.14);
+      border-bottom-color: rgba(52, 211, 153, 0.35);
+    }
+    .dt-station-name {
+      font-size: 36px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .dt-dest-en {
+      font-size: 21px;
+      font-weight: 800;
+      color: #7dd3fc;
+      background: rgba(2, 132, 199, 0.25);
+      border: 1.5px solid #38bdf8;
+      border-radius: 6px;
+      padding: 3px 12px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .dt-minamisakae .dt-dest-en {
+      color: #a7f3d0;
+      background: rgba(5, 150, 105, 0.25);
+      border-color: #34d399;
+    }
+    .dt-train-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px 14px 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .dt-dep-group {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dt-kind-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+    .dt-time-val {
+      font-size: 82px;
+      font-weight: 900;
+      color: #FFEE00;
+      letter-spacing: -1px;
+      line-height: 0.92;
+      text-shadow: 0 0 14px rgba(255, 238, 0, 0.4);
+    }
+    .dt-remain-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 152px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      background: #e60012;
+      color: #FFFFFF;
+      border: 1.5px solid #ff6666;
+      padding: 5px 0;
+      border-radius: 7px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dt-remain-pill.soon {
+      background: #f59e0b;
+      color: #000000;
+      border-color: #fbbf24;
+    }
+    .dt-next-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dt-next-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      color: #94a3b8;
+    }
+    .dt-next-val {
+      font-size: 56px;
+      font-weight: 900;
+      color: #cbd5e1;
+      letter-spacing: -1px;
+      line-height: 0.92;
+    }
+
+    .meitetsu-footer-marquee {
+      flex-shrink: 0;
+      margin-top: 6px;
+      height: 86px;
+      background-color: #000000;
+      border: 3px solid #242a3a;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.95);
+    }
+    .marquee-content {
+      display: inline-block;
+      white-space: nowrap;
+      position: absolute;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--text-yellow);
+      letter-spacing: 2px;
+      line-height: 1;
+      will-change: transform;
+      text-shadow: 0 0 6px rgba(255, 238, 0, 0.55);
+    }
+
+    #sleep-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(3, 5, 10, 0.96);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
     .sleep-clock { font-size: 96px; font-weight: 900; color: #384860; font-family: monospace; letter-spacing: 4px; margin-bottom: 24px; }
     .sleep-msg-main { font-size: 38px; font-weight: 900; color: #556b8d; letter-spacing: 4px; margin-bottom: 12px; }
     .sleep-msg-sub { font-size: 20px; font-weight: bold; color: #2b3952; letter-spacing: 2px; }
-    #video-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #000000; z-index: 20000; display: none; align-items: center; justify-content: center; overflow: hidden; }
-    #local-video-player { width: 100%; height: 100%; object-fit: contain; background-color: #000000; }
-    #youtube-player-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-    #btn-video-close { position: absolute; top: 18px; right: 24px; z-index: 20010; width: 44px; height: 44px; border-radius: 50%; background: rgba(0, 0, 0, 0.45); color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.3); font-size: 20px; font-weight: bold; cursor: pointer; opacity: 0.2; transition: opacity 0.25s, background 0.25s; display: flex; align-items: center; justify-content: center; }
-    #btn-video-close:hover { opacity: 0.95; background: rgba(230, 0, 18, 0.85); border-color: #ff4d4d; }
-    .dismissal-countdown-container { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #1c0507 0%, #080203 100%); padding: 10px 24px; box-sizing: border-box; position: relative; overflow: hidden; }
-    .dismissal-countdown-card { width: 98%; max-width: 1750px; height: 96%; background: #090b12; border: 6px solid #e60012; border-radius: 18px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 36px 20px 36px; box-sizing: border-box; }
-    .dismissal-header-banner { width: 100%; background: linear-gradient(90deg, #99000a 0%, #e60012 25%, #ff2a3b 50%, #e60012 75%, #99000a 100%); color: #FFFFFF; padding: 12px 24px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 24px; font-size: 54px; font-weight: 900; letter-spacing: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.65); text-shadow: 0 3px 6px rgba(0,0,0,0.8); flex-shrink: 0; }
-    .dismissal-header-banner .warn-icon { font-size: 60px; animation: meitetsu-flash 0.8s infinite alternate; }
-    .dismissal-middle-block { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; flex: 1 1 auto; min-height: 0; margin: 6px 0; }
-    .dismissal-sub-title { font-size: 42px; font-weight: 900; color: #ffcccc; margin-bottom: 8px; letter-spacing: 5px; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
-    .dismissal-timer-wrap { display: flex; align-items: center; justify-content: center; width: 96%; max-width: 1620px; background: #000000; border: 5px solid rgba(255, 255, 255, 0.35); border-radius: 18px; padding: 10px 40px; contain: layout paint; }
-    .dismissal-timer-digits { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; font-size: 270px; font-weight: 900; color: #FFEE00; line-height: 0.9; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); display: flex; align-items: center; justify-content: center; gap: 20px; white-space: nowrap; }
-    .dismissal-digit { display: inline-block; width: 250px; text-align: center; flex-shrink: 0; }
-    .dismissal-colon { display: inline-block; width: 180px; text-align: center; flex-shrink: 0; position: relative; top: -6px; }
-    .dismissal-notice-box { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; flex-shrink: 0; border-top: 2px dashed rgba(255, 255, 255, 0.2); padding: 18px 0 8px 0; margin-top: 4px; }
-    .dismissal-notice-main { font-size: 42px; font-weight: 900; color: #00f0ff; letter-spacing: 3px; line-height: 1.25; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+
+    #video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      z-index: 20000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #local-video-player {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #000000;
+    }
+    #youtube-player-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #btn-video-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      z-index: 20010;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      opacity: 0.2;
+      transition: opacity 0.25s, background 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #btn-video-close:hover {
+      opacity: 0.95;
+      background: rgba(230, 0, 18, 0.85);
+      border-color: #ff4d4d;
+    }
+
+    .dismissal-countdown-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #1c0507 0%, #080203 100%);
+      padding: 10px 24px;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+    .dismissal-countdown-card {
+      width: 98%;
+      max-width: 1750px;
+      height: 96%;
+      background: #090b12;
+      border: 6px solid #e60012;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 36px 20px 36px;
+      box-sizing: border-box;
+    }
+    .dismissal-header-banner {
+      width: 100%;
+      background: linear-gradient(90deg, #99000a 0%, #e60012 25%, #ff2a3b 50%, #e60012 75%, #99000a 100%);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.65);
+      text-shadow: 0 3px 6px rgba(0,0,0,0.8);
+      flex-shrink: 0;
+    }
+    .dismissal-header-banner .warn-icon {
+      font-size: 60px;
+      animation: meitetsu-flash 0.8s infinite alternate;
+    }
+    .dismissal-middle-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 6px 0;
+    }
+    .dismissal-sub-title {
+      font-size: 42px;
+      font-weight: 900;
+      color: #ffcccc;
+      margin-bottom: 8px;
+      letter-spacing: 5px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    }
+    .dismissal-timer-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 96%;
+      max-width: 1620px;
+      background: #000000;
+      border: 5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      padding: 10px 40px;
+      contain: layout paint;
+    }
+    .dismissal-timer-digits {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 270px;
+      font-weight: 900;
+      color: #FFEE00;
+      line-height: 0.9;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      white-space: nowrap;
+    }
+    .dismissal-digit {
+      display: inline-block;
+      width: 250px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .dismissal-colon {
+      display: inline-block;
+      width: 180px;
+      text-align: center;
+      flex-shrink: 0;
+      position: relative;
+      top: -6px;
+    }
+    .dismissal-notice-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-shrink: 0;
+      border-top: 2px dashed rgba(255, 255, 255, 0.2);
+      padding: 18px 0 8px 0;
+      margin-top: 4px;
+    }
+    .dismissal-notice-main {
+      font-size: 42px;
+      font-weight: 900;
+      color: #00f0ff;
+      letter-spacing: 3px;
+      line-height: 1.25;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
     .auto-fit-cell { white-space: nowrap; overflow: hidden; }
   </style>
 </head>
@@ -445,6 +1899,7 @@
       <div class="controls-bar" id="controls-bar">
         <div class="ctrl-group-box group-operation">
           <span class="version-badge btn-clickable" id="app-version" onclick="showDiagnostics()" title="クリックしてGAS受信データの診断情報を表示">Ver.10.0</span>
+          
           <span class="plain-label">学年:</span>
           <div class="btn-segmented-wrap">
             <button id="btn-grade-1" class="btn-clickable" onclick="setGrade(1)">1年生</button>
@@ -452,6 +1907,7 @@
             <button id="btn-grade-3" class="btn-clickable" onclick="setGrade(3)">3年生</button>
             <button id="btn-grade-all" class="btn-clickable" onclick="setGrade('all')">全学年</button>
           </div>
+
           <span class="plain-label" style="margin-left: 2px;">日課:</span>
           <div class="btn-segmented-wrap">
             <button id="btn-auto" class="btn-clickable active" onclick="setSchedule('auto')">自動判別</button>
@@ -854,6 +2310,64 @@
     const onDemandAudioCache = {};
     const onDemandPendingPromises = {};
 
+    // ▼ ブラウザ内永続キャッシュ（IndexedDB）ヘルパー（リロード後も音声データを即座に復元）
+    const AUDIO_IDB_NAME = 'jishukan_timetable_audio_cache_v1';
+    const AUDIO_IDB_STORE = 'audio_blobs';
+    let audioIdbPromise = null;
+
+    function openAudioIdb() {
+      if (audioIdbPromise) return audioIdbPromise;
+      audioIdbPromise = new Promise((resolve) => {
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(AUDIO_IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(AUDIO_IDB_STORE)) {
+              db.createObjectStore(AUDIO_IDB_STORE);
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+      return audioIdbPromise;
+    }
+
+    async function getAudioFromIdb(fileId) {
+      const db = await openAudioIdb();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(AUDIO_IDB_STORE, 'readonly');
+          const store = tx.objectStore(AUDIO_IDB_STORE);
+          const req = store.get(fileId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveAudioToIdb(fileId, dataUrl) {
+      const db = await openAudioIdb();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(AUDIO_IDB_STORE, 'readwrite');
+          const store = tx.objectStore(AUDIO_IDB_STORE);
+          store.put(dataUrl, fileId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
     function fetchOnDemandAudioDataUrl(fileId) {
       if (!fileId) return Promise.reject("No fileId");
       if (onDemandAudioCache[fileId]) {
@@ -863,39 +2377,51 @@
         return onDemandPendingPromises[fileId];
       }
 
-      const promise = new Promise((resolve, reject) => {
-        const cbName = `_odAudioCb_${fileId.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
-        const script = document.createElement('script');
-        const timeoutId = setTimeout(() => {
-          cleanup();
-          reject(new Error("On-demand audio fetch timeout"));
-        }, 25000);
-
-        function cleanup() {
-          clearTimeout(timeoutId);
-          delete window[cbName];
+      const promise = (async () => {
+        // 1. まずブラウザ内永続キャッシュ（IndexedDB）を確認（Hitすれば通信0秒で即復帰）
+        const cachedDataUrl = await getAudioFromIdb(fileId);
+        if (cachedDataUrl) {
+          onDemandAudioCache[fileId] = cachedDataUrl;
           delete onDemandPendingPromises[fileId];
-          if (script.parentNode) script.parentNode.removeChild(script);
+          return cachedDataUrl;
         }
 
-        window[cbName] = function(res) {
-          cleanup();
-          if (res && res.ok && res.dataUrl) {
-            onDemandAudioCache[fileId] = res.dataUrl;
-            resolve(res.dataUrl);
-          } else {
-            reject(new Error((res && res.error) || "Failed to fetch audio data"));
+        // 2. 未キャッシュの場合のみGASへオンデマンド取得リクエスト
+        return await new Promise((resolve, reject) => {
+          const cbName = `_odAudioCb_${fileId.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+          const script = document.createElement('script');
+          const timeoutId = setTimeout(() => {
+            cleanup();
+            reject(new Error("On-demand audio fetch timeout"));
+          }, 25000);
+
+          function cleanup() {
+            clearTimeout(timeoutId);
+            delete window[cbName];
+            delete onDemandPendingPromises[fileId];
+            if (script.parentNode) script.parentNode.removeChild(script);
           }
-        };
 
-        script.onerror = function() {
-          cleanup();
-          reject(new Error("Script load error for on-demand audio"));
-        };
+          window[cbName] = function(res) {
+            cleanup();
+            if (res && res.ok && res.dataUrl) {
+              onDemandAudioCache[fileId] = res.dataUrl;
+              saveAudioToIdb(fileId, res.dataUrl);
+              resolve(res.dataUrl);
+            } else {
+              reject(new Error((res && res.error) || "Failed to fetch audio data"));
+            }
+          };
 
-        script.src = `${GAS_WEB_APP_URL}?fileId=${encodeURIComponent(fileId)}&callback=${cbName}&_=${Date.now()}`;
-        document.body.appendChild(script);
-      });
+          script.onerror = function() {
+            cleanup();
+            reject(new Error("Script load error for on-demand audio"));
+          };
+
+          script.src = `${GAS_WEB_APP_URL}?fileId=${encodeURIComponent(fileId)}&callback=${cbName}&_=${Date.now()}`;
+          document.body.appendChild(script);
+        });
+      })();
 
       onDemandPendingPromises[fileId] = promise;
       return promise;
@@ -910,51 +2436,95 @@
       return Promise.resolve(resolved);
     }
 
-    // ▼ バックグラウンド自動プリロード（本日使う音声ファイルを起動時に先読みしてタイムラグを0にする）
+    // ▼ 直近コマ最優先 ＋ 3並列高速バックグラウンドプリロード
     let isPreloadingAudio = false;
+    function buildCandidatesForPeriod(period, workingDate) {
+      const currentDay = workingDate.getDay();
+      const dayJaList = ["日", "月", "火", "水", "木", "金", "土"];
+      const dayEnList = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+      const dayJa = dayJaList[currentDay];
+      const dayEn = dayEnList[currentDay];
+      const month = workingDate.getMonth() + 1;
+      const monthPad = String(month).padStart(2, '0');
+
+      const rawPeriod = String(period || "").trim();
+      const normPeriod = normalize(rawPeriod);
+      const fullPeriod = convertToFullWidthNumber(normPeriod);
+
+      const group1 = [...new Set([
+        `${dayJa}_${normPeriod}`, `${dayJa}_${fullPeriod}`, `${dayJa}_${rawPeriod}`,
+        `${dayEn}_${normPeriod}`, `${dayEn}_${fullPeriod}`, `${dayEn}_${rawPeriod}`
+      ].filter(Boolean))];
+      const group2 = [...new Set([normPeriod, fullPeriod, rawPeriod].filter(Boolean))];
+      const group3 = [`chime_${dayEn}`, `chime_${dayJa}`, `チャイム_${dayEn}`, `チャイム_${dayJa}`];
+      if (chimeFiles[currentDay]) {
+        group3.unshift(chimeFiles[currentDay].replace(/\.(mp3|m4a)$/i, ''));
+      }
+      const group4 = ['chime', 'チャイム'];
+
+      const list = [];
+      [group1, group2, group3, group4].forEach(grp => {
+        [...new Set(grp)].forEach(base => {
+          list.push(`${base}_${month}.m4a`, `${base}_${month}.mp3`);
+          if (monthPad !== String(month)) list.push(`${base}_${monthPad}.m4a`, `${base}_${monthPad}.mp3`);
+          list.push(`${base}.m4a`, `${base}.mp3`);
+        });
+      });
+      return prioritizeCloudCandidates([...new Set(list)]);
+    }
+
     async function preloadTodayAudioFiles() {
       if (isPreloadingAudio || !isSoundEnabled || !cachedTimetableData || !cachedTimetableData.mediaFiles) return;
       isPreloadingAudio = true;
 
       try {
         const workingDate = getWorkingDate();
-        const currentDay = workingDate.getDay();
-        const dayJaList = ["日", "月", "火", "水", "木", "金", "土"];
-        const dayEnList = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-        const dayJa = dayJaList[currentDay];
-        const dayEn = dayEnList[currentDay];
-        const month = workingDate.getMonth() + 1;
-        const monthPad = String(month).padStart(2, '0');
+        const currentTotalMin = workingDate.getHours() * 60 + workingDate.getMinutes();
+        const todayCfg = getDateConfig(workingDate);
+        const schedType = getEffectiveScheduleType(workingDate);
+        const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
+        const tDay = todayCfg.timetableDay || dayNames[workingDate.getDay()];
 
-        const candidateNames = [];
-        // 1. 各校時チャイム（ST1, 1限〜7限, 清掃, ST2）
-        const periods = ["ST1", "1限", "2限", "3限", "4限", "5限", "6限", "清掃", "ST2", "7限"];
-        periods.forEach(p => {
-          const normP = normalize(p);
-          const fullP = convertToFullWidthNumber(normP);
-          [dayJa, dayEn].forEach(d => {
-            [normP, fullP].forEach(pp => {
-              candidateNames.push(`${d}_${pp}_${month}.m4a`, `${d}_${pp}_${month}.mp3`, `${d}_${pp}.m4a`, `${d}_${pp}.mp3`);
-            });
-          });
-          [normP, fullP].forEach(pp => {
-            candidateNames.push(`${pp}_${month}.m4a`, `${pp}_${month}.mp3`, `${pp}.m4a`, `${pp}.mp3`);
-          });
+        // 1. 現在時刻から「これから鳴る直近のコマ」を先に並べ、終了済みコマを後ろに回す
+        const baseList = (schedType === 'short') ? scheduleShort : scheduleNormal;
+        const upcomingPeriods = [];
+        const pastPeriods = [];
+        baseList.forEach(p => {
+          const [sh, sm] = p.start.split(':').map(Number);
+          const sMin = sh * 60 + sm;
+          if (sMin >= currentTotalMin - 3) upcomingPeriods.push(p.period);
+          else pastPeriods.push(p.period);
         });
+        const orderedPeriods = [...upcomingPeriods, ...pastPeriods];
 
-        // 2. 曜日チャイム・共通チャイム
-        [`chime_${dayEn}`, `chime_${dayJa}`, `チャイム_${dayEn}`, `チャイム_${dayJa}`, 'chime', 'チャイム'].forEach(base => {
-          candidateNames.push(`${base}_${month}.m4a`, `${base}_${month}.mp3`, `${base}_${monthPad}.m4a`, `${base}_${monthPad}.mp3`, `${base}.m4a`, `${base}.mp3`);
+        // 2. 優先度順に候補リストを構築（直近コマ → 残りコマ → 1限前テスト用 → 自考自成 → 下校音楽 → 動画配信音声）
+        const orderedCandidateNames = [];
+        orderedPeriods.forEach(p => {
+          orderedCandidateNames.push(...buildCandidatesForPeriod(p, workingDate));
         });
+        // テストボタン（🔔音 / 1限前）用の1限チャイムも上位確保
+        orderedCandidateNames.push(...buildCandidatesForPeriod("1限", workingDate));
+        orderedCandidateNames.push(...expandAudioBaseNames(['自考自成タイム', '自考自成', 'jiko']));
+        orderedCandidateNames.push(...expandAudioBaseNames(['gekou', '下校']));
 
-        // 3. 下校音楽・自考自成タイム音楽
-        candidateNames.push(...expandAudioBaseNames(['gekou', '下校']));
-        candidateNames.push(...expandAudioBaseNames(['自考自成タイム', '自考自成', 'jiko']));
+        // 本日の動画配信シートに設定された音声ファイルも先読み対象に追加
+        if (Array.isArray(cachedTimetableData.videoSchedules)) {
+          const curY = workingDate.getFullYear();
+          const curM = workingDate.getMonth() + 1;
+          const curD = workingDate.getDate();
+          cachedTimetableData.videoSchedules.forEach(item => {
+            const rawDate = getRowField(item, "日付", "date");
+            const rawSrc = getRowField(item, "動画urlまたはファイル名", "urlまたはファイル", "jrlまたはファイル", "src", "url", "file");
+            if (rawSrc && isAudioMedia(rawSrc) && matchDateKeyOrValue(rawDate, curY, curM, curD)) {
+              orderedCandidateNames.push(rawSrc);
+            }
+          });
+        }
 
-        // ドライブ上に実在するファイルIDだけを重複なく抽出
+        // ドライブ上に存在するfileIdを優先順位を保ったまま重複排除
         const fileIdsToPreload = [];
         const seenIds = new Set();
-        [...new Set(candidateNames)].forEach(name => {
+        [...new Set(orderedCandidateNames)].forEach(name => {
           const entry = findCloudMediaEntry(name);
           if (entry && entry.url && entry.url.startsWith('drive_id:')) {
             const fid = entry.url.slice('drive_id:'.length).trim();
@@ -965,15 +2535,27 @@
           }
         });
 
-        // GASへの負荷を避けるため1ファイルずつ順番にバックグラウンド取得
-        for (const item of fileIdsToPreload) {
-          if (!isSoundEnabled) break;
-          try {
-            await fetchOnDemandAudioDataUrl(item.id);
-          } catch (e) {
-            // 個別失敗は無視して次へ
+        // 3. 最優先の1曲（直近で鳴るチャイム）は単独で即座に取得完了させる
+        if (fileIdsToPreload.length > 0 && isSoundEnabled) {
+          const firstItem = fileIdsToPreload.shift();
+          try { await fetchOnDemandAudioDataUrl(firstItem.id); } catch (e) {}
+        }
+
+        // 4. 残りの曲は 3並列ワーカーで高速ダウンロード（所要時間を約1/3に短縮）
+        const CONCURRENCY = 3;
+        let cursor = 0;
+        async function worker() {
+          while (cursor < fileIdsToPreload.length && isSoundEnabled) {
+            const idx = cursor++;
+            const item = fileIdsToPreload[idx];
+            try { await fetchOnDemandAudioDataUrl(item.id); } catch (e) {}
           }
         }
+        const workers = [];
+        for (let w = 0; w < Math.min(CONCURRENCY, fileIdsToPreload.length); w++) {
+          workers.push(worker());
+        }
+        await Promise.all(workers);
       } finally {
         isPreloadingAudio = false;
       }
@@ -1025,6 +2607,7 @@
     function updateLayoutSizes() {
       const container = document.getElementById('time-table-rows');
       if (!container) return;
+      
       const containerH = container.clientHeight;
       if (containerH <= 0) return;
 
@@ -1595,13 +3178,26 @@
         const fullPeriod = convertToFullWidthNumber(normPeriod);
 
         const group1 = [...new Set([
-          `${dayJa}_${normPeriod}`, `${dayJa}_${fullPeriod}`, `${dayJa}_${rawPeriod}`,
-          `${dayEn}_${normPeriod}`, `${dayEn}_${fullPeriod}`, `${dayEn}_${rawPeriod}`
+          `${dayJa}_${normPeriod}`,
+          `${dayJa}_${fullPeriod}`,
+          `${dayJa}_${rawPeriod}`,
+          `${dayEn}_${normPeriod}`,
+          `${dayEn}_${fullPeriod}`,
+          `${dayEn}_${rawPeriod}`
         ].filter(Boolean))];
 
-        const group2 = [...new Set([normPeriod, fullPeriod, rawPeriod].filter(Boolean))];
+        const group2 = [...new Set([
+          normPeriod,
+          fullPeriod,
+          rawPeriod
+        ].filter(Boolean))];
 
-        const group3 = [`chime_${dayEn}`, `chime_${dayJa}`, `チャイム_${dayEn}`, `チャイム_${dayJa}`];
+        const group3 = [
+          `chime_${dayEn}`,
+          `chime_${dayJa}`,
+          `チャイム_${dayEn}`,
+          `チャイム_${dayJa}`
+        ];
         if (chimeFiles[currentDay]) {
           const baseName = chimeFiles[currentDay].replace(/\.(mp3|m4a)$/i, '');
           group3.unshift(baseName);
@@ -1629,7 +3225,10 @@
 
         function tryPlayNext() {
           if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-          if (currentIndex >= uniqueCandidates.length) return;
+          if (currentIndex >= uniqueCandidates.length) {
+            console.warn("[Audio] 再生可能なチャイムファイルが見つかりませんでした。");
+            return;
+          }
           const fileToPlay = uniqueCandidates[currentIndex++];
           resolveAudioPlaybackUrl(fileToPlay)
             .then(srcUrl => {
@@ -1639,11 +3238,15 @@
               return registerAndPlayAudio(audio);
             })
             .catch(err => {
-              if (thisToken === currentChimePlayToken && isSoundEnabled) tryPlayNext();
+              if (thisToken === currentChimePlayToken && isSoundEnabled) {
+                tryPlayNext();
+              }
             });
         }
         tryPlayNext();
-      } catch (err) {}
+      } catch (err) {
+        console.error("チャイム再生例外:", err);
+      }
     }
 
     function testPlayAudioChime() {
@@ -1682,7 +3285,10 @@
         let idx = 0;
         function tryPlayEventAudio() {
           if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-          if (idx >= candidates.length) return;
+          if (idx >= candidates.length) {
+            console.warn("[Audio] 行事音楽ファイルが見つかりません:", cleanName);
+            return;
+          }
           const file = candidates[idx++];
           resolveAudioPlaybackUrl(file)
             .then(srcUrl => {
@@ -1692,11 +3298,22 @@
               return registerAndPlayAudio(audio);
             })
             .catch(e => {
-              if (thisToken === currentChimePlayToken && isSoundEnabled) tryPlayEventAudio();
+              if (thisToken === currentChimePlayToken && isSoundEnabled) {
+                tryPlayEventAudio();
+              }
             });
         }
         tryPlayEventAudio();
-      } catch (err) {}
+      } catch (err) {
+        console.error("行事音楽再生エラー:", err);
+      }
+    }
+
+    function getMonthlyMusicCandidates(baseName) {
+      if (Array.isArray(baseName)) {
+        return expandAudioBaseNames(baseName);
+      }
+      return expandAudioBaseNames([baseName]);
     }
 
     function playDismissalMusic() {
@@ -1711,7 +3328,10 @@
 
         function tryPlayGekou() {
           if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-          if (idx >= candidates.length) return;
+          if (idx >= candidates.length) {
+            console.warn("[Audio] 再生可能な下校音楽ファイルが見つかりませんでした。");
+            return;
+          }
           const file = candidates[idx++];
           resolveAudioPlaybackUrl(file)
             .then(srcUrl => {
@@ -1722,11 +3342,15 @@
               return registerAndPlayAudio(gekouAudioPlayer);
             })
             .catch(e => {
-              if (thisToken === currentChimePlayToken && isSoundEnabled) tryPlayGekou();
+              if (thisToken === currentChimePlayToken && isSoundEnabled) {
+                tryPlayGekou();
+              }
             });
         }
         tryPlayGekou();
-      } catch (err) {}
+      } catch (err) {
+        console.error("下校音楽再生エラー:", err);
+      }
     }
 
     function stopDismissalMusic() {
@@ -1819,7 +3443,10 @@
 
         function tryPlayJiko() {
           if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-          if (idx >= candidates.length) return;
+          if (idx >= candidates.length) {
+            console.warn("[Audio] 再生可能な自考自成音楽ファイルが見つかりませんでした。");
+            return;
+          }
           const file = candidates[idx++];
           resolveAudioPlaybackUrl(file)
             .then(srcUrl => {
@@ -1829,7 +3456,9 @@
               return registerAndPlayAudio(audio);
             })
             .catch(e => {
-              if (thisToken === currentChimePlayToken && isSoundEnabled) tryPlayJiko();
+              if (thisToken === currentChimePlayToken && isSoundEnabled) {
+                tryPlayJiko();
+              }
             });
         }
         tryPlayJiko();
@@ -1861,23 +3490,30 @@
       const k = String(rawKey).trim();
       if (!k) return false;
 
+      // 1. ISO形式（UTC時刻付き）は日本時間（JST）として月日を照合
       if (k.includes('T') && (k.endsWith('Z') || /[+-]\d{2}:?\d{2}$/.test(k))) {
         const parsed = new Date(k);
         if (!isNaN(parsed.getTime())) {
           const jstDate = new Date(parsed.toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
-          if (jstDate.getMonth() + 1 === m && jstDate.getDate() === d) return true;
+          if (jstDate.getMonth() + 1 === m && jstDate.getDate() === d) {
+            return true;
+          }
         }
       }
 
+      // 2. スプレッドシート日付シリアル値（例: 46339）対応
       if (/^\d{5}(\.\d+)?$/.test(k)) {
         const serial = Math.floor(Number(k));
         if (serial >= 40000 && serial <= 65000) {
           const utcMs = (serial - 25569) * 86400 * 1000;
           const jstDate = new Date(new Date(utcMs).toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
-          if (jstDate.getMonth() + 1 === m && jstDate.getDate() === d) return true;
+          if (jstDate.getMonth() + 1 === m && jstDate.getDate() === d) {
+            return true;
+          }
         }
       }
 
+      // 3. 数値配列抽出による照合（M/D, M-D, YYYY/M/D, YYYY-M-D, M月D日 等）
       const nums = k.match(/\d+/g);
       if (!nums) return false;
       if (nums.length === 2) {
@@ -1901,26 +3537,40 @@
       const mPad = String(m).padStart(2, '0');
       const dPad = String(d).padStart(2, '0');
 
+      // 配列形式の場合（[{ 日付: "11/13", ... }, ...]）
       if (Array.isArray(cal)) {
         for (let i = 0; i < cal.length; i++) {
           const row = cal[i];
           if (!row || typeof row !== 'object') continue;
           const dateVal = row.date || row["日付"] || getFlexibleValue(row, "日付") || getFlexibleValue(row, "date");
-          if (matchDateKeyOrValue(dateVal, y, m, d)) return row;
+          if (matchDateKeyOrValue(dateVal, y, m, d)) {
+            return row;
+          }
         }
         return null;
       }
 
-      let c = cal[`${m}-${d}`] || cal[`${mPad}-${dPad}`] || cal[`${y}-${mPad}-${dPad}`] || cal[`${y}-${m}-${d}`] ||
-              cal[`${m}/${d}`] || cal[`${mPad}/${dPad}`] || cal[`${y}/${mPad}/${dPad}`] || cal[`${y}/${m}/${d}`];
+      // 連想配列（オブジェクト）形式の場合
+      let c = cal[`${m}-${d}`] ||
+              cal[`${mPad}-${dPad}`] ||
+              cal[`${y}-${mPad}-${dPad}`] ||
+              cal[`${y}-${m}-${d}`] ||
+              cal[`${m}/${d}`] ||
+              cal[`${mPad}/${dPad}`] ||
+              cal[`${y}/${mPad}/${dPad}`] ||
+              cal[`${y}/${m}/${d}`];
       if (c) return c;
 
       for (let k in cal) {
-        if (matchDateKeyOrValue(k, y, m, d)) return cal[k];
+        if (matchDateKeyOrValue(k, y, m, d)) {
+          return cal[k];
+        }
         const row = cal[k];
         if (row && typeof row === 'object') {
           const dateVal = row.date || row["日付"] || getFlexibleValue(row, "日付") || getFlexibleValue(row, "date");
-          if (matchDateKeyOrValue(dateVal, y, m, d)) return row;
+          if (matchDateKeyOrValue(dateVal, y, m, d)) {
+            return row;
+          }
         }
       }
       return null;
@@ -1932,16 +3582,26 @@
       const isDefaultWeekend = (dateObj.getDay() === 0 || dateObj.getDay() === 6);
 
       let config = {
-        isHoliday: isDefaultWeekend, scheduleType: "normal", timetableDay: normalDayStr,
-        eventTitle: "", eventNotice: "", jikoStatus: "なし", dismissalBroadcast: true,
-        dismissalOffsetMin: null, dismissalDurationMin: null, sleepStart: null, sleepEnd: null,
-        hasEvent: false, _matchedRow: false
+        isHoliday: isDefaultWeekend,
+        scheduleType: "normal",
+        timetableDay: normalDayStr,
+        eventTitle: "",
+        eventNotice: "",
+        jikoStatus: "なし",
+        dismissalBroadcast: true,
+        dismissalOffsetMin: null,
+        dismissalDurationMin: null,
+        sleepStart: null,
+        sleepEnd: null,
+        hasEvent: false,
+        _matchedRow: false
       };
 
       const c = findCalendarRowForDate(dateObj);
       if (c) {
         config._matchedRow = true;
 
+        // C列: 登校区分（英語キー・日本語ヘッダー両対応）
         let rawStatus = String(c.status || getFlexibleValue(c, "登校区分") || getFlexibleValue(c, "status") || "").trim();
         if (rawStatus !== "") {
           const sLower = rawStatus.toLowerCase();
@@ -1956,34 +3616,48 @@
           config.isHoliday = isDefaultWeekend;
         }
 
+        // D列: 日課設定（英語キー・日本語ヘッダー両対応）
         let rawSchedule = normalize(String(c.schedule || getFlexibleValue(c, "日課設定") || getFlexibleValue(c, "日課") || getFlexibleValue(c, "schedule") || "")).toLowerCase();
-        if (rawSchedule.includes("short") || rawSchedule.includes("45")) config.scheduleType = "short";
-        else if (rawSchedule.includes("special") || rawSchedule.includes("特別")) config.scheduleType = "special";
-        else if (rawSchedule.includes("event") || rawSchedule === "行事") config.scheduleType = "event";
-        else config.scheduleType = "normal";
+        if (rawSchedule.includes("short") || rawSchedule.includes("45")) {
+          config.scheduleType = "short";
+        } else if (rawSchedule.includes("special") || rawSchedule.includes("特別")) {
+          config.scheduleType = "special";
+        } else if (rawSchedule.includes("event") || rawSchedule === "行事") {
+          config.scheduleType = "event";
+        } else {
+          config.scheduleType = "normal";
+        }
 
+        // F列: 行事日課トリガー（入力されているときに行事日課を取り入れる）
         let rawEventTrigger = String(c.eventSchedule || c.eventTitle || getFlexibleValue(c, "行事日課") || getFlexibleValue(c, "eventschedule") || getFlexibleValue(c, "eventtitle") || "").trim();
         if (rawEventTrigger !== "" && rawEventTrigger !== "なし" && rawEventTrigger !== "無" && rawEventTrigger !== "-") {
           config.eventTitle = rawEventTrigger;
           config.hasEvent = true;
         }
 
+        // E列: 時間割（振替曜日）
         const rawTargetDay = String(c.targetDay || getFlexibleValue(c, "時間割") || getFlexibleValue(c, "targetday") || "").trim();
         if (rawTargetDay) config.timetableDay = rawTargetDay;
 
+        // G列: 行事・連絡（テロップ）
         const rawEventNotice = String(c.eventNotice || getFlexibleValue(c, "行事・連絡") || getFlexibleValue(c, "行事連絡") || getFlexibleValue(c, "連絡") || getFlexibleValue(c, "eventnotice") || "").trim();
         if (rawEventNotice) config.eventNotice = rawEventNotice;
 
+        // H列: 自考自成タイム
         const rawJiko = String(c.jikoStatus || getFlexibleValue(c, "自考自成") || getFlexibleValue(c, "jikostatus") || "").trim();
         if (rawJiko) config.jikoStatus = rawJiko;
 
+        // I列: 下校放送
         const rawGekou = (c.gekouStatus !== undefined && c.gekouStatus !== null && c.gekouStatus !== "")
           ? String(c.gekouStatus).trim()
           : getFlexibleValue(c, "下校放送") || getFlexibleValue(c, "gekoustatus");
         if (rawGekou !== "") {
           const gs = rawGekou.toLowerCase();
-          if (gs === "なし" || gs === "off" || gs === "無" || gs === "false") config.dismissalBroadcast = false;
-          else if (gs === "あり" || gs === "on" || gs === "有" || gs === "true") config.dismissalBroadcast = true;
+          if (gs === "なし" || gs === "off" || gs === "無" || gs === "false") {
+            config.dismissalBroadcast = false;
+          } else if (gs === "あり" || gs === "on" || gs === "有" || gs === "true") {
+            config.dismissalBroadcast = true;
+          }
         }
 
         const notice = String(config.eventNotice || "");
@@ -2010,6 +3684,7 @@
             if (val) config.sleepEnd = val;
           }
         }
+
         return config;
       }
       return config;
@@ -2048,7 +3723,7 @@
         `${GAS_WEB_APP_URL}`,
         ``,
         `■ Googleドライブ連携メディア: ${mfSummary}`,
-        `■ 本日用音声のメモリ先読み完了数: ${preloadedCount}曲`,
+        `■ 本日用音声の高速キャッシュ完了数: ${preloadedCount}曲（IndexedDB永続保存対応）`,
         `■ 受信JSONのトップキー: ${topKeys}`,
         `■ lessonsByGradeキー: ${lbgKeys} / 1年先頭行: ${g1Sample}`,
         `■ カレンダー形式: ${calType}`,
@@ -2102,7 +3777,10 @@
       unlockAudioManual();
       const now = new Date();
       let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      if (getDateConfig(targetDate).isHoliday) targetDate = getNextSchoolDate(targetDate);
+      
+      if (getDateConfig(targetDate).isHoliday) {
+        targetDate = getNextSchoolDate(targetDate);
+      }
       
       const y = targetDate.getFullYear();
       const m = String(targetDate.getMonth() + 1).padStart(2, '0');
@@ -2143,7 +3821,10 @@
 
       if (timeInput.value && timeInput.value.includes(':')) {
         const parts = timeInput.value.split(':').map(Number);
-        if (!isNaN(parts[0]) && !isNaN(parts[1])) { hh = parts[0]; mm = parts[1]; }
+        if (!isNaN(parts[0]) && !isNaN(parts[1])) {
+          hh = parts[0];
+          mm = parts[1];
+        }
       }
 
       let totalMin = (hh * 60 + mm + deltaMin) % 1440;
@@ -2161,6 +3842,7 @@
         formatDateWithDay(dateInput);
         return;
       }
+
       updateSimulatedDateTime();
     }
 
@@ -2179,6 +3861,7 @@
       }
       const container = document.getElementById('time-table-rows');
       if (container) container.scrollTop = 0;
+
       updateDisplay(true);
     }
 
@@ -2190,6 +3873,7 @@
       resetAudioAndState();
       const container = document.getElementById('time-table-rows');
       if (container) container.scrollTop = 0;
+
       wakeFromSleep();
       updateDisplay(true);
     }
@@ -2200,7 +3884,10 @@
     }
 
     function fetchTimetableData() {
-      if (!navigator.onLine) { updateOnlineStatus(); return; }
+      if (!navigator.onLine) {
+        updateOnlineStatus();
+        return;
+      }
       if (GAS_WEB_APP_URL.includes('ここに')) return;
       const existing = document.getElementById('jsonp-timetable-script');
       if (existing) existing.remove();
@@ -2222,7 +3909,9 @@
       const normTarget = normalize(cleanName).toLowerCase();
       for (const key in mf) {
         if (key === '_error') continue;
-        if (normalize(key).toLowerCase() === normTarget) return { key, url: mf[key] };
+        if (normalize(key).toLowerCase() === normTarget) {
+          return { key, url: mf[key] };
+        }
       }
       return null;
     }
@@ -2230,9 +3919,13 @@
     function resolveMediaUrl(fileName) {
       if (!fileName) return "";
       const cleanName = String(fileName).trim();
-      if (cleanName.startsWith('http://') || cleanName.startsWith('https://') || cleanName.startsWith('data:')) return cleanName;
+      if (cleanName.startsWith('http://') || cleanName.startsWith('https://') || cleanName.startsWith('data:')) {
+        return cleanName;
+      }
       const entry = findCloudMediaEntry(cleanName);
-      if (entry && entry.url) return entry.url;
+      if (entry && entry.url) {
+        return entry.url;
+      }
       return cleanName;
     }
 
@@ -2243,7 +3936,9 @@
       if (cloudKeys.length === 0) return candidates;
 
       const matched = candidates.filter(c => findCloudMediaEntry(c) !== null);
-      if (matched.length > 0) return matched;
+      if (matched.length > 0) {
+        return matched;
+      }
       return candidates;
     }
 
@@ -2290,7 +3985,15 @@
       const gData = buildGradeLessonsData(gradeNum, scheduleType, timetableDay, hasEvent, eventTitle);
       if (!gData || !gData.schedule || !gData.notices) return "";
 
-      if (isAfterSchoolOrHoliday || currentTotalMin < 8 * 60 + 30) {
+      if (isAfterSchoolOrHoliday) {
+        for (let p of gData.schedule) {
+          const normP = normalize(p.period);
+          if (gData.notices[normP]) return gData.notices[normP];
+        }
+        return "";
+      }
+
+      if (currentTotalMin < 8 * 60 + 30) {
         for (let p of gData.schedule) {
           const normP = normalize(p.period);
           if (gData.notices[normP]) return gData.notices[normP];
@@ -2301,7 +4004,9 @@
       for (let p of gData.schedule) {
         const [sh, sm] = p.start.split(':').map(Number);
         const [eh, em] = p.end.split(':').map(Number);
-        if (currentTotalMin >= (sh * 60 + sm) && currentTotalMin < (eh * 60 + em)) {
+        const sMin = sh * 60 + sm;
+        const eMin = eh * 60 + em;
+        if (currentTotalMin >= sMin && currentTotalMin < eMin) {
           const normP = normalize(p.period);
           if (gData.notices[normP]) return gData.notices[normP];
         }
@@ -2309,12 +4014,14 @@
 
       for (let p of gData.schedule) {
         const [sh, sm] = p.start.split(':').map(Number);
-        if (currentTotalMin < (sh * 60 + sm)) {
+        const sMin = sh * 60 + sm;
+        if (currentTotalMin < sMin) {
           const normP = normalize(p.period);
           if (gData.notices[normP]) return gData.notices[normP];
           break;
         }
       }
+
       return "";
     }
 
@@ -2322,10 +4029,14 @@
       const parts = [];
       const cleanBase = String(baseText || "").trim();
       if (cleanBase) parts.push(cleanBase);
+
       gradeNotices.forEach(item => {
         const t = String(item.text || "").trim();
-        if (t) parts.push(item.label ? `${item.label}${t}` : t);
+        if (t) {
+          parts.push(item.label ? `${item.label}${t}` : t);
+        }
       });
+
       return parts.join(" ◆ ");
     }
 
@@ -2340,12 +4051,18 @@
       boxElem.style.display = "flex";
       textElem.textContent = raw;
 
-      if (marqueeAnimFrame) { cancelAnimationFrame(marqueeAnimFrame); marqueeAnimFrame = null; }
+      if (marqueeAnimFrame) {
+        cancelAnimationFrame(marqueeAnimFrame);
+        marqueeAnimFrame = null;
+      }
 
       if (staticMode) {
-        currentMarqueeText = raw; isMarqueeStaticMode = true;
-        boxElem.style.justifyContent = "center"; textElem.style.position = "static";
-        textElem.style.transform = "none"; textElem.style.fontSize = "38px";
+        currentMarqueeText = raw;
+        isMarqueeStaticMode = true;
+        boxElem.style.justifyContent = "center";
+        textElem.style.position = "static";
+        textElem.style.transform = "none";
+        textElem.style.fontSize = "38px";
         return;
       }
 
@@ -2359,7 +4076,8 @@
       if (fitsWithoutScroll) {
         textElem.style.left = "50%";
         textElem.style.transform = "translateX(-50%)";
-        currentMarqueeText = raw; isMarqueeStaticMode = false;
+        currentMarqueeText = raw;
+        isMarqueeStaticMode = false;
         return;
       }
 
@@ -2367,7 +4085,9 @@
       if (currentMarqueeText === raw && !isMarqueeStaticMode) {
         function resumeStep() {
           marqueePos -= 2.2;
-          if (marqueePos < -textElem.scrollWidth) marqueePos = boxElem.clientWidth;
+          if (marqueePos < -textElem.scrollWidth) {
+            marqueePos = boxElem.clientWidth;
+          }
           textElem.style.transform = `translateX(${marqueePos}px)`;
           marqueeAnimFrame = requestAnimationFrame(resumeStep);
         }
@@ -2375,12 +4095,15 @@
         return;
       }
 
-      currentMarqueeText = raw; isMarqueeStaticMode = false;
+      currentMarqueeText = raw;
+      isMarqueeStaticMode = false;
       marqueePos = boxElem.clientWidth;
 
       function step() {
         marqueePos -= 2.2;
-        if (marqueePos < -textElem.scrollWidth) marqueePos = boxElem.clientWidth;
+        if (marqueePos < -textElem.scrollWidth) {
+          marqueePos = boxElem.clientWidth;
+        }
         textElem.style.transform = `translateX(${marqueePos}px)`;
         marqueeAnimFrame = requestAnimationFrame(step);
       }
@@ -2395,24 +4118,46 @@
       return String(text).replace(/[0-9]/g, s => String.fromCharCode(s.charCodeAt(0) + 0xFEE0));
     }
 
+    // チームデータ(A, B, C)に基づいて、表示モード（全体、1組・2組、チームA/B/C）を厳密に判定
     function checkDisplayMode(classData, isEvent = false) {
       if (isEvent) return 'all';
       if (!classData || !classData.A) return 'normal';
+
       const subjA = String(classData.A.subject || '').trim();
       const normA = normalize(subjA);
       if (!normA || normA === '---') return 'normal';
-      if (normA.includes("清掃") || normA.includes("自考自成") || normA.includes("行事") || normA.includes("式典")) return 'all';
+
+      if (normA.includes("清掃") || normA.includes("自考自成") || normA.includes("行事") || normA.includes("式典")) {
+        return 'all';
+      }
 
       const subjB = String(classData.B && classData.B.subject ? classData.B.subject : '').trim();
       const subjC = String(classData.C && classData.C.subject ? classData.C.subject : '').trim();
+
       const hasA = (normA !== '' && normA !== '---');
       const hasB = (normalize(subjB) !== '' && normalize(subjB) !== '---');
       const hasC = (normalize(subjC) !== '' && normalize(subjC) !== '---');
 
-      if (!hasB && !hasC) return 'all';
-      if (hasB && !hasC) return 'class';
-      if (hasA && hasB && hasC) return 'normal';
-      if (normA.includes("学活") || normA.includes("学級活動") || normA.includes("道徳") || normA.includes("総合") || normA.includes("ST") || normA.includes("ｓｔ")) return 'class';
+      // ルール1: B・Cともに空欄の場合は「全体」表示
+      if (!hasB && !hasC) {
+        return 'all';
+      }
+
+      // ルール2: Bには入力があり、Cのみ空欄の場合は「1組・2組」表示
+      if (hasB && !hasC) {
+        return 'class';
+      }
+
+      // ルール3: A・B・Cすべて入っている場合は「チームA/B/C」表示
+      if (hasA && hasB && hasC) {
+        return 'normal';
+      }
+
+      // フォールバック（キーワードによる判定）
+      if (normA.includes("学活") || normA.includes("学級活動") || normA.includes("道徳") || normA.includes("総合") || normA.includes("ST") || normA.includes("ｓｔ")) {
+        return 'class';
+      }
+
       return 'normal';
     }
 
@@ -2435,6 +4180,7 @@
 
       const currentMin = now.getHours() * 60 + now.getMinutes();
       const cfg = getDateConfig(now);
+
       const effectiveStartStr = cfg.sleepStart || userSleepStart || "18:00";
       const effectiveEndStr = cfg.sleepEnd || userSleepEnd || "07:00";
 
@@ -2443,17 +4189,22 @@
       const startMin = (isNaN(sh) ? 18 : sh) * 60 + (isNaN(sm) ? 0 : sm);
       const endMin = (isNaN(eh) ? 7 : eh) * 60 + (isNaN(em) ? 0 : em);
 
-      let isNightWindow = (startMin > endMin)
-        ? (currentMin >= startMin || currentMin < endMin)
-        : (currentMin >= startMin && currentMin < endMin);
+      let isNightWindow = false;
+      if (startMin > endMin) {
+        isNightWindow = (currentMin >= startMin || currentMin < endMin);
+      } else {
+        isNightWindow = (currentMin >= startMin && currentMin < endMin);
+      }
 
       const isAwake = (Date.now() - lastUserActionTime) < WAKE_DURATION_MS;
       const shouldSleep = isNightWindow && !hasActiveLessons;
 
       if (shouldSleep && !isAwake) {
         sleepOverlay.style.display = "flex";
+        const hStr = String(now.getHours()).padStart(2, '0');
+        const mStr = String(now.getMinutes()).padStart(2, '0');
         const clk = document.getElementById('sleep-clock');
-        if (clk) clk.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        if (clk) clk.textContent = `${hStr}:${mStr}`;
       } else {
         sleepOverlay.style.display = "none";
       }
@@ -2472,7 +4223,9 @@
     function extractDriveFileId(rawOrResolved) {
       if (!rawOrResolved) return null;
       const str = String(rawOrResolved).trim();
-      if (str.startsWith('drive_id:')) return str.slice('drive_id:'.length).trim();
+      if (str.startsWith('drive_id:')) {
+        return str.slice('drive_id:'.length).trim();
+      }
       const m1 = str.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (m1 && m1[1]) return m1[1];
       const m2 = str.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
@@ -2498,6 +4251,7 @@
     function matchesGradeForVideo(targetGrade, curGrade) {
       const normTarget = normalize(targetGrade).toLowerCase();
       const normCur = normalize(curGrade).toLowerCase();
+
       if (!normTarget || normTarget.includes('全') || normTarget === 'all') return true;
       if (normTarget.includes('1') && normCur === '1') return true;
       if (normTarget.includes('2') && normCur === '2') return true;
@@ -2524,13 +4278,25 @@
             }
             deliveryAudioPlayer = new Audio(audioSrc);
             deliveryAudioPlayer.muted = !isSoundEnabled;
-            deliveryAudioPlayer.onended = () => { logDeliveryEvent(`再生完了: ${rawSrc}`); stopVideoPlayback(); };
-            deliveryAudioPlayer.onerror = () => { logDeliveryEvent(`再生失敗(読込エラー): ${rawSrc}`); stopVideoPlayback(); };
-            return registerAndPlayAudio(deliveryAudioPlayer).then(() => {
-              logDeliveryEvent(`再生開始: ${rawSrc} (${videoItem.time || ""})`);
-            });
+            deliveryAudioPlayer.onended = () => {
+              logDeliveryEvent(`再生完了: ${rawSrc}`);
+              stopVideoPlayback();
+            };
+            deliveryAudioPlayer.onerror = (err) => {
+              console.error("[Audio] 音声配信ファイル再生エラー:", err);
+              logDeliveryEvent(`再生失敗(読込エラー): ${rawSrc}`);
+              stopVideoPlayback();
+            };
+            return registerAndPlayAudio(deliveryAudioPlayer)
+              .then(() => {
+                logDeliveryEvent(`再生開始: ${rawSrc} (${videoItem.time || ""})`);
+              });
           })
-          .catch(() => { logDeliveryEvent(`再生失敗: ${rawSrc}`); stopVideoPlayback(); });
+          .catch(err => {
+            console.warn("[Audio] オンデマンド取得または再生エラー:", err);
+            logDeliveryEvent(`再生失敗: ${rawSrc}`);
+            stopVideoPlayback();
+          });
         return;
       }
 
@@ -2541,11 +4307,18 @@
       if (!overlay || !videoEl || !ytWrap) return;
 
       overlay.style.display = 'flex';
+
       const resolvedForVideo = resolveMediaUrl(rawSrc);
       const driveId = !ytId ? (extractDriveFileId(resolvedForVideo) || extractDriveFileId(rawSrc)) : null;
 
       if (ytId) {
-        if (typeof YT === 'undefined' || !YT.Player) { stopVideoPlayback(); return; }
+        if (typeof YT === 'undefined' || !YT.Player) {
+          console.warn("[YouTube] YouTube APIが未ロードのため再生をスキップしました。");
+          logDeliveryEvent(`YouTube未ロード: ${rawSrc}`);
+          stopVideoPlayback();
+          return;
+        }
+
         videoEl.pause();
         videoEl.style.display = 'none';
         if (driveFrame) { driveFrame.src = 'about:blank'; driveFrame.style.display = 'none'; }
@@ -2554,11 +4327,20 @@
 
         if (!ytPlayer) {
           ytPlayer = new YT.Player('youtube-player', {
-            height: '100%', width: '100%', videoId: ytId,
-            playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1, 'fs': 0 },
+            height: '100%',
+            width: '100%',
+            videoId: ytId,
+            playerVars: {
+              'autoplay': 1, 'controls': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1, 'fs': 0
+            },
             events: {
-              'onReady': (evt) => { if (isSoundEnabled) evt.target.unMute(); else evt.target.mute(); evt.target.playVideo(); },
-              'onStateChange': (evt) => { if (evt.data === YT.PlayerState.ENDED) stopVideoPlayback(); }
+              'onReady': (evt) => {
+                if (isSoundEnabled) evt.target.unMute(); else evt.target.mute();
+                evt.target.playVideo();
+              },
+              'onStateChange': (evt) => {
+                if (evt.data === YT.PlayerState.ENDED) stopVideoPlayback();
+              }
             }
           });
         } else {
@@ -2570,34 +4352,56 @@
         videoEl.pause();
         videoEl.style.display = 'none';
         ytWrap.style.display = 'none';
-        if (ytPlayer && typeof ytPlayer.stopVideo === 'function') { try { ytPlayer.stopVideo(); } catch (e) {} }
+        if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+          try { ytPlayer.stopVideo(); } catch (e) {}
+        }
+
         driveFrame.style.display = 'block';
         driveFrame.src = `https://drive.google.com/file/d/${driveId}/preview?autoplay=1`;
         logDeliveryEvent(`Googleドライブ動画再生開始: ${rawSrc} (${driveId})`);
       } else {
         ytWrap.style.display = 'none';
         if (driveFrame) { driveFrame.src = 'about:blank'; driveFrame.style.display = 'none'; }
-        if (ytPlayer && typeof ytPlayer.stopVideo === 'function') { try { ytPlayer.stopVideo(); } catch (e) {} }
+        if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+          try { ytPlayer.stopVideo(); } catch (e) {}
+        }
 
         let videoSrc = resolvedForVideo;
         if (videoSrc === rawSrc) {
-          if (!videoSrc.toLowerCase().endsWith('.mp4') && !videoSrc.includes('.')) videoSrc += '.mp4';
-          if (!videoSrc.startsWith('http') && !videoSrc.startsWith('/') && !videoSrc.startsWith('./')) videoSrc = './' + videoSrc;
+          if (!videoSrc.toLowerCase().endsWith('.mp4') && !videoSrc.includes('.')) {
+            videoSrc += '.mp4';
+          }
+          if (!videoSrc.startsWith('http') && !videoSrc.startsWith('/') && !videoSrc.startsWith('./')) {
+            videoSrc = './' + videoSrc;
+          }
         }
 
         videoEl.style.display = 'block';
         videoEl.src = videoSrc;
         videoEl.muted = !isSoundEnabled;
-        videoEl.onended = () => { logDeliveryEvent(`動画再生完了: ${rawSrc}`); stopVideoPlayback(); };
-        videoEl.onerror = () => { logDeliveryEvent(`動画読込エラー: ${rawSrc}`); stopVideoPlayback(); };
+        videoEl.onended = () => {
+          logDeliveryEvent(`動画再生完了: ${rawSrc}`);
+          stopVideoPlayback();
+        };
+        videoEl.onerror = () => {
+          console.error("mp4動画エラー");
+          logDeliveryEvent(`動画読込エラー: ${rawSrc}`);
+          stopVideoPlayback();
+        };
 
         videoEl.play()
-          .then(() => logDeliveryEvent(`動画再生開始: ${rawSrc}`))
-          .catch(() => {
+          .then(() => {
+            logDeliveryEvent(`動画再生開始: ${rawSrc}`);
+          })
+          .catch(err => {
+            console.warn("自動再生ブロックによりミュートで再試行:", err);
             videoEl.muted = true;
             videoEl.play()
               .then(() => logDeliveryEvent(`動画ミュート再生開始: ${rawSrc}`))
-              .catch(() => { logDeliveryEvent(`動画再生失敗: ${rawSrc}`); stopVideoPlayback(); });
+              .catch(e => {
+                logDeliveryEvent(`動画再生失敗: ${rawSrc}`);
+                stopVideoPlayback();
+              });
           });
       }
     }
@@ -2605,29 +4409,44 @@
     function stopVideoPlayback(manual = false) {
       if (deliveryAudioPlayer) {
         try {
-          deliveryAudioPlayer.onerror = null; deliveryAudioPlayer.onended = null;
-          deliveryAudioPlayer.pause(); deliveryAudioPlayer.currentTime = 0;
-          deliveryAudioPlayer.src = ""; deliveryAudioPlayer.removeAttribute('src'); deliveryAudioPlayer.load();
+          deliveryAudioPlayer.onerror = null;
+          deliveryAudioPlayer.onended = null;
+          deliveryAudioPlayer.pause();
+          deliveryAudioPlayer.currentTime = 0;
+          deliveryAudioPlayer.src = "";
+          deliveryAudioPlayer.removeAttribute('src');
+          deliveryAudioPlayer.load();
         } catch (e) {}
         activeAudioInstances.delete(deliveryAudioPlayer);
         deliveryAudioPlayer = null;
       }
 
       const overlay = document.getElementById('video-overlay');
-      if (overlay) overlay.style.display = 'none';
+      if (overlay) {
+        overlay.style.display = 'none';
+      }
 
       const videoEl = document.getElementById('local-video-player');
       if (videoEl) {
-        videoEl.onerror = null; videoEl.onended = null;
-        videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); videoEl.style.display = 'none';
+        videoEl.onerror = null;
+        videoEl.onended = null;
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.load();
+        videoEl.style.display = 'none';
       }
 
-      if (ytPlayer && typeof ytPlayer.stopVideo === 'function') { try { ytPlayer.stopVideo(); } catch (e) {} }
+      if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+        try { ytPlayer.stopVideo(); } catch (e) {}
+      }
       const ytWrap = document.getElementById('youtube-player-wrap');
       if (ytWrap) ytWrap.style.display = 'none';
 
       const driveFrame = document.getElementById('drive-video-player');
-      if (driveFrame) { driveFrame.src = 'about:blank'; driveFrame.style.display = 'none'; }
+      if (driveFrame) {
+        driveFrame.src = 'about:blank';
+        driveFrame.style.display = 'none';
+      }
 
       currentActiveVideo = null;
     }
@@ -2642,6 +4461,7 @@
       }
     }
 
+    // 柔軟なキー名から値を取得するヘルパー
     function getRowField(row, ...keys) {
       if (!row) return '';
       for (let k in row) {
@@ -2668,7 +4488,9 @@
     }
 
     function checkVideoSchedules(now, currentTotalMin, remainingSchedule) {
+      // 1. 現在再生中の動画・音声がある場合、終了条件をチェック（ただし新規開始スケジュールは後から上書き可能）
       if (currentActiveVideo) {
+        // E列「終了時刻」が明示的に指定されている場合はその時刻で停止
         if (currentActiveVideo.endTime) {
           const endMin = parseTimeToMinutes(currentActiveVideo.endTime);
           if (endMin !== null && currentTotalMin >= endMin) {
@@ -2676,6 +4498,8 @@
             stopVideoPlayback();
           }
         }
+        // 動画（音声以外の映像メディア）の場合は、再生開始後に始まった「次のコマ」が来たら停止
+        // ※音声ファイル（E列空欄）はコマ切り替わりでは強制停止せず、曲の終わりまで自然に再生する
         if (currentActiveVideo && !currentActiveVideo.isAudio && remainingSchedule && remainingSchedule.length > 0) {
           const startedMin = (typeof currentActiveVideo.startedAtTotalMin === 'number') ? currentActiveVideo.startedAtTotalMin : currentTotalMin;
           const futurePeriod = remainingSchedule.find(p => {
@@ -2700,6 +4524,7 @@
       const curHour = now.getHours();
       const curMin = now.getMinutes();
 
+      // 2. スケジュール表を走査し、現在時刻に該当する新規アイテムがあれば再生開始（前の再生が残っていても後勝ちで切り替え）
       cachedTimetableData.videoSchedules.forEach((item, rowIdx) => {
         const rawDate = getRowField(item, "日付", "date");
         const rawTime = getRowField(item, "開始時刻", "時刻", "time");
@@ -2709,38 +4534,51 @@
 
         if (!rawDate || !rawTime || !rawSrc) return;
 
+        // 日付の一致判定
         let isDateMatch = false;
         const dateNums = String(rawDate).match(/\d+/g);
         if (dateNums) {
           if (dateNums.length >= 3) {
-            const y = parseInt(dateNums[0], 10), m = parseInt(dateNums[1], 10), d = parseInt(dateNums[2], 10);
+            const y = parseInt(dateNums[0], 10);
+            const m = parseInt(dateNums[1], 10);
+            const d = parseInt(dateNums[2], 10);
             const fullY = y < 100 ? 2000 + y : y;
             if (fullY === curY && m === curM && d === curD) isDateMatch = true;
           } else if (dateNums.length === 2) {
-            const m = parseInt(dateNums[0], 10), d = parseInt(dateNums[1], 10);
+            const m = parseInt(dateNums[0], 10);
+            const d = parseInt(dateNums[1], 10);
             if (m === curM && d === curD) isDateMatch = true;
           }
         }
         if (!isDateMatch) {
           const cleanDateStr = String(rawDate).trim().replace(/-/g, '/');
           const testStrs = [
-            `${curY}/${curM}/${curD}`, `${curY}/${String(curM).padStart(2,'0')}/${String(curD).padStart(2,'0')}`,
-            `${curM}/${curD}`, `${String(curM).padStart(2,'0')}/${String(curD).padStart(2,'0')}`
+            `${curY}/${curM}/${curD}`,
+            `${curY}/${String(curM).padStart(2,'0')}/${String(curD).padStart(2,'0')}`,
+            `${curM}/${curD}`,
+            `${String(curM).padStart(2,'0')}/${String(curD).padStart(2,'0')}`
           ];
           if (testStrs.some(ts => cleanDateStr.includes(ts))) isDateMatch = true;
         }
+
         if (!isDateMatch) return;
 
+        // 時刻の一致判定
         let isTimeMatch = false;
         const timeNums = String(rawTime).match(/\d+/g);
         if (timeNums && timeNums.length >= 2) {
-          if (parseInt(timeNums[0], 10) === curHour && parseInt(timeNums[1], 10) === curMin) isTimeMatch = true;
+          const th = parseInt(timeNums[0], 10);
+          const tm = parseInt(timeNums[1], 10);
+          if (th === curHour && tm === curMin) isTimeMatch = true;
         }
+
         if (!isTimeMatch) return;
 
+        // 学年マッチ判定
         const targetGrade = rawGrade || "全学年";
         if (!matchesGradeForVideo(targetGrade, currentGrade)) return;
 
+        // 同一日付・同一時刻・同一行の二重再生防止（別の行・時刻なら前の再生を止めて上書き再生）
         const videoKey = `${curY}-${curM}-${curD}_${rawTime}_${rawSrc}_${rowIdx}`;
         if (playedVideoKeys[videoKey]) return;
 
@@ -2748,9 +4586,14 @@
         const isAudio = isAudioMedia(rawSrc) && !extractYouTubeId(rawSrc);
 
         startVideoPlayback({
-          date: rawDate, time: rawTime, endTime: rawEndTime, targetGrade: targetGrade,
-          src: rawSrc, title: getRowField(item, "備考", "タイトル", "title"),
-          startedAtTotalMin: currentTotalMin, isAudio: isAudio
+          date: rawDate,
+          time: rawTime,
+          endTime: rawEndTime,
+          targetGrade: targetGrade,
+          src: rawSrc,
+          title: getRowField(item, "備考", "タイトル", "title"),
+          startedAtTotalMin: currentTotalMin,
+          isAudio: isAudio
         });
       });
     }
@@ -2880,7 +4723,8 @@
       if (!row) return '';
       for (const k in row) {
         const cleanK = normalize(k).toLowerCase();
-        if (keywords.every(kw => cleanK.includes(normalize(kw).toLowerCase()))) {
+        const matchesAll = keywords.every(kw => cleanK.includes(normalize(kw).toLowerCase()));
+        if (matchesAll) {
           const val = String(row[k] || '').trim();
           if (val) return val;
         }
@@ -2892,11 +4736,19 @@
       if (!mapObj || typeof mapObj !== 'object') return null;
       const gStr = String(gradeNum);
       const gFull = convertToFullWidthNumber(gStr);
-      const candidates = [gStr, `${gStr}年`, `${gFull}年`, `grade${gStr}`, `Grade${gStr}`, `GRADE${gStr}`, `${gStr}年生`, `${gFull}年生`];
-      for (const key of candidates) { if (Array.isArray(mapObj[key])) return mapObj[key]; }
+      const candidates = [
+        gStr, `${gStr}年`, `${gFull}年`,
+        `grade${gStr}`, `Grade${gStr}`, `GRADE${gStr}`,
+        `${gStr}年生`, `${gFull}年生`
+      ];
+      for (const key of candidates) {
+        if (Array.isArray(mapObj[key])) return mapObj[key];
+      }
       for (const k of Object.keys(mapObj)) {
         const nk = normalize(k);
-        if ((nk === gStr || nk.startsWith(`${gStr}年`) || nk.toLowerCase() === `grade${gStr}`) && Array.isArray(mapObj[k])) return mapObj[k];
+        if ((nk === gStr || nk.startsWith(`${gStr}年`) || nk.toLowerCase() === `grade${gStr}`) && Array.isArray(mapObj[k])) {
+          return mapObj[k];
+        }
       }
       return null;
     }
@@ -2906,14 +4758,20 @@
       const upper = teamLetter.toUpperCase();
       const lower = teamLetter.toLowerCase();
 
+      // 1. ネストオブジェクト形式 (row.A = { subject, room, teacher } 等)
       const nested = row[upper] || row[lower] || row[`team${upper}`] || row[`Team${upper}`];
       if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
         const subj = String(nested.subject || nested.lesson || nested.class || nested.name || getFlexibleValue(nested, "授業") || getFlexibleValue(nested, "科目") || "").trim();
         const room = String(nested.room || nested.classroom || nested.place || nested.venue || getFlexibleValue(nested, "教室") || getFlexibleValue(nested, "場所") || "").trim();
         const teacher = String(nested.teacher || nested.inCharge || nested.staff || getFlexibleValue(nested, "担当") || getFlexibleValue(nested, "教員") || "").trim();
-        return { subject: subj || '---', room: room || '---', teacher: teacher || '---' };
+        return {
+          subject: subj || '---',
+          room: room || '---',
+          teacher: teacher || '---'
+        };
       }
 
+      // 2. フラット英語キー & 日本語ヘッダー両対応
       const subj = String(
         row[`subject${upper}`] || row[`${lower}Subject`] || row[`subject_${lower}`] ||
         row[`lesson${upper}`] || row[`${lower}Lesson`] || row[`class${upper}`] ||
@@ -2932,7 +4790,11 @@
         getFlexibleValue(row, upper, "担当") || getFlexibleValue(row, upper, "教員") || ""
       ).trim();
 
-      return { subject: subj || '---', room: room || '---', teacher: teacher || '---' };
+      return {
+        subject: subj || '---',
+        room: room || '---',
+        teacher: teacher || '---'
+      };
     }
 
     function buildGradeLessonsData(gradeNum, scheduleType, timetableDay, hasEvent = false, eventTitle = "") {
@@ -2954,9 +4816,12 @@
         cachedTimetableData[`${convertToFullWidthNumber(gradeNum)}年`]
       )) || [];
       const rawEvents = (cachedTimetableData && (
-        cachedTimetableData.events || cachedTimetableData["行事"] || cachedTimetableData["行事日課"]
+        cachedTimetableData.events ||
+        cachedTimetableData["行事"] ||
+        cachedTimetableData["行事日課"]
       )) || [];
 
+      // 学年フィルタ（行事は全学年共通も含む）
       const gradeMatchedEvents = rawEvents.filter(ev => {
         const t = normalize(ev.target || getFlexibleValue(ev, "対象") || "").toLowerCase();
         if (!t || t.includes("全") || t.includes("all")) return true;
@@ -2964,6 +4829,7 @@
         return false;
       });
 
+      // カレンダーF列（行事日課）に行事名（例：「秋祭」）が指定されている場合、一致する行事を優先抽出
       let matchedEvents = gradeMatchedEvents;
       const cleanEventTitle = normalize(eventTitle || "").toLowerCase();
       const genericTriggers = ["", "あり", "有", "〇", "○", "true", "on", "行事", "行事日課"];
@@ -2975,13 +4841,21 @@
           ).toLowerCase();
           return evKey && (evKey === cleanEventTitle || evKey.includes(cleanEventTitle) || cleanEventTitle.includes(evKey));
         });
-        if (namedMatches.length > 0) matchedEvents = namedMatches;
+        if (namedMatches.length > 0) {
+          matchedEvents = namedMatches;
+        }
       }
 
       if (scheduleType === 'event') {
         matchedEvents.forEach((ev, idx) => {
           const p = String(idx + 1);
-          baseSched.push({ start: ev.start || "00:00", end: ev.end || "00:00", period: p, isEvent: true, eventData: ev });
+          baseSched.push({
+            start: ev.start || "00:00",
+            end: ev.end || "00:00",
+            period: p,
+            isEvent: true,
+            eventData: ev
+          });
           lessons[p] = {
             A: { subject: ev.content || '---', room: ev.venue || '---', teacher: ev.inCharge || '---' },
             B: { subject: ev.content || '---', room: ev.venue || '---', teacher: ev.inCharge || '---' },
@@ -2995,6 +4869,7 @@
           const [bh, bm] = b.start.split(':').map(Number);
           return (ah * 60 + am) - (bh * 60 + bm);
         });
+
         return { schedule: baseSched, lessons, notices };
       }
 
@@ -3005,8 +4880,18 @@
           const et = String(row.end || row.endTime || getFlexibleValue(row, "終了") || getFlexibleValue(row, "end") || "").trim();
           if (!p || !st || !et) return;
 
-          baseSched.push({ start: st, end: et, period: p, isEvent: false });
-          lessons[p] = { A: extractTeamInfo(row, 'A'), B: extractTeamInfo(row, 'B'), C: extractTeamInfo(row, 'C') };
+          baseSched.push({
+            start: st,
+            end: et,
+            period: p,
+            isEvent: false
+          });
+
+          lessons[p] = {
+            A: extractTeamInfo(row, 'A'),
+            B: extractTeamInfo(row, 'B'),
+            C: extractTeamInfo(row, 'C')
+          };
           notices[p] = String(row.notice || row.message || row.telop || getNoticeFromRow(row) || "").trim();
         });
       } else {
@@ -3034,7 +4919,11 @@
           if (p === "ST" || p === "ST1" || p === "ST2") { stCount++; p = "ST" + stCount; }
           if (p.includes("7限")) p = "7限";
 
-          lessons[p] = { A: extractTeamInfo(row, 'A'), B: extractTeamInfo(row, 'B'), C: extractTeamInfo(row, 'C') };
+          lessons[p] = {
+            A: extractTeamInfo(row, 'A'),
+            B: extractTeamInfo(row, 'B'),
+            C: extractTeamInfo(row, 'C')
+          };
           notices[p] = String(row.notice || row.message || row.telop || getNoticeFromRow(row) || "").trim();
         });
 
@@ -3052,7 +4941,8 @@
         const eventRanges = matchedEvents.map(ev => {
           const [sh, sm] = (ev.start || "0:0").split(':').map(Number);
           const [eh, em] = (ev.end || "0:0").split(':').map(Number);
-          const s = sh * 60 + sm, e = eh * 60 + em;
+          const s = sh * 60 + sm;
+          const e = eh * 60 + em;
           if (e > maxEventEndMin) maxEventEndMin = e;
           return { s, e };
         });
@@ -3060,14 +4950,22 @@
         baseSched = baseSched.filter(p => {
           const [psh, psm] = p.start.split(':').map(Number);
           const [peh, pem] = p.end.split(':').map(Number);
-          const ps = psh * 60 + psm, pe = peh * 60 + pem;
+          const ps = psh * 60 + psm;
+          const pe = peh * 60 + pem;
+
           if (ps >= maxEventEndMin) return false;
           return !eventRanges.some(er => Math.max(ps, er.s) < Math.min(pe, er.e));
         });
 
         matchedEvents.forEach((ev, idx) => {
           const p = String(idx + 1);
-          baseSched.push({ start: ev.start || "00:00", end: ev.end || "00:00", period: p, isEvent: true, eventData: ev });
+          baseSched.push({
+            start: ev.start || "00:00",
+            end: ev.end || "00:00",
+            period: p,
+            isEvent: true,
+            eventData: ev
+          });
           lessons[p] = {
             A: { subject: ev.content || '---', room: ev.venue || '---', teacher: ev.inCharge || '---' },
             B: { subject: ev.content || '---', room: ev.venue || '---', teacher: ev.inCharge || '---' },
@@ -3103,6 +5001,7 @@
 
     function updateDisplay(forceRender = false) {
       const now = getWorkingDate();
+      
       const h = now.getHours();
       const m = String(now.getMinutes()).padStart(2, '0');
       const s = String(now.getSeconds()).padStart(2, '0');
@@ -3118,7 +5017,9 @@
           let dIdx = 0;
           for (let i = 0; i < timeStr.length; i++) {
             if (timeStr[i] !== ':') {
-              if (digits[dIdx].textContent !== timeStr[i]) digits[dIdx].textContent = timeStr[i];
+              if (digits[dIdx].textContent !== timeStr[i]) {
+                digits[dIdx].textContent = timeStr[i];
+              }
               dIdx++;
             }
           }
@@ -3129,6 +5030,7 @@
 
       const currentTotalMin = now.getHours() * 60 + now.getMinutes();
       const currentTotalSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
       const currentDay = now.getDay();
       const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
       const dayEnNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -3184,29 +5086,40 @@
       const isTodayHoliday = todayConfig.isHoliday;
       const isAfterSchool = (remainingLessonsCount === 0 && lastPeriodEndSec > 0 && currentTotalSec >= lastPeriodEndSec);
 
-      const effectiveOffsetMin = (todayConfig.dismissalOffsetMin !== null && todayConfig.dismissalOffsetMin !== undefined) ? todayConfig.dismissalOffsetMin : userDismissalOffsetMin;
-      const effectiveDurationMin = (todayConfig.dismissalDurationMin !== null && todayConfig.dismissalDurationMin !== undefined) ? todayConfig.dismissalDurationMin : userDismissalDurationMin;
+      const effectiveOffsetMin = (todayConfig.dismissalOffsetMin !== null && todayConfig.dismissalOffsetMin !== undefined)
+                                 ? todayConfig.dismissalOffsetMin
+                                 : userDismissalOffsetMin;
+      const effectiveDurationMin = (todayConfig.dismissalDurationMin !== null && todayConfig.dismissalDurationMin !== undefined)
+                                   ? todayConfig.dismissalDurationMin
+                                   : userDismissalDurationMin;
 
       const DISMISSAL_START_OFFSET_SEC = effectiveOffsetMin * 60;
-      const DISMISSAL_DURATION_SEC = effectiveDurationMin * 60;
-      const DISMISSAL_END_OFFSET_SEC = DISMISSAL_START_OFFSET_SEC + DISMISSAL_DURATION_SEC;
+      const DISMISSAL_DURATION_SEC     = effectiveDurationMin * 60;
+      const DISMISSAL_END_OFFSET_SEC   = DISMISSAL_START_OFFSET_SEC + DISMISSAL_DURATION_SEC;
 
       const isDismissalCountdown = (!isTodayHoliday && isAfterSchool && hasAnyTodayLessons && todayConfig.dismissalBroadcast !== false &&
                                     currentTotalSec >= (lastPeriodEndSec + DISMISSAL_START_OFFSET_SEC) &&
                                     currentTotalSec < (lastPeriodEndSec + DISMISSAL_END_OFFSET_SEC));
 
-      if (!isDismissalCountdown && playedGekouMusic) stopDismissalMusic();
+      if (!isDismissalCountdown && playedGekouMusic) {
+        stopDismissalMusic();
+      }
 
       const isDismissalEnded = isAfterSchool && (
-        todayConfig.dismissalBroadcast === false
+        todayConfig.dismissalBroadcast === false 
           ? (currentTotalSec >= (lastPeriodEndSec + DISMISSAL_START_OFFSET_SEC))
           : (currentTotalSec >= (lastPeriodEndSec + DISMISSAL_END_OFFSET_SEC))
       );
 
-      const isRemainingFew = (currentGrade === 'all') ? (remainingSchedule.length <= 1) : (remainingSchedule.length <= 2);
+      const isRemainingFew = (currentGrade === 'all') 
+        ? (remainingSchedule.length <= 1) 
+        : (remainingSchedule.length <= 2);
+
       const isAtsumiAlways = (atsumiDisplayMode === 'always');
       const isBeforeSchoolPageFlip = (!isTodayHoliday && !isAfterSchool && currentTotalMin < (8 * 60 + 30));
+      
       const showAtsumiBoard = (!isTodayHoliday && hasAnyTodayLessons && !isDismissalCountdown && !isDismissalEnded && (isAtsumiAlways || isRemainingFew) && !isBeforeSchoolPageFlip);
+
       const isPreviewMode = (!isDismissalCountdown && !showAtsumiBoard && (isAfterSchool || isTodayHoliday || isBeforeSchoolPageFlip));
       const showPreviewAtsumi = (isPreviewMode && isAtsumiAlways);
       const isAnyAtsumiShown = (showAtsumiBoard || showPreviewAtsumi);
@@ -3220,12 +5133,16 @@
         return;
       }
       lastRenderedMinute = currentTotalMin;
-      if (isDismissalCountdown || isAnyAtsumiShown) lastRenderedCountdownSec = currentTotalSec;
+      if (isDismissalCountdown || isAnyAtsumiShown) {
+        lastRenderedCountdownSec = currentTotalSec;
+      }
 
       const autoLabel = getAutoScheduleLabel(todayScheduleType, todayConfig.hasEvent, todayConfig.eventTitle);
+
       const container = document.getElementById('time-table-rows');
       const pageIndicator = document.getElementById('page-indicator');
       const singleLabelBar = document.getElementById('single-label-bar');
+
       const innerScrollEl = document.getElementById('single-lessons-scroll');
       const currentScrollTop = innerScrollEl ? innerScrollEl.scrollTop : (container ? container.scrollTop : 0);
 
@@ -3241,8 +5158,11 @@
         const remainDismissSec = Math.max(0, (lastPeriodEndSec + DISMISSAL_END_OFFSET_SEC) - currentTotalSec);
         const cMin = Math.floor(remainDismissSec / 60);
         const cSec = remainDismissSec % 60;
-        const fullMinStr = convertToFullWidthNumber(String(cMin));
-        const fullSecStr = convertToFullWidthNumber(String(cSec).padStart(2, '0'));
+        const minStr = String(cMin);
+        const secStr = String(cSec).padStart(2, '0');
+
+        const fullMinStr = convertToFullWidthNumber(minStr);
+        const fullSecStr = convertToFullWidthNumber(secStr);
         const fullTimeChars = [...fullMinStr.split(''), ...fullSecStr.split('')];
 
         if (!playedGekouMusic && !currentActiveVideo) {
@@ -3257,7 +5177,9 @@
           const digitSpans = existingDigitsEl.querySelectorAll('.dismissal-digit');
           if (digitSpans.length === fullTimeChars.length) {
             for (let di = 0; di < fullTimeChars.length; di++) {
-              if (digitSpans[di].textContent !== fullTimeChars[di]) digitSpans[di].textContent = fullTimeChars[di];
+              if (digitSpans[di].textContent !== fullTimeChars[di]) {
+                digitSpans[di].textContent = fullTimeChars[di];
+              }
             }
           } else {
             let timerDigitsHtml = fullMinStr.split('').map(ch => `<span class="dismissal-digit">${ch}</span>`).join('');
@@ -3278,12 +5200,17 @@
 
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
-        if (dispDateElem) dispDateElem.textContent = `最終下校案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日)${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
-        if (dispSubElem) dispSubElem.textContent = "Final Dismissal Countdown Announcement";
+        if (dispDateElem) {
+          dispDateElem.textContent = `最終下校案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日)${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+        }
+        if (dispSubElem) {
+          dispSubElem.textContent = "Final Dismissal Countdown Announcement";
+        }
 
         let timerDigitsHtml = fullMinStr.split('').map(ch => `<span class="dismissal-digit">${ch}</span>`).join('');
         timerDigitsHtml += `<span class="dismissal-colon">：</span>`;
         timerDigitsHtml += fullSecStr.split('').map(ch => `<span class="dismissal-digit">${ch}</span>`).join('');
+
         const trainHtml = buildDismissalTrainHtml(currentTotalSec, now);
 
         if (container) {
@@ -3292,7 +5219,9 @@
             const digitSpans = existingDigitsEl.querySelectorAll('.dismissal-digit');
             if (digitSpans.length === fullTimeChars.length) {
               for (let di = 0; di < fullTimeChars.length; di++) {
-                if (digitSpans[di].textContent !== fullTimeChars[di]) digitSpans[di].textContent = fullTimeChars[di];
+                if (digitSpans[di].textContent !== fullTimeChars[di]) {
+                  digitSpans[di].textContent = fullTimeChars[di];
+                }
               }
             } else {
               existingDigitsEl.innerHTML = timerDigitsHtml;
@@ -3304,7 +5233,9 @@
               <div class="dismissal-countdown-container">
                 <div class="dismissal-countdown-card">
                   <div class="dismissal-header-banner">
-                    <span class="warn-icon">⚠️</span><span>最終下校 予告案内</span><span class="warn-icon">⚠️</span>
+                    <span class="warn-icon">⚠️</span>
+                    <span>最終下校 予告案内</span>
+                    <span class="warn-icon">⚠️</span>
                   </div>
                   <div class="dismissal-middle-block">
                     <div class="dismissal-sub-title">最終下校時刻まで あと</div>
@@ -3317,6 +5248,7 @@
               </div>`;
           }
         }
+
         updateMarquee("⚠️ 最終下校時刻が近づいています。中学生のみなさんは、速やかに下校しましょう。");
 
       } else if (!showAtsumiBoard && (isAfterSchool || isTodayHoliday)) {
@@ -3333,7 +5265,9 @@
         let furikaeLabel = (nextTimetableDay !== nextDayStr) ? ` (${nextTimetableDay}曜時間割)` : "";
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
-        if (dispDateElem) dispDateElem.textContent = `次回登校日の授業案内【${gradeTitlePrefix}】 (${nextDate.getMonth()+1}月${nextDate.getDate()}日 ${nextDayStr}曜日${furikaeLabel})${nextAutoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+        if (dispDateElem) {
+          dispDateElem.textContent = `次回登校日の授業案内【${gradeTitlePrefix}】 (${nextDate.getMonth()+1}月${nextDate.getDate()}日 ${nextDayStr}曜日${furikaeLabel})${nextAutoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+        }
         if (dispSubElem) dispSubElem.textContent = `Next School Day Lesson Information (${nextDate.toLocaleString('en-US', { month: 'short' })} ${nextDate.getDate()}, ${nextDayEnStr})`;
 
         const baseNext = buildGradeLessonsData(1, nextScheduleType, nextTimetableDay, nextConfig.hasEvent, nextConfig.eventTitle);
@@ -3358,7 +5292,10 @@
         const baseNotice = baseNoticeParts.length > 0 ? baseNoticeParts.join(" ") : "持ち物・提出物をもう一度確認しましょう。";
 
         if (currentGrade === 'all') {
-          if (pageIndicator) { pageIndicator.style.display = "inline-flex"; pageIndicator.textContent = `${previewPageIndex + 1} / ${totalPages} ページ`; }
+          if (pageIndicator) {
+            pageIndicator.style.display = "inline-flex";
+            pageIndicator.textContent = `${previewPageIndex + 1} / ${totalPages} ページ`;
+          }
           if (singleLabelBar) singleLabelBar.style.display = 'none';
           if (container) {
             container.style.overflowY = ''; container.classList.add('preview-mode');
@@ -3371,7 +5308,8 @@
                   return `
                     <div class="grade-column">
                       <div class="grade-col-header header-grade-${g}">
-                        <span class="grade-track-pill">${g}</span><span class="grade-col-title">${g}年生 授業案内</span>
+                        <span class="grade-track-pill">${g}</span>
+                        <span class="grade-col-title">${g}年生 授業案内</span>
                       </div>
                       <div class="grade-col-body">
                         ${currentSlice.map(p => {
@@ -3384,14 +5322,18 @@
                                 <span class="ag-time-text">${formatTimeWithoutLeadingZero(p.start)} ▶ ${formatTimeWithoutLeadingZero(p.end)}</span>
                                 <span class="ag-status-pill ag-status-sched">予定</span>
                               </div>
-                              <div class="ag-teams-list">${buildAllGradesTeamsHtml(cData, p.isEvent)}</div>
+                              <div class="ag-teams-list">
+                                ${buildAllGradesTeamsHtml(cData, p.isEvent)}
+                              </div>
                             </div>`;
                         }).join('')}
                       </div>
                     </div>`;
                 }).join('')}
               </div>`;
-            if (showPreviewAtsumi) html += buildAtsumiDepartureHtml(currentTotalSec, now);
+            if (showPreviewAtsumi) {
+              html += buildAtsumiDepartureHtml(currentTotalSec, now);
+            }
             container.innerHTML = html;
           }
 
@@ -3412,12 +5354,28 @@
             if (!hasValidLessons(gData.lessons)) {
               if (pageIndicator) pageIndicator.style.display = "none";
               if (showPreviewAtsumi) {
-                container.innerHTML = `<div class="no-lessons-box" style="flex: 1 1 auto; min-height: 0;"><div class="no-lessons-plate"><div class="no-lessons-text-ja">次回登校日の授業予定はありません</div><div class="no-lessons-text-en">No lessons scheduled for next school day</div></div></div>${buildAtsumiDepartureHtml(currentTotalSec, now)}`;
+                container.innerHTML = `
+                  <div class="no-lessons-box" style="flex: 1 1 auto; min-height: 0;">
+                    <div class="no-lessons-plate">
+                      <div class="no-lessons-text-ja">次回登校日の授業予定はありません</div>
+                      <div class="no-lessons-text-en">No lessons scheduled for next school day</div>
+                    </div>
+                  </div>
+                  ${buildAtsumiDepartureHtml(currentTotalSec, now)}`;
               } else {
-                container.innerHTML = `<div class="no-lessons-box"><div class="no-lessons-plate"><div class="no-lessons-text-ja">次回登校日の授業予定はありません</div><div class="no-lessons-text-en">No lessons scheduled for next school day</div></div></div>`;
+                container.innerHTML = `
+                  <div class="no-lessons-box">
+                    <div class="no-lessons-plate">
+                      <div class="no-lessons-text-ja">次回登校日の授業予定はありません</div>
+                      <div class="no-lessons-text-en">No lessons scheduled for next school day</div>
+                    </div>
+                  </div>`;
               }
             } else {
-              if (pageIndicator) { pageIndicator.style.display = "inline-flex"; pageIndicator.textContent = `${previewPageIndex + 1} / ${totalPages} ページ`; }
+              if (pageIndicator) {
+                pageIndicator.style.display = "inline-flex";
+                pageIndicator.textContent = `${previewPageIndex + 1} / ${totalPages} ページ`;
+              }
               const blocks = [];
               for (let i = 0; i < currentSlice.length; i++) {
                 const p = currentSlice[i];
@@ -3437,7 +5395,9 @@
                     <div class="teams-container">${buildTeamsHtml(classData, p.isEvent)}</div>
                   </div>`);
               }
-              if (showPreviewAtsumi) blocks.push(buildAtsumiDepartureHtml(currentTotalSec, now));
+              if (showPreviewAtsumi) {
+                blocks.push(buildAtsumiDepartureHtml(currentTotalSec, now));
+              }
               container.innerHTML = blocks.join('');
             }
           }
@@ -3453,7 +5413,9 @@
         let furikaeLabel = (todayTimetableDay !== dayStr) ? ` (${todayTimetableDay}曜時間割)` : "";
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
-        if (dispDateElem) dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+        if (dispDateElem) {
+          dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+        }
         if (dispSubElem) dispSubElem.textContent = `Jishukan J.H.S. Lesson Information (${now.toLocaleString('en-US', { month: 'short' })} ${now.getDate()}, ${dayEnStr})`;
 
         const totalItems = targetSchedule.length;
@@ -3476,7 +5438,10 @@
         const baseNotice = baseNoticeParts.length > 0 ? baseNoticeParts.join(" ") : "おはようございます。本日の持ち物・連絡事項を確認しましょう。";
 
         if (currentGrade === 'all') {
-          if (pageIndicator) { pageIndicator.style.display = "inline-flex"; pageIndicator.textContent = `${previewPageIndex + 1} / ${totalPages} ページ`; }
+          if (pageIndicator) {
+            pageIndicator.style.display = "inline-flex";
+            pageIndicator.textContent = `${previewPageIndex + 1} / ${totalPages} ページ`;
+          }
           if (singleLabelBar) singleLabelBar.style.display = 'none';
           if (container) {
             container.style.overflowY = ''; container.classList.add('preview-mode');
@@ -3489,7 +5454,8 @@
                   return `
                     <div class="grade-column">
                       <div class="grade-col-header header-grade-${g}">
-                        <span class="grade-track-pill">${g}</span><span class="grade-col-title">${g}年生 授業案内</span>
+                        <span class="grade-track-pill">${g}</span>
+                        <span class="grade-col-title">${g}年生 授業案内</span>
                       </div>
                       <div class="grade-col-body">
                         ${currentSlice.map(p => {
@@ -3502,14 +5468,18 @@
                                 <span class="ag-time-text">${formatTimeWithoutLeadingZero(p.start)} ▶ ${formatTimeWithoutLeadingZero(p.end)}</span>
                                 <span class="ag-status-pill ag-status-sched">予定</span>
                               </div>
-                              <div class="ag-teams-list">${buildAllGradesTeamsHtml(cData, p.isEvent)}</div>
+                              <div class="ag-teams-list">
+                                ${buildAllGradesTeamsHtml(cData, p.isEvent)}
+                              </div>
                             </div>`;
                         }).join('')}
                       </div>
                     </div>`;
                 }).join('')}
               </div>`;
-            if (showPreviewAtsumi) html += buildAtsumiDepartureHtml(currentTotalSec, now);
+            if (showPreviewAtsumi) {
+              html += buildAtsumiDepartureHtml(currentTotalSec, now);
+            }
             container.innerHTML = html;
           }
 
@@ -3530,12 +5500,28 @@
             if (!hasValidLessons(gData.lessons)) {
               if (pageIndicator) pageIndicator.style.display = "none";
               if (showPreviewAtsumi) {
-                container.innerHTML = `<div class="no-lessons-box" style="flex: 1 1 auto; min-height: 0;"><div class="no-lessons-plate"><div class="no-lessons-text-ja">本日の授業予定はありません</div><div class="no-lessons-text-en">No lessons scheduled for today</div></div></div>${buildAtsumiDepartureHtml(currentTotalSec, now)}`;
+                container.innerHTML = `
+                  <div class="no-lessons-box" style="flex: 1 1 auto; min-height: 0;">
+                    <div class="no-lessons-plate">
+                      <div class="no-lessons-text-ja">本日の授業予定はありません</div>
+                      <div class="no-lessons-text-en">No lessons scheduled for today</div>
+                    </div>
+                  </div>
+                  ${buildAtsumiDepartureHtml(currentTotalSec, now)}`;
               } else {
-                container.innerHTML = `<div class="no-lessons-box"><div class="no-lessons-plate"><div class="no-lessons-text-ja">本日の授業予定はありません</div><div class="no-lessons-text-en">No lessons scheduled for today</div></div></div>`;
+                container.innerHTML = `
+                  <div class="no-lessons-box">
+                    <div class="no-lessons-plate">
+                      <div class="no-lessons-text-ja">本日の授業予定はありません</div>
+                      <div class="no-lessons-text-en">No lessons scheduled for today</div>
+                    </div>
+                  </div>`;
               }
             } else {
-              if (pageIndicator) { pageIndicator.style.display = "inline-flex"; pageIndicator.textContent = `${previewPageIndex + 1} / ${totalPages} ページ`; }
+              if (pageIndicator) {
+                pageIndicator.style.display = "inline-flex";
+                pageIndicator.textContent = `${previewPageIndex + 1} / ${totalPages} ページ`;
+              }
               const blocks = [];
               for (let i = 0; i < currentSlice.length; i++) {
                 const p = currentSlice[i];
@@ -3546,8 +5532,15 @@
 
                 let badgeHtml = `<div class="badge-scheduled">予定</div>`;
                 if (!p.isEvent && i === 0 && previewPageIndex === 0 && currentTotalMin >= sMin - 3) {
-                  badgeHtml = `<div class="badge-rapid-warn"><div class="warn-title">まもなく</div><div class="warn-sub-badge">開始</div></div>`;
-                  if (!playedAlerts[p.period]) { playedAlerts[p.period] = true; playAlertChime(p.period); }
+                  badgeHtml = `
+                    <div class="badge-rapid-warn">
+                      <div class="warn-title">まもなく</div>
+                      <div class="warn-sub-badge">開始</div>
+                    </div>`;
+                  if (!playedAlerts[p.period]) {
+                    playedAlerts[p.period] = true;
+                    playAlertChime(p.period);
+                  }
                 }
 
                 blocks.push(`
@@ -3563,7 +5556,9 @@
                     <div class="teams-container">${buildTeamsHtml(classData, p.isEvent)}</div>
                   </div>`);
               }
-              if (showPreviewAtsumi) blocks.push(buildAtsumiDepartureHtml(currentTotalSec, now));
+              if (showPreviewAtsumi) {
+                blocks.push(buildAtsumiDepartureHtml(currentTotalSec, now));
+              }
               container.innerHTML = blocks.join('');
             }
           }
@@ -3582,7 +5577,9 @@
         let furikaeLabel = (todayTimetableDay !== dayStr) ? ` (${todayTimetableDay}曜時間割)` : "";
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
-        if (dispDateElem) dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+        if (dispDateElem) {
+          dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${simulatedDateObj ? " [テスト]" : ""}`;
+        }
         if (dispSubElem) dispSubElem.textContent = `Jishukan J.H.S. Lesson Information (${now.toLocaleString('en-US', { month: 'short' })} ${now.getDate()}, ${dayEnStr})`;
 
         let baseNoticeParts = [];
@@ -3594,6 +5591,7 @@
           if (singleLabelBar) singleLabelBar.style.display = 'none';
           if (container) {
             container.classList.remove('preview-mode');
+
             const gridStyle = showAtsumiBoard ? 'style="height: calc(100% - var(--single-period-height, 263.6px)); flex: none;"' : '';
 
             let allGradesHtml = `
@@ -3603,13 +5601,15 @@
                   return `
                     <div class="grade-column">
                       <div class="grade-col-header header-grade-${g}">
-                        <span class="grade-track-pill">${g}</span><span class="grade-col-title">${g}年生 授業案内</span>
+                        <span class="grade-track-pill">${g}</span>
+                        <span class="grade-col-title">${g}年生 授業案内</span>
                       </div>
                       <div class="grade-col-body">
                         ${remainingSchedule.map((p, idx) => {
                           const [sh, sm] = p.start.split(':').map(Number);
                           const [eh, em] = p.end.split(':').map(Number);
                           const sMin = sh * 60 + sm; const eMin = eh * 60 + em;
+                          const sSec = sMin * 60;
                           const normP = normalize(p.period);
                           const cData = gData.lessons[normP] || { A:{subject:"---",room:"---",teacher:"---"}, B:{subject:"---",room:"---",teacher:"---"}, C:{subject:"---",room:"---",teacher:"---"} };
 
@@ -3617,23 +5617,33 @@
                           let isRunning = (currentTotalMin >= sMin && currentTotalMin < eMin);
                           let isNext = (!isRunning && idx === 0 && currentTotalMin < sMin);
 
-                          if (p.isEvent && currentTotalMin === sMin && !playedEventMusics[p.period]) {
-                            playedEventMusics[p.period] = true;
-                            if (p.eventData && p.eventData.music) playCustomEventMusic(p.eventData.music);
+                          if (p.isEvent) {
+                            if (currentTotalMin === sMin && !playedEventMusics[p.period]) {
+                              playedEventMusics[p.period] = true;
+                              if (p.eventData && p.eventData.music) {
+                                playCustomEventMusic(p.eventData.music);
+                              }
+                            }
                           }
 
                           if (isRunning) {
                             const remainMin = Math.ceil((eMin * 60 - currentTotalSec) / 60);
                             statusHtml = `<span class="ag-status-pill ag-status-running">進行中 (残り${remainMin}分)</span>`;
+
                             if (!p.isEvent && normalize(cData.A.subject).includes("自考自成")) {
-                              if ((currentTotalSec - sMin * 60) >= 120 && !playedJikoAlerts[p.period]) {
-                                playedJikoAlerts[p.period] = true; playJikoMusic();
+                              const elapsedSec = currentTotalSec - (sMin * 60);
+                              if (elapsedSec >= 120 && !playedJikoAlerts[p.period]) {
+                                playedJikoAlerts[p.period] = true;
+                                playJikoMusic();
                               }
                             }
                           } else if (isNext) {
                             if (!p.isEvent && currentTotalMin >= sMin - 3) {
                               statusHtml = `<span class="ag-status-pill ag-status-warn">まもなく開始</span>`;
-                              if (!playedAlerts[p.period]) { playedAlerts[p.period] = true; playAlertChime(p.period); }
+                              if (!playedAlerts[p.period]) {
+                                playedAlerts[p.period] = true;
+                                playAlertChime(p.period);
+                              }
                             } else {
                               const remainToStart = Math.ceil((sMin * 60 - currentTotalSec) / 60);
                               statusHtml = `<span class="ag-status-pill ag-status-next">開始前 (${remainToStart}分前)</span>`;
@@ -3651,7 +5661,9 @@
                                 <span class="ag-time-text">${formatTimeWithoutLeadingZero(p.start)} ▶ ${formatTimeWithoutLeadingZero(p.end)}</span>
                                 ${statusHtml}
                               </div>
-                              <div class="ag-teams-list">${buildAllGradesTeamsHtml(cData, p.isEvent)}</div>
+                              <div class="ag-teams-list">
+                                ${buildAllGradesTeamsHtml(cData, p.isEvent)}
+                              </div>
                             </div>`;
                         }).join('')}
                       </div>
@@ -3659,7 +5671,9 @@
                 }).join('')}
               </div>`;
 
-            if (showAtsumiBoard) allGradesHtml += buildAtsumiDepartureHtml(currentTotalSec, now);
+            if (showAtsumiBoard) {
+              allGradesHtml += buildAtsumiDepartureHtml(currentTotalSec, now);
+            }
             container.innerHTML = allGradesHtml;
           }
 
@@ -3681,7 +5695,10 @@
             targetSchedule.forEach(p => {
               const [sh, sm] = p.start.split(':').map(Number);
               const [eh, em] = p.end.split(':').map(Number);
-              if (currentTotalMin >= (sh*60+sm) && currentTotalMin < (eh*60+em)) { isPeriodActive = true; delete playedAlerts[p.period]; }
+              if (currentTotalMin >= (sh*60+sm) && currentTotalMin < (eh*60+em)) { 
+                isPeriodActive = true; 
+                delete playedAlerts[p.period]; 
+              }
             });
 
             let nextDetected = false;
@@ -3700,9 +5717,13 @@
               let isCurrentRunning = false;
               let progressPercent = 0;
 
-              if (p.isEvent && currentTotalMin === sMin && !playedEventMusics[p.period]) {
-                playedEventMusics[p.period] = true;
-                if (p.eventData && p.eventData.music) playCustomEventMusic(p.eventData.music);
+              if (p.isEvent) {
+                if (currentTotalMin === sMin && !playedEventMusics[p.period]) {
+                  playedEventMusics[p.period] = true;
+                  if (p.eventData && p.eventData.music) {
+                    playCustomEventMusic(p.eventData.music);
+                  }
+                }
               }
 
               if (currentTotalMin >= sMin && currentTotalMin < eMin) { 
@@ -3711,19 +5732,45 @@
                 const remainMin = Math.ceil((eSec - currentTotalSec) / 60);
                 badgeHtml = `
                   <div class="badge-wrap-ltd">
-                    <div class="badge-ltd-main"><span class="ltd-text-ja">進行中</span><span class="ltd-text-en">In Session</span></div>
-                    <div class="badge-ltd-sub"><span class="ltd-sub-top">残り時間</span><div class="ltd-sub-val-wrap"><span class="ltd-sub-num">${remainMin}</span><span class="ltd-sub-unit">分</span></div></div>
+                    <div class="badge-ltd-main">
+                      <span class="ltd-text-ja">進行中</span>
+                      <span class="ltd-text-en">In Session</span>
+                    </div>
+                    <div class="badge-ltd-sub">
+                      <span class="ltd-sub-top">残り時間</span>
+                      <div class="ltd-sub-val-wrap">
+                        <span class="ltd-sub-num">${remainMin}</span>
+                        <span class="ltd-sub-unit">分</span>
+                      </div>
+                    </div>
                   </div>`;
-              } else if (!isPeriodActive && !nextDetected) {
+              }
+              else if (!isPeriodActive && !nextDetected) {
                 if (!p.isEvent && currentTotalMin >= sMin - 3) {
-                  badgeHtml = `<div class="badge-rapid-warn"><div class="warn-title">まもなく</div><div class="warn-sub-badge">開始</div></div>`;
-                  if (!playedAlerts[p.period]) { playedAlerts[p.period] = true; playAlertChime(p.period); }
+                  badgeHtml = `
+                    <div class="badge-rapid-warn">
+                    <div class="warn-title">まもなく</div>
+                    <div class="warn-sub-badge">開始</div>
+                  </div>`;
+                  if (!playedAlerts[p.period]) { 
+                    playedAlerts[p.period] = true;
+                    playAlertChime(p.period); 
+                  }
                 } else {
                   const remainToStartMin = Math.ceil((sSec - currentTotalSec) / 60);
                   badgeHtml = `
                     <div class="badge-wrap-ltd">
-                      <div class="badge-express-main"><span class="express-text-ja">開始前</span><span class="express-text-en">Next Event</span></div>
-                      <div class="badge-express-sub"><span class="express-sub-top">開始まで</span><div class="ltd-sub-val-wrap"><span class="ltd-sub-num" style="color: var(--type-next-bg);">${remainToStartMin}</span><span class="ltd-sub-unit" style="color: var(--type-next-bg);">分</span></div></div>
+                      <div class="badge-express-main">
+                        <span class="express-text-ja">開始前</span>
+                        <span class="express-text-en">Next Event</span>
+                      </div>
+                      <div class="badge-express-sub">
+                        <span class="express-sub-top">開始まで</span>
+                        <div class="ltd-sub-val-wrap">
+                          <span class="ltd-sub-num" style="color: var(--type-next-bg);">${remainToStartMin}</span>
+                          <span class="ltd-sub-unit" style="color: var(--type-next-bg);">分</span>
+                        </div>
+                      </div>
                     </div>`;
                   delete playedAlerts[p.period];
                 }
@@ -3740,12 +5787,19 @@
               )) {
                 const finalData = classData;
                 renderedCount++;
+                
                 if (!p.isEvent && isCurrentRunning && normalize(finalData.A.subject).includes("自考自成")) {
-                  if ((currentTotalSec - sSec) >= 120 && !playedJikoAlerts[p.period]) {
-                    playedJikoAlerts[p.period] = true; playJikoMusic();
+                  const elapsedSec = currentTotalSec - sSec;
+                  if (elapsedSec >= 120 && !playedJikoAlerts[p.period]) {
+                    playedJikoAlerts[p.period] = true;
+                    playJikoMusic();
                   }
                 }
-                const progressBarHtml = isCurrentRunning ? `<div class="progress-bar-track"><div class="progress-bar-fill" style="width: ${progressPercent}%;"></div></div>` : '';
+
+                const progressBarHtml = isCurrentRunning 
+                  ? `<div class="progress-bar-track"><div class="progress-bar-fill" style="width: ${progressPercent}%;"></div></div>` 
+                  : '';
+
                 singleBlocks.push(`
                   <div class="period-block">
                     <div class="cell period-cell col-period"><div class="track-box-meitetsu">${p.period}</div></div>
@@ -3763,12 +5817,22 @@
             }
 
             if (renderedCount === 0 && !showAtsumiBoard) {
-              singleBlocks.push(`<div class="no-lessons-box"><div class="no-lessons-plate"><div class="no-lessons-text-ja">本日の予定はありません</div><div class="no-lessons-text-en">No events scheduled for today</div></div></div>`);
+              singleBlocks.push(`
+                <div class="no-lessons-box">
+                  <div class="no-lessons-plate">
+                    <div class="no-lessons-text-ja">本日の予定はありません</div>
+                    <div class="no-lessons-text-en">No events scheduled for today</div>
+                  </div>
+                </div>`);
               container.style.overflowY = '';
               container.innerHTML = singleBlocks.join('');
             } else if (showAtsumiBoard) {
               container.style.overflowY = 'hidden';
-              container.innerHTML = `<div id="single-lessons-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: thin; scrollbar-color: #2e4475 #090a10;">${singleBlocks.join('')}</div>${buildAtsumiDepartureHtml(currentTotalSec, now)}`;
+              container.innerHTML = `
+                <div id="single-lessons-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: thin; scrollbar-color: #2e4475 #090a10;">
+                  ${singleBlocks.join('')}
+                </div>
+                ${buildAtsumiDepartureHtml(currentTotalSec, now)}`;
             } else {
               container.style.overflowY = '';
               container.innerHTML = singleBlocks.join('');
@@ -3791,7 +5855,11 @@
       checkSleepMode(now, remainingLessonsCount > 0);
     }
 
-    window.addEventListener('resize', () => { autoScaleBoard(); updateLayoutSizes(); adjustAllFontSizes(); });
+    window.addEventListener('resize', () => {
+      autoScaleBoard();
+      updateLayoutSizes();
+      adjustAllFontSizes();
+    });
 
     initSavedSettings();
     fetchTimetableData();
