@@ -4924,14 +4924,6 @@
           };
           notices[p] = String(row.notice || row.message || row.telop || getNoticeFromRow(row) || "").trim();
         });
-
-        if (timetableDay === "木" && !lessons["ST2"]) {
-          lessons["ST2"] = {
-            A: { subject: "下校指導", room: "各教室", teacher: "学級担任" },
-            B: { subject: "下校指導", room: "各教室", teacher: "学級担任" },
-            C: { subject: "下校指導", room: "各教室", teacher: "学級担任" }
-          };
-        }
       }
 
       if (hasEvent && matchedEvents.length > 0) {
