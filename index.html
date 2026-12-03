@@ -1,9 +1,8 @@
 <!DOCTYPE html><html lang="ja"><head>
   <meta charset="UTF-8">
-  <title>時習館附属中学校 授業案内 Ver.10.0</title>
+  <title>時習館附属中学校 授業案内 Ver.10.0（生徒用）</title>
   <style>
     :root {
-      /* 名鉄LCDスタイル（デフォルト） */
       --meitetsu-blue-top: #155bc7;
       --meitetsu-blue-mid: #0d43a6;
       --meitetsu-blue-bot: #082d75;
@@ -25,19 +24,17 @@
       --text-white: #FFFFFF;
       --text-yellow: #FFEE00;
       
-      /* 種別カラー */
-      --type-running-bg: #e60012;     /* 進行中（名鉄特急風・赤） */
+      --type-running-bg: #e60012;
       --type-running-text: #FFFFFF;
-      --type-next-bg: #0092d6;        /* 開始前（名鉄急行風・青） */
+      --type-next-bg: #0092d6;
       --type-next-text: #FFFFFF;
-      --type-warn-bg: #FFFFFF;        /* まもなく（白地赤枠） */
+      --type-warn-bg: #FFFFFF;
       --type-warn-text: #e60012;
       --type-warn-border: #e60012;
-      --type-sched-bg: rgba(255, 255, 255, 0.05); /* 予定 */
+      --type-sched-bg: rgba(255, 255, 255, 0.05);
       --type-sched-text: #9ab0d4;
       --type-sched-border: rgba(255, 255, 255, 0.22);
       
-      /* 教室・担当プレート色 */
       --room-border-color: #00e575;
       --room-text-color: #85ffb8;
       --teacher-border-color: #ffffff;
@@ -45,7 +42,6 @@
       --cars-plate-frame-bg: rgba(255, 255, 255, 0.06);
       --progress-bar-color: linear-gradient(90deg, #00f0ff, #00ff88);
 
-      /* 動的ジャストフィット用変数 */
       --single-period-height: 263.6px;
       --ag-card-height: 387px;
       --ag-card-preview-height: 250px;
@@ -214,44 +210,22 @@
     }
 
     #audio-unlock-banner {
-      position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10000;
-      background: linear-gradient(135deg, #e60012 0%, #b8000e 100%);
-      color: #FFFFFF;
-      border: 2px solid #ff9999;
-      border-radius: 30px;
-      padding: 8px 26px;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 4px 18px rgba(230, 0, 18, 0.7);
-      animation: pulse-unlock 1.2s infinite alternate;
-      letter-spacing: 1px;
-    }
-    @keyframes pulse-unlock {
-      0% { transform: translateX(-50%) scale(0.97); }
-      100% { transform: translateX(-50%) scale(1.03); }
+      display: none !important;
     }
 
     .controls-bar {
       flex-shrink: 0;
       margin-bottom: 6px;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       background-color: #0b0e17;
-      padding: 3px 5px;
+      padding: 4px 10px;
       border-radius: 8px;
       border: 1.5px solid #1f2738;
       white-space: nowrap;
       overflow: hidden;
-      gap: 3px;
+      gap: 10px;
       width: 100%;
     }
     .controls-bar.signage-locked {
@@ -259,50 +233,21 @@
       margin-bottom: 0 !important;
     }
 
-    /* 生徒閲覧モード（?student=1）のUI制限スタイル */
-    body.student-mode .controls-bar {
-      justify-content: flex-start;
-      gap: 10px;
-      padding: 4px 10px;
-    }
-    body.student-mode .group-testing,
-    body.student-mode .admin-only-ctrl,
-    body.student-mode #btn-signage-toggle {
+    .group-testing,
+    .admin-only-ctrl,
+    #btn-signage-toggle {
       display: none !important;
     }
-    body.student-mode #app-version {
+    #app-version {
       cursor: default !important;
       pointer-events: none;
-    }
-
-    #btn-signage-toggle {
-      position: absolute;
-      top: 14px;
-      right: 24px;
-      z-index: 5000;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid #475569;
-      color: #94a3b8;
-      border-radius: 20px;
-      padding: 4px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      opacity: 0.25;
-      transition: all 0.2s;
-    }
-    #btn-signage-toggle:hover {
-      opacity: 1;
-      background: #1e293b;
-      color: #38bdf8;
-      border-color: #38bdf8;
     }
 
     .ctrl-group-box {
       display: flex;
       align-items: center;
-      gap: 3px;
-      padding: 2px 4px;
+      gap: 6px;
+      padding: 2px 6px;
       border-radius: 6px;
       box-sizing: border-box;
       flex-shrink: 0;
@@ -317,21 +262,16 @@
       background: rgba(30, 41, 59, 0.5);
       border: 1.5px solid #475569;
     }
-    .group-testing {
-      background: rgba(120, 53, 15, 0.25);
-      border: 1.5px solid #b45309;
-      box-shadow: inset 0 0 6px rgba(180, 83, 9, 0.2);
-    }
 
     .plain-label {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       color: #94a3b8;
       letter-spacing: 0.5px;
       cursor: default;
       user-select: none;
       white-space: nowrap;
-      padding: 0 1px;
+      padding: 0 2px;
       display: inline-flex;
       align-items: center;
       gap: 2px;
@@ -359,16 +299,16 @@
       display: inline-flex;
       background: rgba(0, 0, 0, 0.45);
       border-radius: 5px;
-      padding: 1.5px;
+      padding: 2px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      gap: 1.5px;
+      gap: 2px;
     }
     .btn-segmented-wrap button {
       border: 1px solid transparent !important;
       background: transparent;
       color: #94a3b8;
-      padding: 2px 5px;
-      font-size: 11px;
+      padding: 3px 8px;
+      font-size: 12px;
       border-radius: 3px;
       font-weight: 700;
       white-space: nowrap;
@@ -390,8 +330,8 @@
       background-color: #1e293b;
       color: #e2e8f0;
       border: 1px solid #475569;
-      padding: 2px 5.5px;
-      font-size: 11px;
+      padding: 3px 8px;
+      font-size: 12px;
       border-radius: 4px;
       font-weight: 700;
       white-space: nowrap;
@@ -405,171 +345,12 @@
 
     #btn-theme {
       width: auto !important;
-      min-width: 106px;
-      padding: 2px 6px !important;
+      min-width: 112px;
+      padding: 3px 8px !important;
       text-align: center;
       justify-content: center;
       white-space: nowrap;
       overflow: visible !important;
-    }
-
-    #btn-sound.sound-off { background-color: #334155 !important; color: #94a3b8 !important; border-color: #475569 !important; }
-    #btn-sound.sound-on { background-color: #b91c1c !important; color: #ffffff !important; border-color: #ef4444 !important; }
-
-    .dismissal-num-input {
-      background-color: transparent;
-      color: #FFEE00;
-      border: none;
-      padding: 1px 1px;
-      font-size: 11px;
-      font-weight: 900;
-      font-family: monospace;
-      width: 22px;
-      text-align: center;
-      outline: none;
-      -moz-appearance: textfield;
-    }
-    .dismissal-num-input::-webkit-outer-spin-button,
-    .dismissal-num-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .sleep-time-input {
-      background-color: transparent;
-      color: #38bdf8;
-      border: none;
-      padding: 1px 1px;
-      font-size: 11px;
-      font-weight: 800;
-      font-family: monospace;
-      width: 44px;
-      text-align: center;
-      outline: none;
-      box-sizing: border-box;
-    }
-    .sleep-time-input::-webkit-calendar-picker-indicator {
-      display: none;
-      -webkit-appearance: none;
-    }
-    .time-input::-webkit-calendar-picker-indicator {
-      filter: invert(0.85);
-      cursor: pointer;
-      padding: 0;
-      margin-left: 1px;
-      width: 11px;
-      height: 11px;
-    }
-    .time-stepper-wrap {
-      display: inline-flex;
-      align-items: center;
-      background-color: #1c1917;
-      border: 1px solid #57534e;
-      border-radius: 4px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .time-stepper-wrap.sleep-stepper {
-      background-color: #0f172a;
-      border-color: #0284c7;
-    }
-    .time-stepper-wrap.dismissal-stepper {
-      background-color: #1c1917;
-      border-color: #f59e0b;
-    }
-    .time-stepper-wrap:focus-within {
-      border-color: #38bdf8;
-    }
-    .time-stepper-btns {
-      display: flex;
-      flex-direction: column;
-      border-left: 1px solid #44403c;
-      background-color: #292524;
-    }
-    .sleep-stepper .time-stepper-btns {
-      border-left-color: #0369a1;
-      background-color: #1e293b;
-    }
-    .dismissal-stepper .time-stepper-btns {
-      border-left-color: #b45309;
-      background-color: #292524;
-    }
-    .time-step-btn {
-      border: none;
-      background: transparent;
-      color: #d6d3d1;
-      font-size: 6.5px;
-      line-height: 1;
-      padding: 1.5px 3px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-    }
-    .time-step-btn:hover {
-      background-color: #44403c;
-      color: #FFEE00;
-    }
-    .sleep-stepper .time-step-btn:hover {
-      background-color: #0284c7;
-      color: #FFFFFF;
-    }
-    .time-step-btn:active {
-      background-color: #57534e;
-    }
-    .time-step-btn + .time-step-btn {
-      border-top: 1px solid #44403c;
-    }
-    .sleep-stepper .time-step-btn + .time-step-btn {
-      border-top-color: #0369a1;
-    }
-    .dismissal-stepper .time-step-btn + .time-step-btn {
-      border-top-color: #b45309;
-    }
-
-    .btn-test-action {
-      background-color: #292524 !important;
-      color: #f5f5f4 !important;
-      border: 1px solid #57534e !important;
-      padding: 2px 4.5px !important;
-      font-size: 10.5px !important;
-      border-radius: 4px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .btn-test-action:hover {
-      background-color: #44403c !important;
-      border-color: #78716c !important;
-    }
-    .btn-test-period { border-color: #22c55e !important; color: #86efac !important; }
-    .btn-test-dismissal { border-color: #f97316 !important; color: #fdba74 !important; }
-    .btn-test-chime { border-color: #f43f5e !important; color: #fda4af !important; }
-    .btn-test-delivery { border-color: #38bdf8 !important; color: #7dd3fc !important; }
-    .btn-test-reset { background-color: #3f3f46 !important; border-color: #71717a !important; color: #ffffff !important; }
-
-    .date-input {
-      background-color: #1c1917;
-      color: #FFF;
-      border: 1px solid #57534e;
-      padding: 2px 3px;
-      font-size: 10.5px;
-      border-radius: 4px;
-      font-family: monospace;
-      width: 96px;
-      flex-shrink: 0;
-    }
-    .time-input {
-      background-color: transparent;
-      color: #FFF;
-      border: none;
-      padding: 2px 2px;
-      font-size: 10.5px;
-      font-family: monospace;
-      width: 58px;
-      text-align: center;
-      outline: none;
-      flex-shrink: 0;
     }
 
     .version-badge {
@@ -577,8 +358,8 @@
       color: #38bdf8;
       border: 1.5px solid #0284c7;
       border-radius: 4px;
-      padding: 1px 6px;
-      font-size: 11.5px;
+      padding: 2px 7px;
+      font-size: 12px;
       font-weight: 900;
       font-family: monospace;
       letter-spacing: 0.5px;
@@ -1868,36 +1649,11 @@
       position: relative;
       top: -6px;
     }
-    .dismissal-notice-box {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      flex-shrink: 0;
-      border-top: 2px dashed rgba(255, 255, 255, 0.2);
-      padding: 18px 0 8px 0;
-      margin-top: 4px;
-    }
-    .dismissal-notice-main {
-      font-size: 42px;
-      font-weight: 900;
-      color: #00f0ff;
-      letter-spacing: 3px;
-      line-height: 1.25;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-    }
 
     .auto-fit-cell { white-space: nowrap; overflow: hidden; }
   </style>
 </head>
-<body>
-
-  <div id="audio-unlock-banner" onclick="unlockAudioManual()">
-    <span>🔔</span>
-    <span>画面をクリックして音声チャイムを有効化してください</span>
-  </div>
+<body class="student-mode">
 
   <div id="video-overlay">
     <video id="local-video-player" playsinline style="display: none;"></video>
@@ -1913,7 +1669,7 @@
 
       <div class="controls-bar" id="controls-bar">
         <div class="ctrl-group-box group-operation">
-          <span class="version-badge btn-clickable" id="app-version" onclick="showDiagnostics()" title="クリックしてGAS受信データの診断情報を表示">Ver.10.0</span>
+          <span class="version-badge" id="app-version">Ver.10.0</span>
           
           <span class="plain-label">学年:</span>
           <div class="btn-segmented-wrap">
@@ -1922,39 +1678,12 @@
             <button id="btn-grade-3" class="btn-clickable" onclick="setGrade(3)">3年生</button>
             <button id="btn-grade-all" class="btn-clickable" onclick="setGrade('all')">全学年</button>
           </div>
-
-          <span class="plain-label admin-only-ctrl" style="margin-left: 2px;">日課:</span>
-          <div class="btn-segmented-wrap admin-only-ctrl">
-            <button id="btn-auto" class="btn-clickable active" onclick="setSchedule('auto')">自動判別</button>
-            <button id="btn-normal" class="btn-clickable" onclick="setSchedule('normal')">50分</button>
-            <button id="btn-short" class="btn-clickable" onclick="setSchedule('short')">45分</button>
-            <button id="btn-special" class="btn-clickable" onclick="setSchedule('special')">特別</button>
-            <button id="btn-event" class="btn-clickable" onclick="setSchedule('event')">行事</button>
-          </div>
         </div>
 
         <div class="ctrl-group-box group-settings">
           <button id="btn-fullscreen" class="ctrl-btn btn-clickable" onclick="toggleFullScreen()">🖥️ 全画面</button>
-          <button id="btn-lock" class="ctrl-btn btn-clickable admin-only-ctrl" onclick="toggleSignageMode()" style="color: #38bdf8; border-color: #0284c7;" title="操作バーを隠してサイネージ表示に固定 (Ctrl+H)">🔒 固定</button>
           <span class="plain-label">テーマ:</span>
           <button id="btn-theme" class="ctrl-btn btn-clickable" onclick="toggleTheme()" title="テーマカラーを切り替え">🎨 名鉄標準</button>
-
-          <span class="plain-label admin-only-ctrl" style="margin-left: 2px;">省エネ:</span>
-          <div class="time-stepper-wrap sleep-stepper admin-only-ctrl" title="省エネ開始時刻（▲で10分戻る / ▼で10分進む）">
-            <input type="time" id="input-sleep-start" class="sleep-time-input" value="18:00" onchange="onSleepTimeSettingsChange()">
-            <div class="time-stepper-btns">
-              <button type="button" class="time-step-btn" onclick="stepSleepTime('input-sleep-start', -10)" title="10分戻す">▲</button>
-              <button type="button" class="time-step-btn" onclick="stepSleepTime('input-sleep-start', 10)" title="10分進める">▼</button>
-            </div>
-          </div>
-          <span class="plain-label admin-only-ctrl">〜</span>
-          <div class="time-stepper-wrap sleep-stepper admin-only-ctrl" title="省エネ解除時刻（▲で10分戻る / ▼で10分進む）">
-            <input type="time" id="input-sleep-end" class="sleep-time-input" value="07:00" onchange="onSleepTimeSettingsChange()">
-            <div class="time-stepper-btns">
-              <button type="button" class="time-step-btn" onclick="stepSleepTime('input-sleep-end', -10)" title="10分戻す">▲</button>
-              <button type="button" class="time-step-btn" onclick="stepSleepTime('input-sleep-end', 10)" title="10分進める">▼</button>
-            </div>
-          </div>
 
           <span class="plain-label" style="margin-left: 2px;">🚃 渥美線:</span>
           <div class="btn-segmented-wrap">
@@ -1962,44 +1691,7 @@
             <button id="btn-atsumi-always" class="btn-clickable" onclick="setAtsumiMode('always')" title="登校前・授業中・放課後・休日も常に表示">常時</button>
           </div>
         </div>
-
-        <div class="ctrl-group-box group-testing">
-          <span class="plain-label">下校:</span>
-          <div class="time-stepper-wrap dismissal-stepper" title="最終校時終了から何分後に開始するか（▲で減る / ▼で増える）">
-            <input type="number" id="input-dismissal-offset" class="dismissal-num-input" min="0" max="60" value="5" onchange="onDismissalSettingsChange()">
-            <div class="time-stepper-btns">
-              <button type="button" class="time-step-btn" onclick="stepDismissalNum('input-dismissal-offset', -1)" title="1分減らす（早める）">▲</button>
-              <button type="button" class="time-step-btn" onclick="stepDismissalNum('input-dismissal-offset', 1)" title="1分増やす（遅らせる）">▼</button>
-            </div>
-          </div>
-          <span class="plain-label" style="font-size:10.5px;">分後/</span>
-          <div class="time-stepper-wrap dismissal-stepper" title="カウントダウンの長さ（▲で減る / ▼で増える）">
-            <input type="number" id="input-dismissal-duration" class="dismissal-num-input" min="1" max="60" value="5" onchange="onDismissalSettingsChange()">
-            <div class="time-stepper-btns">
-              <button type="button" class="time-step-btn" onclick="stepDismissalNum('input-dismissal-duration', -1)" title="1分減らす（短くする）">▲</button>
-              <button type="button" class="time-step-btn" onclick="stepDismissalNum('input-dismissal-duration', 1)" title="1分増やす（長くする）">▼</button>
-            </div>
-          </div>
-          <span class="plain-label" style="font-size:10.5px;">分</span>
-
-          <button id="btn-sound" class="ctrl-btn btn-clickable sound-on" onclick="toggleSound()">音:オン</button>
-          <input type="text" id="sim-date" class="date-input" placeholder="YYYY/MM/DD" onfocus="(this.type='date')" onblur="formatDateWithDay(this)">
-          <div class="time-stepper-wrap" title="時刻を直接入力・時計アイコンで選択、または右の▲▼ボタンで1分ずつ調整（▲で戻る / ▼で進む）">
-            <input type="time" id="sim-time" class="time-input" onchange="updateSimulatedDateTime()">
-            <div class="time-stepper-btns">
-              <button type="button" class="time-step-btn" onclick="stepSimulatedTime(-1)" title="1分戻す">▲</button>
-              <button type="button" class="time-step-btn" onclick="stepSimulatedTime(1)" title="1分進める">▼</button>
-            </div>
-          </div>
-          <button onclick="testNextSchoolDayFirstPeriod()" class="btn-test-action btn-test-period btn-clickable" title="1限開始前の予告アラートをテスト">1限前</button>
-          <button onclick="testDismissalCountdown()" class="btn-test-action btn-test-dismissal btn-clickable" title="下校カウントダウン直前（10秒前）をテスト">下校</button>
-          <button onclick="testPlayAudioChime()" class="btn-test-action btn-test-chime btn-clickable" title="チャイム音声をテスト再生">🔔音</button>
-          <button onclick="testPlayVideoPrompt()" class="btn-test-action btn-test-delivery btn-clickable" title="動画または音声配信をテスト再生">📡配信</button>
-          <button onclick="resetToToday()" class="btn-test-action btn-test-reset btn-clickable" title="テスト日時をクリアして現在日時に戻す">↺ 今日</button>
-        </div>
       </div>
-      
-      <button id="btn-signage-toggle" style="display: none;" onclick="toggleSignageMode()" title="操作バー表示/非表示 (Ctrl+H)">⚙️ 管理バー表示</button>
 
       <div class="meitetsu-header">
         <div class="header-left-wrap">
@@ -2069,10 +1761,8 @@
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxOcjTCpjjPUJ5b2B1oasLKLnlXqZJzk39w9IIHrLeQYUqnA1e7DkYeFpvu_A5RAkzj/exec';
     const DEFAULT_MARQUEE_TEXT = "愛知県立時習館高等学校附属中学校";
 
-    const chimeFiles = {
-      0: 'chime_sun.mp3', 1: 'chime_mon.mp3', 2: 'chime_tue.mp3',
-      3: 'chime_wed.mp3', 4: 'chime_thu.mp3', 5: 'chime_fri.mp3', 6: 'chime_sat.mp3'
-    };
+    // ★ Googleサイト埋め込み用：常に生徒閲覧モードに固定
+    const isStudentMode = true;
 
     const scheduleNormal = [
       { start: "08:35", end: "08:45", period: "ST1" },
@@ -2294,292 +1984,26 @@
     const paramAtsumi = urlParams.get('atsumi');
     const paramTheme = urlParams.get('theme');
     const paramLock = urlParams.get('lock');
-    const paramSound = urlParams.get('sound');
-    const paramSchedule = urlParams.get('schedule');
-    const paramStudent = urlParams.get('student') || urlParams.get('readonly');
 
-    const isStudentMode = (paramStudent !== null) &&
-      (paramStudent === '1' || paramStudent.toLowerCase() === 'true' || paramStudent.toLowerCase() === 'on');
-
+    // ★ 初期学年を変更したい場合は末尾の '1' を '2' / '3' / 'all' に変更
     let currentGrade = paramGrade || localStorage.getItem('timetable_grade') || '1';
-    let userSelectedSchedule = isStudentMode ? 'auto' : (paramSchedule || localStorage.getItem('timetable_schedule') || 'auto');
+    let userSelectedSchedule = 'auto';
     let atsumiDisplayMode = (paramAtsumi === 'always' || paramAtsumi === 'auto')
       ? paramAtsumi
       : (localStorage.getItem('timetable_atsumi_mode') || 'auto');
     let currentTheme = paramTheme || localStorage.getItem('timetable_theme') || 'normal';
-    let isSoundEnabled = (paramSound !== null)
-      ? (paramSound === '1' || paramSound.toLowerCase() === 'true' || paramSound.toLowerCase() === 'on')
-      : (isStudentMode ? false : (localStorage.getItem('timetable_sound') !== 'false'));
+    let isSoundEnabled = false;
     let isSignageLocked = (paramLock !== null)
       ? (paramLock === '1' || paramLock.toLowerCase() === 'true' || paramLock.toLowerCase() === 'on')
-      : (isStudentMode ? false : (localStorage.getItem('timetable_signage_locked') === 'true'));
+      : false;
 
-    let userDismissalOffsetMin = parseInt(localStorage.getItem('timetable_dismissal_offset'), 10);
-    if (isNaN(userDismissalOffsetMin) || userDismissalOffsetMin < 0) userDismissalOffsetMin = 5;
-
-    let userDismissalDurationMin = parseInt(localStorage.getItem('timetable_dismissal_duration'), 10);
-    if (isNaN(userDismissalDurationMin) || userDismissalDurationMin <= 0) userDismissalDurationMin = 5;
-
-    let userSleepStart = localStorage.getItem('timetable_sleep_start') || "18:00";
-    let userSleepEnd = localStorage.getItem('timetable_sleep_end') || "07:00";
+    let userDismissalOffsetMin = 5;
+    let userDismissalDurationMin = 5;
+    let userSleepStart = "18:00";
+    let userSleepEnd = "07:00";
 
     let cachedTimetableData = null; 
-    let simulatedDateObj = null; 
-    let simBaseRealTime = null;  
-    const onDemandAudioCache = {};
-    const onDemandPendingPromises = {};
-
-    // ▼ ブラウザ内永続キャッシュ（IndexedDB）ヘルパー
-    const AUDIO_IDB_NAME = 'jishukan_timetable_audio_cache_v1';
-    const AUDIO_IDB_STORE = 'audio_blobs';
-    let audioIdbPromise = null;
-
-    function openAudioIdb() {
-      if (audioIdbPromise) return audioIdbPromise;
-      audioIdbPromise = new Promise((resolve) => {
-        if (!window.indexedDB) { resolve(null); return; }
-        try {
-          const req = indexedDB.open(AUDIO_IDB_NAME, 1);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(AUDIO_IDB_STORE)) {
-              db.createObjectStore(AUDIO_IDB_STORE);
-            }
-          };
-          req.onsuccess = (e) => resolve(e.target.result);
-          req.onerror = () => resolve(null);
-        } catch (e) {
-          resolve(null);
-        }
-      });
-      return audioIdbPromise;
-    }
-
-    async function getAudioFromIdb(fileId) {
-      const db = await openAudioIdb();
-      if (!db) return null;
-      return new Promise((resolve) => {
-        try {
-          const tx = db.transaction(AUDIO_IDB_STORE, 'readonly');
-          const store = tx.objectStore(AUDIO_IDB_STORE);
-          const req = store.get(fileId);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        } catch (e) {
-          resolve(null);
-        }
-      });
-    }
-
-    async function saveAudioToIdb(fileId, dataUrl) {
-      const db = await openAudioIdb();
-      if (!db) return;
-      return new Promise((resolve) => {
-        try {
-          const tx = db.transaction(AUDIO_IDB_STORE, 'readwrite');
-          const store = tx.objectStore(AUDIO_IDB_STORE);
-          store.put(dataUrl, fileId);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        } catch (e) {
-          resolve();
-        }
-      });
-    }
-
-    function fetchOnDemandAudioDataUrl(fileId) {
-      if (!fileId) return Promise.reject("No fileId");
-      if (onDemandAudioCache[fileId]) {
-        return Promise.resolve(onDemandAudioCache[fileId]);
-      }
-      if (onDemandPendingPromises[fileId]) {
-        return onDemandPendingPromises[fileId];
-      }
-
-      const promise = (async () => {
-        const cachedDataUrl = await getAudioFromIdb(fileId);
-        if (cachedDataUrl) {
-          onDemandAudioCache[fileId] = cachedDataUrl;
-          delete onDemandPendingPromises[fileId];
-          return cachedDataUrl;
-        }
-
-        return await new Promise((resolve, reject) => {
-          const cbName = `_odAudioCb_${fileId.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
-          const script = document.createElement('script');
-          const timeoutId = setTimeout(() => {
-            cleanup();
-            reject(new Error("On-demand audio fetch timeout"));
-          }, 25000);
-
-          function cleanup() {
-            clearTimeout(timeoutId);
-            delete window[cbName];
-            delete onDemandPendingPromises[fileId];
-            if (script.parentNode) script.parentNode.removeChild(script);
-          }
-
-          window[cbName] = function(res) {
-            cleanup();
-            if (res && res.ok && res.dataUrl) {
-              onDemandAudioCache[fileId] = res.dataUrl;
-              saveAudioToIdb(fileId, res.dataUrl);
-              resolve(res.dataUrl);
-            } else {
-              reject(new Error((res && res.error) || "Failed to fetch audio data"));
-            }
-          };
-
-          script.onerror = function() {
-            cleanup();
-            reject(new Error("Script load error for on-demand audio"));
-          };
-
-          script.src = `${GAS_WEB_APP_URL}?fileId=${encodeURIComponent(fileId)}&callback=${cbName}&_=${Date.now()}`;
-          document.body.appendChild(script);
-        });
-      })();
-
-      onDemandPendingPromises[fileId] = promise;
-      return promise;
-    }
-
-    function resolveAudioPlaybackUrl(fileOrUrl) {
-      const resolved = resolveMediaUrl(fileOrUrl);
-      if (resolved && resolved.startsWith('drive_id:')) {
-        const fileId = resolved.slice('drive_id:'.length).trim();
-        return fetchOnDemandAudioDataUrl(fileId);
-      }
-      return Promise.resolve(resolved);
-    }
-
-    // ▼ 直近コマ最優先 ＋ 3並列高速バックグラウンドプリロード
-    let isPreloadingAudio = false;
-    function buildCandidatesForPeriod(period, workingDate) {
-      const currentDay = workingDate.getDay();
-      const dayJaList = ["日", "月", "火", "水", "木", "金", "土"];
-      const dayEnList = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-      const dayJa = dayJaList[currentDay];
-      const dayEn = dayEnList[currentDay];
-      const month = workingDate.getMonth() + 1;
-      const monthPad = String(month).padStart(2, '0');
-
-      const rawPeriod = String(period || "").trim();
-      const normPeriod = normalize(rawPeriod);
-      const fullPeriod = convertToFullWidthNumber(normPeriod);
-
-      const group1 = [...new Set([
-        `${dayJa}_${normPeriod}`, `${dayJa}_${fullPeriod}`, `${dayJa}_${rawPeriod}`,
-        `${dayEn}_${normPeriod}`, `${dayEn}_${fullPeriod}`, `${dayEn}_${rawPeriod}`
-      ].filter(Boolean))];
-      const group2 = [...new Set([normPeriod, fullPeriod, rawPeriod].filter(Boolean))];
-      const group3 = [`chime_${dayEn}`, `chime_${dayJa}`, `チャイム_${dayEn}`, `チャイム_${dayJa}`];
-      if (chimeFiles[currentDay]) {
-        group3.unshift(chimeFiles[currentDay].replace(/\.(mp3|m4a)$/i, ''));
-      }
-      const group4 = ['chime', 'チャイム'];
-
-      const list = [];
-      [group1, group2, group3, group4].forEach(grp => {
-        [...new Set(grp)].forEach(base => {
-          list.push(`${base}_${month}.m4a`, `${base}_${month}.mp3`);
-          if (monthPad !== String(month)) list.push(`${base}_${monthPad}.m4a`, `${base}_${monthPad}.mp3`);
-          list.push(`${base}.m4a`, `${base}.mp3`);
-        });
-      });
-      return prioritizeCloudCandidates([...new Set(list)]);
-    }
-
-    async function preloadTodayAudioFiles() {
-      if (isPreloadingAudio || !isSoundEnabled || !cachedTimetableData || !cachedTimetableData.mediaFiles) return;
-      isPreloadingAudio = true;
-
-      try {
-        const workingDate = getWorkingDate();
-        const currentTotalMin = workingDate.getHours() * 60 + workingDate.getMinutes();
-        const todayCfg = getDateConfig(workingDate);
-        const schedType = getEffectiveScheduleType(workingDate);
-        const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
-        const tDay = todayCfg.timetableDay || dayNames[workingDate.getDay()];
-
-        const baseList = (schedType === 'short') ? scheduleShort : scheduleNormal;
-        const upcomingPeriods = [];
-        const pastPeriods = [];
-        baseList.forEach(p => {
-          const [sh, sm] = p.start.split(':').map(Number);
-          const sMin = sh * 60 + sm;
-          if (sMin >= currentTotalMin - 3) upcomingPeriods.push(p.period);
-          else pastPeriods.push(p.period);
-        });
-        const orderedPeriods = [...upcomingPeriods, ...pastPeriods];
-
-        const orderedCandidateNames = [];
-        orderedPeriods.forEach(p => {
-          orderedCandidateNames.push(...buildCandidatesForPeriod(p, workingDate));
-        });
-        orderedCandidateNames.push(...buildCandidatesForPeriod("1限", workingDate));
-        orderedCandidateNames.push(...expandAudioBaseNames(['自考自成タイム', '自考自成', 'jiko']));
-        orderedCandidateNames.push(...expandAudioBaseNames(['gekou', '下校']));
-
-        if (Array.isArray(cachedTimetableData.videoSchedules)) {
-          const curY = workingDate.getFullYear();
-          const curM = workingDate.getMonth() + 1;
-          const curD = workingDate.getDate();
-          cachedTimetableData.videoSchedules.forEach(item => {
-            const rawDate = getRowField(item, "日付", "date");
-            const rawSrc = getRowField(item, "動画urlまたはファイル名", "urlまたはファイル", "jrlまたはファイル", "src", "url", "file");
-            if (rawSrc && isAudioMedia(rawSrc) && matchDateKeyOrValue(rawDate, curY, curM, curD)) {
-              orderedCandidateNames.push(rawSrc);
-            }
-          });
-        }
-
-        const fileIdsToPreload = [];
-        const seenIds = new Set();
-        [...new Set(orderedCandidateNames)].forEach(name => {
-          const entry = findCloudMediaEntry(name);
-          if (entry && entry.url && entry.url.startsWith('drive_id:')) {
-            const fid = entry.url.slice('drive_id:'.length).trim();
-            if (fid && !seenIds.has(fid) && !onDemandAudioCache[fid]) {
-              seenIds.add(fid);
-              fileIdsToPreload.push({ name: entry.key, id: fid });
-            }
-          }
-        });
-
-        if (fileIdsToPreload.length > 0 && isSoundEnabled) {
-          const firstItem = fileIdsToPreload.shift();
-          try { await fetchOnDemandAudioDataUrl(firstItem.id); } catch (e) {}
-        }
-
-        const CONCURRENCY = 3;
-        let cursor = 0;
-        async function worker() {
-          while (cursor < fileIdsToPreload.length && isSoundEnabled) {
-            const idx = cursor++;
-            const item = fileIdsToPreload[idx];
-            try { await fetchOnDemandAudioDataUrl(item.id); } catch (e) {}
-          }
-        }
-        const workers = [];
-        for (let w = 0; w < Math.min(CONCURRENCY, fileIdsToPreload.length); w++) {
-          workers.push(worker());
-        }
-        await Promise.all(workers);
-      } finally {
-        isPreloadingAudio = false;
-      }
-    }
-
-    let activeAudioPlayer = null;
-    let deliveryAudioPlayer = null;
-    let gekouAudioPlayer = null;
-
-    let playedAlerts = {}; 
-    let playedJikoAlerts = {}; 
-    let playedEventMusics = {}; 
     let playedVideoKeys = {};
-    let playedGekouMusic = false;
     let currentActiveVideo = null;
     let lastRenderedMinute = -1;
     let lastRenderedCountdownSec = -1;
@@ -2596,8 +2020,6 @@
     let lastUserActionTime = Date.now();
     const WAKE_DURATION_MS = 60000;
     const initialDPR = window.devicePixelRatio || 1;
-
-    let isAudioUnlocked = false;
     let lastResetCheckedDay = -1;
 
     let isYTReady = false;
@@ -2617,7 +2039,6 @@
     function updateLayoutSizes() {
       const container = document.getElementById('time-table-rows');
       if (!container) return;
-      
       const containerH = container.clientHeight;
       if (containerH <= 0) return;
 
@@ -2626,7 +2047,6 @@
 
       const headerH = 48;
       const colBodyH = Math.max(0, containerH - headerH);
-      
       const agCardH = Math.max(100, (colBodyH - 18) / 2);
       document.documentElement.style.setProperty('--ag-card-height', `${agCardH}px`);
 
@@ -2634,126 +2054,23 @@
       document.documentElement.style.setProperty('--ag-card-preview-height', `${agCardPreviewH}px`);
     }
 
-    function unlockAudioManual() {
-      if (isAudioUnlocked) return;
-      isAudioUnlocked = true;
-
-      const banner = document.getElementById('audio-unlock-banner');
-      if (banner) banner.style.display = 'none';
-
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          const ctx = new AudioCtx();
-          ctx.resume();
-        }
-        const silent = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==");
-        silent.play().catch(() => {});
-      } catch (e) {}
-    }
-    ['click', 'touchstart', 'keydown'].forEach(evt => {
-      window.addEventListener(evt, unlockAudioManual, { passive: true });
-    });
-
     function checkNightlyReload(now) {
-      if (simulatedDateObj) return;
       const hour = now.getHours();
       const min = now.getMinutes();
       const day = now.getDate();
 
       if (hour === 3 && min === 0 && lastResetCheckedDay !== day) {
         lastResetCheckedDay = day;
-        resetAudioAndState();
-
+        playedVideoKeys = {};
+        stopVideoPlayback(true);
+        previewPageIndex = 0;
+        lastPreviewSwitchTime = Date.now();
+        lastRenderedMinute = -1;
+        lastRenderedCountdownSec = -1;
         fetchTimetableData();
         fetchWeatherAndWBGT();
         updateDisplay(true);
       }
-    }
-
-    function resetAudioAndState() {
-      playedAlerts = {};
-      playedJikoAlerts = {};
-      playedEventMusics = {};
-      playedVideoKeys = {};
-      playedGekouMusic = false;
-      stopAllAudio();
-      stopVideoPlayback(true);
-      previewPageIndex = 0;
-      lastPreviewSwitchTime = Date.now();
-      lastRenderedMinute = -1;
-      lastRenderedCountdownSec = -1;
-    }
-
-    function stepDismissalNum(inputId, delta) {
-      if (isStudentMode) return;
-      const el = document.getElementById(inputId);
-      if (!el) return;
-      const minVal = parseInt(el.min, 10);
-      const maxVal = parseInt(el.max, 10);
-      let cur = parseInt(el.value, 10);
-      if (isNaN(cur)) cur = isNaN(minVal) ? 0 : minVal;
-      let next = cur + delta;
-      if (!isNaN(minVal) && next < minVal) next = minVal;
-      if (!isNaN(maxVal) && next > maxVal) next = maxVal;
-      el.value = next;
-      onDismissalSettingsChange();
-    }
-
-    function stepSleepTime(inputId, deltaMin) {
-      if (isStudentMode) return;
-      const el = document.getElementById(inputId);
-      if (!el) return;
-      let hh = 18, mm = 0;
-      if (el.value && el.value.includes(':')) {
-        const parts = el.value.split(':').map(Number);
-        if (!isNaN(parts[0]) && !isNaN(parts[1])) {
-          hh = parts[0];
-          mm = parts[1];
-        }
-      }
-      let totalMin = (hh * 60 + mm + deltaMin) % 1440;
-      if (totalMin < 0) totalMin += 1440;
-      const newH = String(Math.floor(totalMin / 60)).padStart(2, '0');
-      const newM = String(totalMin % 60).padStart(2, '0');
-      el.value = `${newH}:${newM}`;
-      onSleepTimeSettingsChange();
-    }
-
-    function onDismissalSettingsChange() {
-      if (isStudentMode) return;
-      const offsetInput = document.getElementById('input-dismissal-offset');
-      const durationInput = document.getElementById('input-dismissal-duration');
-      if (offsetInput) {
-        let v = parseInt(offsetInput.value, 10);
-        if (isNaN(v) || v < 0) v = 5;
-        userDismissalOffsetMin = v;
-        localStorage.setItem('timetable_dismissal_offset', userDismissalOffsetMin);
-      }
-      if (durationInput) {
-        let v = parseInt(durationInput.value, 10);
-        if (isNaN(v) || v <= 0) v = 5;
-        userDismissalDurationMin = v;
-        localStorage.setItem('timetable_dismissal_duration', userDismissalDurationMin);
-      }
-      lastRenderedMinute = -1;
-      updateDisplay(true);
-    }
-
-    function onSleepTimeSettingsChange() {
-      if (isStudentMode) return;
-      const sInput = document.getElementById('input-sleep-start');
-      const eInput = document.getElementById('input-sleep-end');
-      if (sInput && sInput.value) {
-        userSleepStart = sInput.value;
-        localStorage.setItem('timetable_sleep_start', userSleepStart);
-      }
-      if (eInput && eInput.value) {
-        userSleepEnd = eInput.value;
-        localStorage.setItem('timetable_sleep_end', userSleepEnd);
-      }
-      lastRenderedMinute = -1;
-      updateDisplay(true);
     }
 
     async function fetchWeatherAndWBGT() {
@@ -2806,9 +2123,7 @@
           badgeEl.className = `wbgt-pill-badge ${wbgtClass}`;
           wbgtTextEl.textContent = wbgtText;
         }
-      } catch (err) {
-        console.warn("気象データ取得スキップ:", err);
-      }
+      } catch (err) {}
     }
 
     function formatTimeWithoutLeadingZero(timeStr) {
@@ -2851,54 +2166,32 @@
     }
 
     function initSavedSettings() {
-      if (isStudentMode) {
-        document.body.classList.add('student-mode');
-        const banner = document.getElementById('audio-unlock-banner');
-        if (banner && !isSoundEnabled) banner.style.display = 'none';
-      }
-
       const verElem = document.getElementById('app-version');
-      if (verElem) {
-        verElem.textContent = APP_VERSION;
-        if (isStudentMode) verElem.removeAttribute('title');
-      }
-      document.title = `時習館附属中学校 授業案内 ${APP_VERSION}`;
-
-      const offsetInput = document.getElementById('input-dismissal-offset');
-      const durationInput = document.getElementById('input-dismissal-duration');
-      if (offsetInput) offsetInput.value = userDismissalOffsetMin;
-      if (durationInput) durationInput.value = userDismissalDurationMin;
-
-      const sInput = document.getElementById('input-sleep-start');
-      const eInput = document.getElementById('input-sleep-end');
-      if (sInput) sInput.value = userSleepStart;
-      if (eInput) eInput.value = userSleepEnd;
+      if (verElem) verElem.textContent = APP_VERSION;
 
       if (currentTheme === "daylight" || currentTheme === "retro") {
         currentTheme = "normal";
       }
       applyTheme(currentTheme);
 
-      const soundBtn = document.getElementById('btn-sound');
-      if (soundBtn) {
-        soundBtn.textContent = isSoundEnabled ? "音:オン" : "音:オフ";
-        soundBtn.className = isSoundEnabled ? "ctrl-btn btn-clickable sound-on" : "ctrl-btn btn-clickable sound-off";
-      }
-
-      const localData = localStorage.getItem('timetable_cached_data_v9');
-      if (localData) {
-        try {
+      try {
+        const localData = localStorage.getItem('timetable_cached_data_v9');
+        if (localData) {
           cachedTimetableData = JSON.parse(localData);
           updateSchoolLogoFromCloud();
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
 
       setGrade(currentGrade, false);
-      setSchedule(userSelectedSchedule, false);
       setAtsumiMode(atsumiDisplayMode, false);
       updateMarquee(DEFAULT_MARQUEE_TEXT);
       updateOnlineStatus();
-      applySignageMode();
+
+      const controls = document.getElementById('controls-bar');
+      if (controls && isSignageLocked) {
+        controls.classList.add('signage-locked');
+      }
+
       autoScaleBoard();
       fetchWeatherAndWBGT();
       updateLayoutSizes();
@@ -2906,7 +2199,7 @@
 
     function setGrade(grade, shouldUpdate = true) {
       currentGrade = String(grade);
-      localStorage.setItem('timetable_grade', currentGrade);
+      try { localStorage.setItem('timetable_grade', currentGrade); } catch (e) {}
 
       ['1', '2', '3', 'all'].forEach(g => {
         const btn = document.getElementById(`btn-grade-${g}`);
@@ -2931,7 +2224,7 @@
 
     function setAtsumiMode(mode, shouldUpdate = true) {
       atsumiDisplayMode = (mode === 'always') ? 'always' : 'auto';
-      localStorage.setItem('timetable_atsumi_mode', atsumiDisplayMode);
+      try { localStorage.setItem('timetable_atsumi_mode', atsumiDisplayMode); } catch (e) {}
 
       ['auto', 'always'].forEach(m => {
         const btn = document.getElementById(`btn-atsumi-${m}`);
@@ -2950,39 +2243,7 @@
       if (shouldUpdate) updateDisplay(true);
     }
 
-    function toggleSignageMode() {
-      if (isStudentMode) return;
-      isSignageLocked = !isSignageLocked;
-      localStorage.setItem('timetable_signage_locked', isSignageLocked);
-      applySignageMode();
-      setTimeout(() => {
-        autoScaleBoard();
-        updateLayoutSizes();
-        adjustAllFontSizes();
-      }, 30);
-    }
-
-    function applySignageMode() {
-      const controls = document.getElementById('controls-bar');
-      const toggleBtn = document.getElementById('btn-signage-toggle');
-      if (controls) {
-        if (isSignageLocked) {
-          controls.classList.add('signage-locked');
-          document.body.classList.add('signage-mode');
-          if (toggleBtn) toggleBtn.style.display = isStudentMode ? 'none' : 'block';
-        } else {
-          controls.classList.remove('signage-locked');
-          document.body.classList.remove('signage-mode');
-          if (toggleBtn) toggleBtn.style.display = 'none';
-        }
-      }
-    }
-
     document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
-        e.preventDefault();
-        if (!isStudentMode) toggleSignageMode();
-      }
       if (e.key === 'Escape' || e.key === 'Esc') {
         stopVideoPlayback(true);
       }
@@ -3009,7 +2270,7 @@
       if (currentTheme !== "normal") {
         document.body.classList.add(`theme-${currentTheme}`);
       }
-      localStorage.setItem('timetable_theme', currentTheme);
+      try { localStorage.setItem('timetable_theme', currentTheme); } catch (e) {}
 
       const btn = document.getElementById('btn-theme');
       if (btn) {
@@ -3024,113 +2285,6 @@
       applyTheme(AVAILABLE_THEMES[nextIdx].id);
     }
 
-    const activeAudioInstances = new Set();
-    let currentChimePlayToken = 0;
-
-    function registerAndPlayAudio(audio) {
-      if (!isSoundEnabled) {
-        try { audio.pause(); audio.currentTime = 0; audio.src = ""; audio.load(); } catch (e) {}
-        return Promise.reject("Sound is disabled");
-      }
-      activeAudioInstances.add(audio);
-      audio.addEventListener('ended', () => {
-        activeAudioInstances.delete(audio);
-        try { audio.src = ""; audio.load(); } catch (e) {}
-      }, { once: true });
-      audio.addEventListener('error', () => {
-        activeAudioInstances.delete(audio);
-        try { audio.src = ""; audio.load(); } catch (e) {}
-      }, { once: true });
-
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(err => {
-          activeAudioInstances.delete(audio);
-        });
-      }
-      return playPromise;
-    }
-
-    function stopAllAudio() {
-      currentChimePlayToken++;
-      activeAudioInstances.forEach(audio => {
-        try {
-          audio.onerror = null;
-          audio.onended = null;
-          audio.pause();
-          audio.currentTime = 0;
-          audio.src = "";
-          audio.removeAttribute('src');
-          audio.load();
-        } catch (e) {}
-      });
-      activeAudioInstances.clear();
-
-      if (activeAudioPlayer) {
-        try {
-          activeAudioPlayer.onerror = null;
-          activeAudioPlayer.onended = null;
-          activeAudioPlayer.pause();
-          activeAudioPlayer.src = "";
-          activeAudioPlayer.removeAttribute('src');
-          activeAudioPlayer.load();
-        } catch (e) {}
-        activeAudioPlayer = null;
-      }
-      if (deliveryAudioPlayer) {
-        try {
-          deliveryAudioPlayer.onerror = null;
-          deliveryAudioPlayer.onended = null;
-          deliveryAudioPlayer.pause();
-          deliveryAudioPlayer.src = "";
-          deliveryAudioPlayer.removeAttribute('src');
-          deliveryAudioPlayer.load();
-        } catch (e) {}
-        deliveryAudioPlayer = null;
-      }
-      if (gekouAudioPlayer) {
-        try {
-          gekouAudioPlayer.onerror = null;
-          gekouAudioPlayer.onended = null;
-          gekouAudioPlayer.pause();
-          gekouAudioPlayer.src = "";
-          gekouAudioPlayer.removeAttribute('src');
-          gekouAudioPlayer.load();
-        } catch (e) {}
-        gekouAudioPlayer = null;
-      }
-
-      const videoEl = document.getElementById('local-video-player');
-      if (videoEl) {
-        try { videoEl.muted = true; } catch (e) {}
-      }
-      if (ytPlayer && typeof ytPlayer.mute === 'function') {
-        try { ytPlayer.mute(); } catch (e) {}
-      }
-    }
-
-    function toggleSound() {
-      if (isStudentMode) return;
-      isSoundEnabled = !isSoundEnabled;
-      localStorage.setItem('timetable_sound', isSoundEnabled);
-      const btn = document.getElementById('btn-sound');
-      if (btn) {
-        btn.textContent = isSoundEnabled ? "音:オン" : "音:オフ";
-        btn.className = isSoundEnabled ? "ctrl-btn btn-clickable sound-on" : "ctrl-btn btn-clickable sound-off";
-      }
-
-      if (!isSoundEnabled) {
-        stopAllAudio();
-      } else {
-        preloadTodayAudioFiles();
-        const videoEl = document.getElementById('local-video-player');
-        if (videoEl) videoEl.muted = false;
-        if (ytPlayer && typeof ytPlayer.unMute === 'function') {
-          ytPlayer.unMute();
-        }
-      }
-    }
-
     function toggleFullScreen() {
       const btn = document.getElementById('btn-fullscreen');
       if (!document.fullscreenElement) {
@@ -3139,378 +2293,9 @@
       } else {
         if (document.exitFullscreen) {
           document.exitFullscreen();
-          btn.textContent = "全画面表示";
+          btn.textContent = "🖥️ 全画面";
         }
       }
-    }
-
-    function expandAudioBaseNames(baseNames) {
-      const workingDate = getWorkingDate();
-      const currentDay = workingDate.getDay();
-      const dayJaList = ["日", "月", "火", "水", "木", "金", "土"];
-      const dayEnList = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-      const dayJa = dayJaList[currentDay];
-      const dayEn = dayEnList[currentDay];
-
-      const month = workingDate.getMonth() + 1;
-      const monthPad = String(month).padStart(2, '0');
-
-      const dayPrefixed = [];
-      baseNames.forEach(base => {
-        if (!base) return;
-        dayPrefixed.push(`${base}_${dayEn}`);
-        dayPrefixed.push(`${base}_${dayJa}`);
-      });
-
-      const groups = [dayPrefixed, baseNames.filter(Boolean)];
-      const candidates = [];
-
-      groups.forEach(grp => {
-        [...new Set(grp)].forEach(name => {
-          candidates.push(`${name}_${month}.m4a`);
-          candidates.push(`${name}_${month}.mp3`);
-          if (monthPad !== String(month)) {
-            candidates.push(`${name}_${monthPad}.m4a`);
-            candidates.push(`${name}_${monthPad}.mp3`);
-          }
-          candidates.push(`${name}.m4a`);
-          candidates.push(`${name}.mp3`);
-        });
-      });
-
-      return [...new Set(candidates)];
-    }
-
-    function playAlertChime(period) {
-      if (!isSoundEnabled || currentActiveVideo) return;
-      try {
-        unlockAudioManual();
-        stopAllAudio();
-        const thisToken = currentChimePlayToken;
-
-        const workingDate = getWorkingDate();
-        const currentDay = workingDate.getDay();
-        const dayJaList = ["日", "月", "火", "水", "木", "金", "土"];
-        const dayEnList = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-        const dayJa = dayJaList[currentDay];
-        const dayEn = dayEnList[currentDay];
-
-        const month = workingDate.getMonth() + 1;
-        const monthPad = String(month).padStart(2, '0');
-        
-        const rawPeriod = String(period || "").trim();
-        const normPeriod = normalize(rawPeriod);
-        const fullPeriod = convertToFullWidthNumber(normPeriod);
-
-        const group1 = [...new Set([
-          `${dayJa}_${normPeriod}`,
-          `${dayJa}_${fullPeriod}`,
-          `${dayJa}_${rawPeriod}`,
-          `${dayEn}_${normPeriod}`,
-          `${dayEn}_${fullPeriod}`,
-          `${dayEn}_${rawPeriod}`
-        ].filter(Boolean))];
-
-        const group2 = [...new Set([
-          normPeriod,
-          fullPeriod,
-          rawPeriod
-        ].filter(Boolean))];
-
-        const group3 = [
-          `chime_${dayEn}`,
-          `chime_${dayJa}`,
-          `チャイム_${dayEn}`,
-          `チャイム_${dayJa}`
-        ];
-        if (chimeFiles[currentDay]) {
-          const baseName = chimeFiles[currentDay].replace(/\.(mp3|m4a)$/i, '');
-          group3.unshift(baseName);
-        }
-
-        const group4 = ['chime', 'チャイム'];
-        const groups = [group1, group2, group3, group4];
-        const candidates = [];
-
-        groups.forEach(grp => {
-          [...new Set(grp)].forEach(base => {
-            candidates.push(`${base}_${month}.m4a`);
-            candidates.push(`${base}_${month}.mp3`);
-            if (monthPad !== String(month)) {
-              candidates.push(`${base}_${monthPad}.m4a`);
-              candidates.push(`${base}_${monthPad}.mp3`);
-            }
-            candidates.push(`${base}.m4a`);
-            candidates.push(`${base}.mp3`);
-          });
-        });
-
-        const uniqueCandidates = prioritizeCloudCandidates([...new Set(candidates)]);
-        let currentIndex = 0;
-
-        function tryPlayNext() {
-          if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-          if (currentIndex >= uniqueCandidates.length) {
-            console.warn("[Audio] 再生可能なチャイムファイルが見つかりませんでした。");
-            return;
-          }
-          const fileToPlay = uniqueCandidates[currentIndex++];
-          resolveAudioPlaybackUrl(fileToPlay)
-            .then(srcUrl => {
-              if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-              const audio = new Audio(srcUrl);
-              activeAudioPlayer = audio;
-              return registerAndPlayAudio(audio);
-            })
-            .catch(err => {
-              if (thisToken === currentChimePlayToken && isSoundEnabled) {
-                tryPlayNext();
-              }
-            });
-        }
-        tryPlayNext();
-      } catch (err) {
-        console.error("チャイム再生例外:", err);
-      }
-    }
-
-    function testPlayAudioChime() {
-      if (isStudentMode) return;
-      unlockAudioManual();
-      alert("チャイム音声を再生します（OKを押してください）");
-      playAlertChime("1限");
-    }
-
-    function playCustomEventMusic(musicName) {
-      if (!isSoundEnabled || currentActiveVideo) return;
-      const cleanName = String(musicName || "").trim();
-      if (!cleanName) return;
-
-      const lowerClean = cleanName.toLowerCase();
-      if (lowerClean === "chime" || cleanName === "チャイム") {
-        playAlertChime("1限");
-        return;
-      }
-
-      try {
-        unlockAudioManual();
-        stopAllAudio();
-        const thisToken = currentChimePlayToken;
-
-        const base = cleanName.replace(/\.(mp3|m4a)$/i, '');
-        let baseAliases = [base];
-        if (base.toLowerCase() === 'gekou' || base === '下校') {
-          baseAliases = ['gekou', '下校'];
-        } else if (base === '自考自成タイム' || base === '自考自成' || base.toLowerCase() === 'jiko') {
-          baseAliases = ['自考自成タイム', '自考自成', 'jiko'];
-        }
-
-        const expandedCandidates = expandAudioBaseNames(baseAliases);
-        const candidates = prioritizeCloudCandidates([...new Set([...expandedCandidates, cleanName])]);
-
-        let idx = 0;
-        function tryPlayEventAudio() {
-          if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-          if (idx >= candidates.length) {
-            console.warn("[Audio] 行事音楽ファイルが見つかりません:", cleanName);
-            return;
-          }
-          const file = candidates[idx++];
-          resolveAudioPlaybackUrl(file)
-            .then(srcUrl => {
-              if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-              const audio = new Audio(srcUrl);
-              activeAudioPlayer = audio;
-              return registerAndPlayAudio(audio);
-            })
-            .catch(e => {
-              if (thisToken === currentChimePlayToken && isSoundEnabled) {
-                tryPlayEventAudio();
-              }
-            });
-        }
-        tryPlayEventAudio();
-      } catch (err) {
-        console.error("行事音楽再生エラー:", err);
-      }
-    }
-
-    function getMonthlyMusicCandidates(baseName) {
-      if (Array.isArray(baseName)) {
-        return expandAudioBaseNames(baseName);
-      }
-      return expandAudioBaseNames([baseName]);
-    }
-
-    function playDismissalMusic() {
-      if (!isSoundEnabled || currentActiveVideo) return;
-      try {
-        unlockAudioManual();
-        stopAllAudio();
-        const thisToken = currentChimePlayToken;
-
-        const candidates = prioritizeCloudCandidates(expandAudioBaseNames(['gekou', '下校']));
-        let idx = 0;
-
-        function tryPlayGekou() {
-          if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-          if (idx >= candidates.length) {
-            console.warn("[Audio] 再生可能な下校音楽ファイルが見つかりませんでした。");
-            return;
-          }
-          const file = candidates[idx++];
-          resolveAudioPlaybackUrl(file)
-            .then(srcUrl => {
-              if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-              gekouAudioPlayer = new Audio(srcUrl);
-              gekouAudioPlayer.preload = 'auto';
-              gekouAudioPlayer.muted = !isSoundEnabled;
-              return registerAndPlayAudio(gekouAudioPlayer);
-            })
-            .catch(e => {
-              if (thisToken === currentChimePlayToken && isSoundEnabled) {
-                tryPlayGekou();
-              }
-            });
-        }
-        tryPlayGekou();
-      } catch (err) {
-        console.error("下校音楽再生エラー:", err);
-      }
-    }
-
-    function stopDismissalMusic() {
-      if (gekouAudioPlayer) {
-        try {
-          gekouAudioPlayer.pause();
-          gekouAudioPlayer.currentTime = 0;
-          gekouAudioPlayer.src = "";
-          gekouAudioPlayer.removeAttribute('src');
-          gekouAudioPlayer.load();
-        } catch (e) {}
-        activeAudioInstances.delete(gekouAudioPlayer);
-        gekouAudioPlayer = null;
-      }
-    }
-
-    function testDismissalCountdown() {
-      if (isStudentMode) return;
-      unlockAudioManual();
-      const now = new Date();
-      let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      if (getDateConfig(targetDate).isHoliday) {
-        targetDate = getNextSchoolDate(targetDate);
-      }
-
-      let checkCfg = getDateConfig(targetDate);
-      if (checkCfg.dismissalBroadcast === false) {
-        for (let i = 1; i <= 30; i++) {
-          const nextD = new Date(targetDate.getTime());
-          nextD.setDate(nextD.getDate() + i);
-          const nCfg = getDateConfig(nextD);
-          if (!nCfg.isHoliday && nCfg.dismissalBroadcast !== false) {
-            targetDate = nextD;
-            break;
-          }
-        }
-      }
-
-      const schedType = getEffectiveScheduleType(targetDate);
-      const cfg = getDateConfig(targetDate);
-      const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
-      const tDay = cfg.timetableDay || dayNames[targetDate.getDay()];
-      const gNum = (currentGrade === 'all') ? 1 : parseInt(currentGrade, 10);
-      const gData = buildGradeLessonsData(gNum, schedType, tDay, cfg.hasEvent, cfg.eventTitle);
-      
-      let lastEndMin = 16 * 60 + 35;
-      if (gData.schedule && gData.schedule.length > 0) {
-        const lastP = gData.schedule[gData.schedule.length - 1];
-        const [eh, em] = lastP.end.split(':').map(Number);
-        lastEndMin = eh * 60 + em;
-      }
-
-      const effectiveOffsetMin = (cfg.dismissalOffsetMin !== undefined && cfg.dismissalOffsetMin !== null) 
-                                ? cfg.dismissalOffsetMin 
-                                : userDismissalOffsetMin;
-
-      const testTotalSec = (lastEndMin + effectiveOffsetMin) * 60 - 10;
-      const th = Math.floor(testTotalSec / 3600);
-      const tm = Math.floor((testTotalSec % 3600) / 60);
-      const ts = testTotalSec % 60;
-
-      const y = targetDate.getFullYear();
-      const m = String(targetDate.getMonth() + 1).padStart(2, '0');
-      const d = String(targetDate.getDate()).padStart(2, '0');
-
-      const dateInput = document.getElementById('sim-date');
-      dateInput.type = 'text';
-      dateInput.value = `${y}/${m}/${d}`;
-      formatDateWithDay(dateInput);
-      document.getElementById('sim-time').value = `${String(th).padStart(2, '0')}:${String(tm).padStart(2, '0')}`;
-
-      simulatedDateObj = new Date(y, targetDate.getMonth(), targetDate.getDate(), th, tm, ts);
-      simBaseRealTime = Date.now();
-      resetAudioAndState();
-      wakeFromSleep();
-
-      const container = document.getElementById('time-table-rows');
-      if (container) container.scrollTop = 0;
-      updateDisplay(true);
-    }
-
-    function playJikoMusic() {
-      if (!isSoundEnabled || currentActiveVideo) return;
-      try {
-        unlockAudioManual();
-        stopAllAudio();
-        const thisToken = currentChimePlayToken;
-
-        const candidates = prioritizeCloudCandidates(expandAudioBaseNames(['自考自成タイム', '自考自成', 'jiko']));
-        let idx = 0;
-
-        function tryPlayJiko() {
-          if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-          if (idx >= candidates.length) {
-            console.warn("[Audio] 再生可能な自考自成音楽ファイルが見つかりませんでした。");
-            return;
-          }
-          const file = candidates[idx++];
-          resolveAudioPlaybackUrl(file)
-            .then(srcUrl => {
-              if (thisToken !== currentChimePlayToken || !isSoundEnabled) return;
-              const audio = new Audio(srcUrl);
-              activeAudioPlayer = audio;
-              return registerAndPlayAudio(audio);
-            })
-            .catch(e => {
-              if (thisToken === currentChimePlayToken && isSoundEnabled) {
-                tryPlayJiko();
-              }
-            });
-        }
-        tryPlayJiko();
-      } catch (err) {}
-    }
-
-    function setSchedule(type, shouldUpdate = true) {
-      if (isStudentMode) type = 'auto';
-      userSelectedSchedule = type;
-      if (!isStudentMode) localStorage.setItem('timetable_schedule', type);
-
-      ['auto', 'normal', 'short', 'special', 'event'].forEach(t => {
-        const btn = document.getElementById(`btn-${t}`);
-        if (btn) {
-          if (type === t) btn.classList.add('active');
-          else btn.classList.remove('active');
-        }
-      });
-      
-      const container = document.getElementById('time-table-rows');
-      if (container) container.scrollTop = 0;
-
-      lastRenderedMinute = -1;
-      updateLayoutSizes();
-      if (shouldUpdate) updateDisplay(true);
     }
 
     function matchDateKeyOrValue(rawKey, y, m, d) {
@@ -3522,9 +2307,7 @@
         const parsed = new Date(k);
         if (!isNaN(parsed.getTime())) {
           const jstDate = new Date(parsed.toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
-          if (jstDate.getMonth() + 1 === m && jstDate.getDate() === d) {
-            return true;
-          }
+          if (jstDate.getMonth() + 1 === m && jstDate.getDate() === d) return true;
         }
       }
 
@@ -3533,9 +2316,7 @@
         if (serial >= 40000 && serial <= 65000) {
           const utcMs = (serial - 25569) * 86400 * 1000;
           const jstDate = new Date(new Date(utcMs).toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
-          if (jstDate.getMonth() + 1 === m && jstDate.getDate() === d) {
-            return true;
-          }
+          if (jstDate.getMonth() + 1 === m && jstDate.getDate() === d) return true;
         }
       }
 
@@ -3567,33 +2348,21 @@
           const row = cal[i];
           if (!row || typeof row !== 'object') continue;
           const dateVal = row.date || row["日付"] || getFlexibleValue(row, "日付") || getFlexibleValue(row, "date");
-          if (matchDateKeyOrValue(dateVal, y, m, d)) {
-            return row;
-          }
+          if (matchDateKeyOrValue(dateVal, y, m, d)) return row;
         }
         return null;
       }
 
-      let c = cal[`${m}-${d}`] ||
-              cal[`${mPad}-${dPad}`] ||
-              cal[`${y}-${mPad}-${dPad}`] ||
-              cal[`${y}-${m}-${d}`] ||
-              cal[`${m}/${d}`] ||
-              cal[`${mPad}/${dPad}`] ||
-              cal[`${y}/${mPad}/${dPad}`] ||
-              cal[`${y}/${m}/${d}`];
+      let c = cal[`${m}-${d}`] || cal[`${mPad}-${dPad}`] || cal[`${y}-${mPad}-${dPad}`] || cal[`${y}-${m}-${d}`] ||
+              cal[`${m}/${d}`] || cal[`${mPad}/${dPad}`] || cal[`${y}/${mPad}/${dPad}`] || cal[`${y}/${m}/${d}`];
       if (c) return c;
 
       for (let k in cal) {
-        if (matchDateKeyOrValue(k, y, m, d)) {
-          return cal[k];
-        }
+        if (matchDateKeyOrValue(k, y, m, d)) return cal[k];
         const row = cal[k];
         if (row && typeof row === 'object') {
           const dateVal = row.date || row["日付"] || getFlexibleValue(row, "日付") || getFlexibleValue(row, "date");
-          if (matchDateKeyOrValue(dateVal, y, m, d)) {
-            return row;
-          }
+          if (matchDateKeyOrValue(dateVal, y, m, d)) return row;
         }
       }
       return null;
@@ -3639,15 +2408,10 @@
         }
 
         let rawSchedule = normalize(String(c.schedule || getFlexibleValue(c, "日課設定") || getFlexibleValue(c, "日課") || getFlexibleValue(c, "schedule") || "")).toLowerCase();
-        if (rawSchedule.includes("short") || rawSchedule.includes("45")) {
-          config.scheduleType = "short";
-        } else if (rawSchedule.includes("special") || rawSchedule.includes("特別")) {
-          config.scheduleType = "special";
-        } else if (rawSchedule.includes("event") || rawSchedule === "行事") {
-          config.scheduleType = "event";
-        } else {
-          config.scheduleType = "normal";
-        }
+        if (rawSchedule.includes("short") || rawSchedule.includes("45")) config.scheduleType = "short";
+        else if (rawSchedule.includes("special") || rawSchedule.includes("特別")) config.scheduleType = "special";
+        else if (rawSchedule.includes("event") || rawSchedule === "行事") config.scheduleType = "event";
+        else config.scheduleType = "normal";
 
         let rawEventTrigger = String(c.eventSchedule || c.eventTitle || getFlexibleValue(c, "行事日課") || getFlexibleValue(c, "eventschedule") || getFlexibleValue(c, "eventtitle") || "").trim();
         if (rawEventTrigger !== "" && rawEventTrigger !== "なし" && rawEventTrigger !== "無" && rawEventTrigger !== "-") {
@@ -3669,11 +2433,8 @@
           : getFlexibleValue(c, "下校放送") || getFlexibleValue(c, "gekoustatus");
         if (rawGekou !== "") {
           const gs = rawGekou.toLowerCase();
-          if (gs === "なし" || gs === "off" || gs === "無" || gs === "false") {
-            config.dismissalBroadcast = false;
-          } else if (gs === "あり" || gs === "on" || gs === "有" || gs === "true") {
-            config.dismissalBroadcast = true;
-          }
+          if (gs === "なし" || gs === "off" || gs === "無" || gs === "false") config.dismissalBroadcast = false;
+          else if (gs === "あり" || gs === "on" || gs === "有" || gs === "true") config.dismissalBroadcast = true;
         }
 
         const notice = String(config.eventNotice || "");
@@ -3700,66 +2461,16 @@
             if (val) config.sleepEnd = val;
           }
         }
-
         return config;
       }
       return config;
     }
 
-    const deliveryPlaybackLogs = [];
-    function logDeliveryEvent(msg) {
-      const now = getWorkingDate();
-      const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-      deliveryPlaybackLogs.unshift(`[${t}] ${msg}`);
-      if (deliveryPlaybackLogs.length > 10) deliveryPlaybackLogs.length = 10;
-    }
-
-    function showDiagnostics() {
-      if (isStudentMode) return;
-      const now = getWorkingDate();
-      const nextDate = getNextSchoolDate(now);
-      const todayRow = findCalendarRowForDate(now);
-      const nextRow = findCalendarRowForDate(nextDate);
-      const topKeys = cachedTimetableData ? Object.keys(cachedTimetableData).join(", ") : "データ未受信(null)";
-      const cal = cachedTimetableData ? (cachedTimetableData.calendar || cachedTimetableData["カレンダー"]) : null;
-      const calType = !cal ? "なし" : (Array.isArray(cal) ? `配列(${cal.length}件)` : `オブジェクト(${Object.keys(cal).length}件 / 例: ${Object.keys(cal).slice(0, 3).join(", ")})`);
-      const logSummary = deliveryPlaybackLogs.length > 0 ? deliveryPlaybackLogs.join("\n  ") : "履歴なし";
-
-      const lbg = cachedTimetableData ? cachedTimetableData.lessonsByGrade : null;
-      const lbgKeys = lbg ? Object.keys(lbg).join(", ") : "なし";
-      const g1Arr = getGradeArrayFromMap(lbg, 1);
-      const g1Sample = (g1Arr && g1Arr.length > 0) ? JSON.stringify(g1Arr[0]) : "空";
-      const mf = cachedTimetableData ? cachedTimetableData.mediaFiles : null;
-      const mfKeys = mf ? Object.keys(mf).filter(k => k !== '_error') : [];
-      const mfSummary = !mf ? "未取得" : (mf._error ? `エラー: ${mf._error}` : `${mfKeys.length}件 (${mfKeys.join(", ")})`);
-      const preloadedCount = Object.keys(onDemandAudioCache).length;
-
-      const msg = [
-        `【授業案内システム 受信診断 (${APP_VERSION})】`,
-        `■ 接続先GAS URL:`,
-        `${GAS_WEB_APP_URL}`,
-        ``,
-        `■ Googleドライブ連携メディア: ${mfSummary}`,
-        `■ 本日用音声の高速キャッシュ完了数: ${preloadedCount}曲（IndexedDB永続保存対応）`,
-        `■ 受信JSONのトップキー: ${topKeys}`,
-        `■ lessonsByGradeキー: ${lbgKeys} / 1年先頭行: ${g1Sample}`,
-        `■ カレンダー形式: ${calType}`,
-        `■ 本日(${now.getMonth()+1}/${now.getDate()})の行検出: ${todayRow ? JSON.stringify(todayRow) : "未検出(null)"}`,
-        `■ 次回登校日(${nextDate.getMonth()+1}/${nextDate.getDate()})の行検出: ${nextRow ? JSON.stringify(nextRow) : "未検出(null)"}`,
-        ``,
-        `■ 配信再生ログ（直近10件）:`,
-        `  ${logSummary}`
-      ].join("\n");
-      alert(msg);
-    }
-
     function getEffectiveScheduleType(forDateObj) {
-      if (userSelectedSchedule !== 'auto') return userSelectedSchedule;
       return getDateConfig(forDateObj).scheduleType;
     }
 
     function getAutoScheduleLabel(scheduleType, hasEvent = false, eventTitle = "") {
-      if (userSelectedSchedule !== 'auto') return "";
       let baseStr = "";
       if (scheduleType === 'normal') baseStr = '50分';
       else if (scheduleType === 'short') baseStr = '45分';
@@ -3776,7 +2487,7 @@
           baseStr += "＋行事";
         }
       }
-      return ` [自動:${baseStr}]`;
+      return ` [${baseStr}]`;
     }
 
     function getNextSchoolDate(currentDate) {
@@ -3790,120 +2501,7 @@
       return d;
     }
 
-    function testNextSchoolDayFirstPeriod() {
-      if (isStudentMode) return;
-      unlockAudioManual();
-      const now = new Date();
-      let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      
-      if (getDateConfig(targetDate).isHoliday) {
-        targetDate = getNextSchoolDate(targetDate);
-      }
-      
-      const y = targetDate.getFullYear();
-      const m = String(targetDate.getMonth() + 1).padStart(2, '0');
-      const date = String(targetDate.getDate()).padStart(2, '0');
-      
-      const dateInput = document.getElementById('sim-date');
-      dateInput.type = 'text';
-      dateInput.value = `${y}/${m}/${date}`;
-      formatDateWithDay(dateInput);
-      document.getElementById('sim-time').value = "08:47";
-      
-      const container = document.getElementById('time-table-rows');
-      if (container) container.scrollTop = 0;
-
-      resetAudioAndState();
-      wakeFromSleep();
-      updateSimulatedDateTime();
-    }
-
-    function formatDateWithDay(elem) {
-      if (isStudentMode) return;
-      const val = elem.value; if (!val) return;
-      let dateVal = val.includes('(') ? val.split(' ')[0].replace(/\//g, '-') : val;
-      const d = new Date(dateVal); if (isNaN(d.getTime())) return;
-      const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
-      const dayName = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
-      elem.type = 'text'; elem.value = `${y}/${m}/${day} (${dayName})`;
-      updateSimulatedDateTime();
-    }
-
-    function stepSimulatedTime(deltaMin) {
-      if (isStudentMode) return;
-      const timeInput = document.getElementById('sim-time');
-      const dateInput = document.getElementById('sim-date');
-      if (!timeInput) return;
-
-      const baseNow = getWorkingDate();
-      let hh = baseNow.getHours();
-      let mm = baseNow.getMinutes();
-
-      if (timeInput.value && timeInput.value.includes(':')) {
-        const parts = timeInput.value.split(':').map(Number);
-        if (!isNaN(parts[0]) && !isNaN(parts[1])) {
-          hh = parts[0];
-          mm = parts[1];
-        }
-      }
-
-      let totalMin = (hh * 60 + mm + deltaMin) % 1440;
-      if (totalMin < 0) totalMin += 1440;
-      const newH = String(Math.floor(totalMin / 60)).padStart(2, '0');
-      const newM = String(totalMin % 60).padStart(2, '0');
-      timeInput.value = `${newH}:${newM}`;
-
-      if (dateInput && !dateInput.value) {
-        const y = baseNow.getFullYear();
-        const m = String(baseNow.getMonth() + 1).padStart(2, '0');
-        const d = String(baseNow.getDate()).padStart(2, '0');
-        dateInput.type = 'text';
-        dateInput.value = `${y}/${m}/${d}`;
-        formatDateWithDay(dateInput);
-        return;
-      }
-
-      updateSimulatedDateTime();
-    }
-
-    function updateSimulatedDateTime() {
-      if (isStudentMode) return;
-      const dateVal = document.getElementById('sim-date').value;
-      const timeVal = document.getElementById('sim-time').value;
-      if (dateVal) {
-        let cleanDate = dateVal.includes('(') ? dateVal.split(' ')[0].replace(/\//g, '-') : dateVal;
-        const [y, m, d] = cleanDate.split('-').map(Number);
-        const [hh, mm] = timeVal ? timeVal.split(':').map(Number) : [0, 0];
-        
-        simulatedDateObj = new Date(y, m - 1, d, hh, mm, 0);
-        simBaseRealTime = Date.now(); 
-        resetAudioAndState();
-        preloadTodayAudioFiles();
-      }
-      const container = document.getElementById('time-table-rows');
-      if (container) container.scrollTop = 0;
-
-      updateDisplay(true);
-    }
-
-    function resetToToday() {
-      if (isStudentMode) return;
-      simulatedDateObj = null; simBaseRealTime = null;
-      const input = document.getElementById('sim-date');
-      input.type = 'text'; input.value = "";
-      document.getElementById('sim-time').value = "";
-      resetAudioAndState();
-      const container = document.getElementById('time-table-rows');
-      if (container) container.scrollTop = 0;
-
-      wakeFromSleep();
-      updateDisplay(true);
-    }
-
     function getWorkingDate() {
-      if (!isStudentMode && simulatedDateObj && simBaseRealTime) {
-        return new Date(simulatedDateObj.getTime() + (Date.now() - simBaseRealTime));
-      }
       return new Date();
     }
 
@@ -3912,7 +2510,6 @@
         updateOnlineStatus();
         return;
       }
-      if (GAS_WEB_APP_URL.includes('ここに')) return;
       const existing = document.getElementById('jsonp-timetable-script');
       if (existing) existing.remove();
 
@@ -3953,19 +2550,6 @@
       return cleanName;
     }
 
-    function prioritizeCloudCandidates(candidates) {
-      if (!cachedTimetableData || !cachedTimetableData.mediaFiles) return candidates;
-      const mf = cachedTimetableData.mediaFiles;
-      const cloudKeys = Object.keys(mf).filter(k => k !== '_error');
-      if (cloudKeys.length === 0) return candidates;
-
-      const matched = candidates.filter(c => findCloudMediaEntry(c) !== null);
-      if (matched.length > 0) {
-        return matched;
-      }
-      return candidates;
-    }
-
     function updateSchoolLogoFromCloud() {
       const logoImg = document.querySelector('.school-logo-img');
       if (!logoImg) return;
@@ -3982,7 +2566,6 @@
       try { localStorage.setItem('timetable_cached_data_v9', JSON.stringify(res)); } catch (e) {}
       updateSchoolLogoFromCloud();
       updateDisplay(true);
-      preloadTodayAudioFiles();
     }
 
     function updateOnlineStatus() {
@@ -4009,15 +2592,7 @@
       const gData = buildGradeLessonsData(gradeNum, scheduleType, timetableDay, hasEvent, eventTitle);
       if (!gData || !gData.schedule || !gData.notices) return "";
 
-      if (isAfterSchoolOrHoliday) {
-        for (let p of gData.schedule) {
-          const normP = normalize(p.period);
-          if (gData.notices[normP]) return gData.notices[normP];
-        }
-        return "";
-      }
-
-      if (currentTotalMin < 8 * 60 + 30) {
+      if (isAfterSchoolOrHoliday || currentTotalMin < 8 * 60 + 30) {
         for (let p of gData.schedule) {
           const normP = normalize(p.period);
           if (gData.notices[normP]) return gData.notices[normP];
@@ -4045,7 +2620,6 @@
           break;
         }
       }
-
       return "";
     }
 
@@ -4056,11 +2630,8 @@
 
       gradeNotices.forEach(item => {
         const t = String(item.text || "").trim();
-        if (t) {
-          parts.push(item.label ? `${item.label}${t}` : t);
-        }
+        if (t) parts.push(item.label ? `${item.label}${t}` : t);
       });
-
       return parts.join(" ◆ ");
     }
 
@@ -4109,9 +2680,7 @@
       if (currentMarqueeText === raw && !isMarqueeStaticMode) {
         function resumeStep() {
           marqueePos -= 2.2;
-          if (marqueePos < -textElem.scrollWidth) {
-            marqueePos = boxElem.clientWidth;
-          }
+          if (marqueePos < -textElem.scrollWidth) marqueePos = boxElem.clientWidth;
           textElem.style.transform = `translateX(${marqueePos}px)`;
           marqueeAnimFrame = requestAnimationFrame(resumeStep);
         }
@@ -4125,9 +2694,7 @@
 
       function step() {
         marqueePos -= 2.2;
-        if (marqueePos < -textElem.scrollWidth) {
-          marqueePos = boxElem.clientWidth;
-        }
+        if (marqueePos < -textElem.scrollWidth) marqueePos = boxElem.clientWidth;
         textElem.style.transform = `translateX(${marqueePos}px)`;
         marqueeAnimFrame = requestAnimationFrame(step);
       }
@@ -4168,7 +2735,6 @@
       if (normA.includes("学活") || normA.includes("学級活動") || normA.includes("道徳") || normA.includes("総合") || normA.includes("ST") || normA.includes("ｓｔ")) {
         return 'class';
       }
-
       return 'normal';
     }
 
@@ -4201,11 +2767,8 @@
       const endMin = (isNaN(eh) ? 7 : eh) * 60 + (isNaN(em) ? 0 : em);
 
       let isNightWindow = false;
-      if (startMin > endMin) {
-        isNightWindow = (currentMin >= startMin || currentMin < endMin);
-      } else {
-        isNightWindow = (currentMin >= startMin && currentMin < endMin);
-      }
+      if (startMin > endMin) isNightWindow = (currentMin >= startMin || currentMin < endMin);
+      else isNightWindow = (currentMin >= startMin && currentMin < endMin);
 
       const isAwake = (Date.now() - lastUserActionTime) < WAKE_DURATION_MS;
       const shouldSleep = isNightWindow && !hasActiveLessons;
@@ -4234,9 +2797,7 @@
     function extractDriveFileId(rawOrResolved) {
       if (!rawOrResolved) return null;
       const str = String(rawOrResolved).trim();
-      if (str.startsWith('drive_id:')) {
-        return str.slice('drive_id:'.length).trim();
-      }
+      if (str.startsWith('drive_id:')) return str.slice('drive_id:'.length).trim();
       const m1 = str.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (m1 && m1[1]) return m1[1];
       const m2 = str.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
@@ -4271,43 +2832,13 @@
     }
 
     function startVideoPlayback(videoItem) {
-      unlockAudioManual();
       wakeFromSleep();
-      stopAllAudio();
-
       currentActiveVideo = videoItem;
       const rawSrc = String(videoItem.src || "").trim();
       const ytId = extractYouTubeId(rawSrc);
 
       if (!ytId && isAudioMedia(rawSrc)) {
-        resolveAudioPlaybackUrl(rawSrc)
-          .then(resolvedSrc => {
-            if (currentActiveVideo !== videoItem) return;
-            let audioSrc = resolvedSrc;
-            if (!audioSrc.startsWith('http') && !audioSrc.startsWith('data:') && !audioSrc.startsWith('/') && !audioSrc.startsWith('./')) {
-              audioSrc = './' + audioSrc;
-            }
-            deliveryAudioPlayer = new Audio(audioSrc);
-            deliveryAudioPlayer.muted = !isSoundEnabled;
-            deliveryAudioPlayer.onended = () => {
-              logDeliveryEvent(`再生完了: ${rawSrc}`);
-              stopVideoPlayback();
-            };
-            deliveryAudioPlayer.onerror = (err) => {
-              console.error("[Audio] 音声配信ファイル再生エラー:", err);
-              logDeliveryEvent(`再生失敗(読込エラー): ${rawSrc}`);
-              stopVideoPlayback();
-            };
-            return registerAndPlayAudio(deliveryAudioPlayer)
-              .then(() => {
-                logDeliveryEvent(`再生開始: ${rawSrc} (${videoItem.time || ""})`);
-              });
-          })
-          .catch(err => {
-            console.warn("[Audio] オンデマンド取得または再生エラー:", err);
-            logDeliveryEvent(`再生失敗: ${rawSrc}`);
-            stopVideoPlayback();
-          });
+        stopVideoPlayback();
         return;
       }
 
@@ -4318,45 +2849,31 @@
       if (!overlay || !videoEl || !ytWrap) return;
 
       overlay.style.display = 'flex';
-
       const resolvedForVideo = resolveMediaUrl(rawSrc);
       const driveId = !ytId ? (extractDriveFileId(resolvedForVideo) || extractDriveFileId(rawSrc)) : null;
 
       if (ytId) {
         if (typeof YT === 'undefined' || !YT.Player) {
-          console.warn("[YouTube] YouTube APIが未ロードのため再生をスキップしました。");
-          logDeliveryEvent(`YouTube未ロード: ${rawSrc}`);
           stopVideoPlayback();
           return;
         }
-
         videoEl.pause();
         videoEl.style.display = 'none';
         if (driveFrame) { driveFrame.src = 'about:blank'; driveFrame.style.display = 'none'; }
         ytWrap.style.display = 'flex';
-        logDeliveryEvent(`YouTube再生開始: ${ytId}`);
 
         if (!ytPlayer) {
           ytPlayer = new YT.Player('youtube-player', {
-            height: '100%',
-            width: '100%',
-            videoId: ytId,
-            playerVars: {
-              'autoplay': 1, 'controls': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1, 'fs': 0
-            },
+            height: '100%', width: '100%', videoId: ytId,
+            playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1, 'fs': 0 },
             events: {
-              'onReady': (evt) => {
-                if (isSoundEnabled) evt.target.unMute(); else evt.target.mute();
-                evt.target.playVideo();
-              },
-              'onStateChange': (evt) => {
-                if (evt.data === YT.PlayerState.ENDED) stopVideoPlayback();
-              }
+              'onReady': (evt) => { evt.target.mute(); evt.target.playVideo(); },
+              'onStateChange': (evt) => { if (evt.data === YT.PlayerState.ENDED) stopVideoPlayback(); }
             }
           });
         } else {
           ytPlayer.loadVideoById(ytId);
-          if (isSoundEnabled) ytPlayer.unMute(); else ytPlayer.mute();
+          ytPlayer.mute();
           ytPlayer.playVideo();
         }
       } else if (driveId && driveFrame) {
@@ -4366,84 +2883,36 @@
         if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
           try { ytPlayer.stopVideo(); } catch (e) {}
         }
-
         driveFrame.style.display = 'block';
         driveFrame.src = `https://drive.google.com/file/d/${driveId}/preview?autoplay=1`;
-        logDeliveryEvent(`Googleドライブ動画再生開始: ${rawSrc} (${driveId})`);
       } else {
         ytWrap.style.display = 'none';
         if (driveFrame) { driveFrame.src = 'about:blank'; driveFrame.style.display = 'none'; }
         if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
           try { ytPlayer.stopVideo(); } catch (e) {}
         }
-
         let videoSrc = resolvedForVideo;
         if (videoSrc === rawSrc) {
-          if (!videoSrc.toLowerCase().endsWith('.mp4') && !videoSrc.includes('.')) {
-            videoSrc += '.mp4';
-          }
-          if (!videoSrc.startsWith('http') && !videoSrc.startsWith('/') && !videoSrc.startsWith('./')) {
-            videoSrc = './' + videoSrc;
-          }
+          if (!videoSrc.toLowerCase().endsWith('.mp4') && !videoSrc.includes('.')) videoSrc += '.mp4';
+          if (!videoSrc.startsWith('http') && !videoSrc.startsWith('/') && !videoSrc.startsWith('./')) videoSrc = './' + videoSrc;
         }
-
         videoEl.style.display = 'block';
         videoEl.src = videoSrc;
-        videoEl.muted = !isSoundEnabled;
-        videoEl.onended = () => {
-          logDeliveryEvent(`動画再生完了: ${rawSrc}`);
-          stopVideoPlayback();
-        };
-        videoEl.onerror = () => {
-          console.error("mp4動画エラー");
-          logDeliveryEvent(`動画読込エラー: ${rawSrc}`);
-          stopVideoPlayback();
-        };
-
-        videoEl.play()
-          .then(() => {
-            logDeliveryEvent(`動画再生開始: ${rawSrc}`);
-          })
-          .catch(err => {
-            console.warn("自動再生ブロックによりミュートで再試行:", err);
-            videoEl.muted = true;
-            videoEl.play()
-              .then(() => logDeliveryEvent(`動画ミュート再生開始: ${rawSrc}`))
-              .catch(e => {
-                logDeliveryEvent(`動画再生失敗: ${rawSrc}`);
-                stopVideoPlayback();
-              });
-          });
+        videoEl.muted = true;
+        videoEl.onended = () => stopVideoPlayback();
+        videoEl.onerror = () => stopVideoPlayback();
+        videoEl.play().catch(() => stopVideoPlayback());
       }
     }
 
-    function stopVideoPlayback(manual = false) {
-      if (deliveryAudioPlayer) {
-        try {
-          deliveryAudioPlayer.onerror = null;
-          deliveryAudioPlayer.onended = null;
-          deliveryAudioPlayer.pause();
-          deliveryAudioPlayer.currentTime = 0;
-          deliveryAudioPlayer.src = "";
-          deliveryAudioPlayer.removeAttribute('src');
-          deliveryAudioPlayer.load();
-        } catch (e) {}
-        activeAudioInstances.delete(deliveryAudioPlayer);
-        deliveryAudioPlayer = null;
-      }
-
+    function stopVideoPlayback() {
       const overlay = document.getElementById('video-overlay');
-      if (overlay) {
-        overlay.style.display = 'none';
-      }
+      if (overlay) overlay.style.display = 'none';
 
       const videoEl = document.getElementById('local-video-player');
       if (videoEl) {
-        videoEl.onerror = null;
-        videoEl.onended = null;
-        videoEl.pause();
-        videoEl.removeAttribute('src');
-        videoEl.load();
+        videoEl.onerror = null; videoEl.onended = null;
+        videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load();
         videoEl.style.display = 'none';
       }
 
@@ -4458,19 +2927,7 @@
         driveFrame.src = 'about:blank';
         driveFrame.style.display = 'none';
       }
-
       currentActiveVideo = null;
-    }
-
-    function testPlayVideoPrompt() {
-      if (isStudentMode) return;
-      const src = prompt("テスト再生する動画・音声のURLまたはファイル名を入力してください:\n例:\n・動画: School life.mp4（ドライブ内も自動認識）または YouTube URL\n・音声: gekou.m4a (または gekou.mp3)", "gekou.m4a");
-      if (src) {
-        startVideoPlayback({
-          date: "test", time: "test", targetGrade: "全学年", src: src.trim(), title: "手動テスト",
-          startedAtTotalMin: -1, endTime: "", isAudio: isAudioMedia(src.trim()) && !extractYouTubeId(src.trim())
-        });
-      }
     }
 
     function getRowField(row, ...keys) {
@@ -4502,10 +2959,7 @@
       if (currentActiveVideo) {
         if (currentActiveVideo.endTime) {
           const endMin = parseTimeToMinutes(currentActiveVideo.endTime);
-          if (endMin !== null && currentTotalMin >= endMin) {
-            logDeliveryEvent(`終了時刻到達により停止: ${currentActiveVideo.src}`);
-            stopVideoPlayback();
-          }
+          if (endMin !== null && currentTotalMin >= endMin) stopVideoPlayback();
         }
         if (currentActiveVideo && !currentActiveVideo.isAudio && remainingSchedule && remainingSchedule.length > 0) {
           const startedMin = (typeof currentActiveVideo.startedAtTotalMin === 'number') ? currentActiveVideo.startedAtTotalMin : currentTotalMin;
@@ -4515,10 +2969,7 @@
           });
           if (futurePeriod) {
             const shMin = parseTimeToMinutes(futurePeriod.start);
-            if (shMin !== null && currentTotalMin >= shMin) {
-              logDeliveryEvent(`次コマ開始(${futurePeriod.period})により停止: ${currentActiveVideo.src}`);
-              stopVideoPlayback();
-            }
+            if (shMin !== null && currentTotalMin >= shMin) stopVideoPlayback();
           }
         }
       }
@@ -4555,17 +3006,6 @@
             if (m === curM && d === curD) isDateMatch = true;
           }
         }
-        if (!isDateMatch) {
-          const cleanDateStr = String(rawDate).trim().replace(/-/g, '/');
-          const testStrs = [
-            `${curY}/${curM}/${curD}`,
-            `${curY}/${String(curM).padStart(2,'0')}/${String(curD).padStart(2,'0')}`,
-            `${curM}/${curD}`,
-            `${String(curM).padStart(2,'0')}/${String(curD).padStart(2,'0')}`
-          ];
-          if (testStrs.some(ts => cleanDateStr.includes(ts))) isDateMatch = true;
-        }
-
         if (!isDateMatch) return;
 
         let isTimeMatch = false;
@@ -4575,7 +3015,6 @@
           const tm = parseInt(timeNums[1], 10);
           if (th === curHour && tm === curMin) isTimeMatch = true;
         }
-
         if (!isTimeMatch) return;
 
         const targetGrade = rawGrade || "全学年";
@@ -4588,14 +3027,9 @@
         const isAudio = isAudioMedia(rawSrc) && !extractYouTubeId(rawSrc);
 
         startVideoPlayback({
-          date: rawDate,
-          time: rawTime,
-          endTime: rawEndTime,
-          targetGrade: targetGrade,
-          src: rawSrc,
-          title: getRowField(item, "備考", "タイトル", "title"),
-          startedAtTotalMin: currentTotalMin,
-          isAudio: isAudio
+          date: rawDate, time: rawTime, endTime: rawEndTime,
+          targetGrade: targetGrade, src: rawSrc,
+          startedAtTotalMin: currentTotalMin, isAudio: isAudio
         });
       });
     }
@@ -4765,11 +3199,7 @@
         const subj = String(nested.subject || nested.lesson || nested.class || nested.name || getFlexibleValue(nested, "授業") || getFlexibleValue(nested, "科目") || "").trim();
         const room = String(nested.room || nested.classroom || nested.place || nested.venue || getFlexibleValue(nested, "教室") || getFlexibleValue(nested, "場所") || "").trim();
         const teacher = String(nested.teacher || nested.inCharge || nested.staff || getFlexibleValue(nested, "担当") || getFlexibleValue(nested, "教員") || "").trim();
-        return {
-          subject: subj || '---',
-          room: room || '---',
-          teacher: teacher || '---'
-        };
+        return { subject: subj || '---', room: room || '---', teacher: teacher || '---' };
       }
 
       const subj = String(
@@ -4790,11 +3220,7 @@
         getFlexibleValue(row, upper, "担当") || getFlexibleValue(row, upper, "教員") || ""
       ).trim();
 
-      return {
-        subject: subj || '---',
-        room: room || '---',
-        teacher: teacher || '---'
-      };
+      return { subject: subj || '---', room: room || '---', teacher: teacher || '---' };
     }
 
     function buildGradeLessonsData(gradeNum, scheduleType, timetableDay, hasEvent = false, eventTitle = "") {
@@ -4839,21 +3265,13 @@
           ).toLowerCase();
           return evKey && (evKey === cleanEventTitle || evKey.includes(cleanEventTitle) || cleanEventTitle.includes(evKey));
         });
-        if (namedMatches.length > 0) {
-          matchedEvents = namedMatches;
-        }
+        if (namedMatches.length > 0) matchedEvents = namedMatches;
       }
 
       if (scheduleType === 'event') {
         matchedEvents.forEach((ev, idx) => {
           const p = String(idx + 1);
-          baseSched.push({
-            start: ev.start || "00:00",
-            end: ev.end || "00:00",
-            period: p,
-            isEvent: true,
-            eventData: ev
-          });
+          baseSched.push({ start: ev.start || "00:00", end: ev.end || "00:00", period: p, isEvent: true, eventData: ev });
           lessons[p] = {
             A: { subject: ev.content || '---', room: ev.venue || '---', teacher: ev.inCharge || '---' },
             B: { subject: ev.content || '---', room: ev.venue || '---', teacher: ev.inCharge || '---' },
@@ -4867,7 +3285,6 @@
           const [bh, bm] = b.start.split(':').map(Number);
           return (ah * 60 + am) - (bh * 60 + bm);
         });
-
         return { schedule: baseSched, lessons, notices };
       }
 
@@ -4878,18 +3295,8 @@
           const et = String(row.end || row.endTime || getFlexibleValue(row, "終了") || getFlexibleValue(row, "end") || "").trim();
           if (!p || !st || !et) return;
 
-          baseSched.push({
-            start: st,
-            end: et,
-            period: p,
-            isEvent: false
-          });
-
-          lessons[p] = {
-            A: extractTeamInfo(row, 'A'),
-            B: extractTeamInfo(row, 'B'),
-            C: extractTeamInfo(row, 'C')
-          };
+          baseSched.push({ start: st, end: et, period: p, isEvent: false });
+          lessons[p] = { A: extractTeamInfo(row, 'A'), B: extractTeamInfo(row, 'B'), C: extractTeamInfo(row, 'C') };
           notices[p] = String(row.notice || row.message || row.telop || getNoticeFromRow(row) || "").trim();
         });
       } else {
@@ -4917,11 +3324,7 @@
           if (p === "ST" || p === "ST1" || p === "ST2") { stCount++; p = "ST" + stCount; }
           if (p.includes("7限")) p = "7限";
 
-          lessons[p] = {
-            A: extractTeamInfo(row, 'A'),
-            B: extractTeamInfo(row, 'B'),
-            C: extractTeamInfo(row, 'C')
-          };
+          lessons[p] = { A: extractTeamInfo(row, 'A'), B: extractTeamInfo(row, 'B'), C: extractTeamInfo(row, 'C') };
           notices[p] = String(row.notice || row.message || row.telop || getNoticeFromRow(row) || "").trim();
         });
         }
@@ -4943,20 +3346,13 @@
           const [peh, pem] = p.end.split(':').map(Number);
           const ps = psh * 60 + psm;
           const pe = peh * 60 + pem;
-
           if (ps >= maxEventEndMin) return false;
           return !eventRanges.some(er => Math.max(ps, er.s) < Math.min(pe, er.e));
         });
 
         matchedEvents.forEach((ev, idx) => {
           const p = String(idx + 1);
-          baseSched.push({
-            start: ev.start || "00:00",
-            end: ev.end || "00:00",
-            period: p,
-            isEvent: true,
-            eventData: ev
-          });
+          baseSched.push({ start: ev.start || "00:00", end: ev.end || "00:00", period: p, isEvent: true, eventData: ev });
           lessons[p] = {
             A: { subject: ev.content || '---', room: ev.venue || '---', teacher: ev.inCharge || '---' },
             B: { subject: ev.content || '---', room: ev.venue || '---', teacher: ev.inCharge || '---' },
@@ -5008,9 +3404,7 @@
           let dIdx = 0;
           for (let i = 0; i < timeStr.length; i++) {
             if (timeStr[i] !== ':') {
-              if (digits[dIdx].textContent !== timeStr[i]) {
-                digits[dIdx].textContent = timeStr[i];
-              }
+              if (digits[dIdx].textContent !== timeStr[i]) digits[dIdx].textContent = timeStr[i];
               dIdx++;
             }
           }
@@ -5092,10 +3486,6 @@
                                     currentTotalSec >= (lastPeriodEndSec + DISMISSAL_START_OFFSET_SEC) &&
                                     currentTotalSec < (lastPeriodEndSec + DISMISSAL_END_OFFSET_SEC));
 
-      if (!isDismissalCountdown && playedGekouMusic) {
-        stopDismissalMusic();
-      }
-
       const isDismissalEnded = isAfterSchool && (
         todayConfig.dismissalBroadcast === false 
           ? (currentTotalSec >= (lastPeriodEndSec + DISMISSAL_START_OFFSET_SEC))
@@ -5156,11 +3546,6 @@
         const fullSecStr = convertToFullWidthNumber(secStr);
         const fullTimeChars = [...fullMinStr.split(''), ...fullSecStr.split('')];
 
-        if (!playedGekouMusic && !currentActiveVideo) {
-          playedGekouMusic = true;
-          playDismissalMusic();
-        }
-
         const existingDigitsEl = document.getElementById('dismissal-timer-digits');
         const isTickOnly = (!forceRender && !isMinuteChanged && existingDigitsEl);
 
@@ -5168,9 +3553,7 @@
           const digitSpans = existingDigitsEl.querySelectorAll('.dismissal-digit');
           if (digitSpans.length === fullTimeChars.length) {
             for (let di = 0; di < fullTimeChars.length; di++) {
-              if (digitSpans[di].textContent !== fullTimeChars[di]) {
-                digitSpans[di].textContent = fullTimeChars[di];
-              }
+              if (digitSpans[di].textContent !== fullTimeChars[di]) digitSpans[di].textContent = fullTimeChars[di];
             }
           } else {
             let timerDigitsHtml = fullMinStr.split('').map(ch => `<span class="dismissal-digit">${ch}</span>`).join('');
@@ -5191,12 +3574,8 @@
 
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
-        if (dispDateElem) {
-          dispDateElem.textContent = `最終下校案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日)${autoLabel}${(!isStudentMode && simulatedDateObj) ? " [テスト]" : ""}`;
-        }
-        if (dispSubElem) {
-          dispSubElem.textContent = "Final Dismissal Countdown Announcement";
-        }
+        if (dispDateElem) dispDateElem.textContent = `最終下校案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日)${autoLabel}`;
+        if (dispSubElem) dispSubElem.textContent = "Final Dismissal Countdown Announcement";
 
         let timerDigitsHtml = fullMinStr.split('').map(ch => `<span class="dismissal-digit">${ch}</span>`).join('');
         timerDigitsHtml += `<span class="dismissal-colon">：</span>`;
@@ -5210,9 +3589,7 @@
             const digitSpans = existingDigitsEl.querySelectorAll('.dismissal-digit');
             if (digitSpans.length === fullTimeChars.length) {
               for (let di = 0; di < fullTimeChars.length; di++) {
-                if (digitSpans[di].textContent !== fullTimeChars[di]) {
-                  digitSpans[di].textContent = fullTimeChars[di];
-                }
+                if (digitSpans[di].textContent !== fullTimeChars[di]) digitSpans[di].textContent = fullTimeChars[di];
               }
             } else {
               existingDigitsEl.innerHTML = timerDigitsHtml;
@@ -5239,7 +3616,6 @@
               </div>`;
           }
         }
-
         updateMarquee("⚠️ 最終下校時刻が近づいています。中学生のみなさんは、速やかに下校しましょう。");
 
       } else if (!showAtsumiBoard && (isAfterSchool || isTodayHoliday)) {
@@ -5256,9 +3632,7 @@
         let furikaeLabel = (nextTimetableDay !== nextDayStr) ? ` (${nextTimetableDay}曜時間割)` : "";
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
-        if (dispDateElem) {
-          dispDateElem.textContent = `次回登校日の授業案内【${gradeTitlePrefix}】 (${nextDate.getMonth()+1}月${nextDate.getDate()}日 ${nextDayStr}曜日${furikaeLabel})${nextAutoLabel}${(!isStudentMode && simulatedDateObj) ? " [テスト]" : ""}`;
-        }
+        if (dispDateElem) dispDateElem.textContent = `次回登校日の授業案内【${gradeTitlePrefix}】 (${nextDate.getMonth()+1}月${nextDate.getDate()}日 ${nextDayStr}曜日${furikaeLabel})${nextAutoLabel}`;
         if (dispSubElem) dispSubElem.textContent = `Next School Day Lesson Information (${nextDate.toLocaleString('en-US', { month: 'short' })} ${nextDate.getDate()}, ${nextDayEnStr})`;
 
         const baseNext = buildGradeLessonsData(1, nextScheduleType, nextTimetableDay, nextConfig.hasEvent, nextConfig.eventTitle);
@@ -5322,9 +3696,7 @@
                     </div>`;
                 }).join('')}
               </div>`;
-            if (showPreviewAtsumi) {
-              html += buildAtsumiDepartureHtml(currentTotalSec, now);
-            }
+            if (showPreviewAtsumi) html += buildAtsumiDepartureHtml(currentTotalSec, now);
             container.innerHTML = html;
           }
 
@@ -5386,9 +3758,7 @@
                     <div class="teams-container">${buildTeamsHtml(classData, p.isEvent)}</div>
                   </div>`);
               }
-              if (showPreviewAtsumi) {
-                blocks.push(buildAtsumiDepartureHtml(currentTotalSec, now));
-              }
+              if (showPreviewAtsumi) blocks.push(buildAtsumiDepartureHtml(currentTotalSec, now));
               container.innerHTML = blocks.join('');
             }
           }
@@ -5404,9 +3774,7 @@
         let furikaeLabel = (todayTimetableDay !== dayStr) ? ` (${todayTimetableDay}曜時間割)` : "";
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
-        if (dispDateElem) {
-          dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${(!isStudentMode && simulatedDateObj) ? " [テスト]" : ""}`;
-        }
+        if (dispDateElem) dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}`;
         if (dispSubElem) dispSubElem.textContent = `Jishukan J.H.S. Lesson Information (${now.toLocaleString('en-US', { month: 'short' })} ${now.getDate()}, ${dayEnStr})`;
 
         const totalItems = targetSchedule.length;
@@ -5468,9 +3836,7 @@
                     </div>`;
                 }).join('')}
               </div>`;
-            if (showPreviewAtsumi) {
-              html += buildAtsumiDepartureHtml(currentTotalSec, now);
-            }
+            if (showPreviewAtsumi) html += buildAtsumiDepartureHtml(currentTotalSec, now);
             container.innerHTML = html;
           }
 
@@ -5528,10 +3894,6 @@
                       <div class="warn-title">まもなく</div>
                       <div class="warn-sub-badge">開始</div>
                     </div>`;
-                  if (!playedAlerts[p.period]) {
-                    playedAlerts[p.period] = true;
-                    playAlertChime(p.period);
-                  }
                 }
 
                 blocks.push(`
@@ -5547,9 +3909,7 @@
                     <div class="teams-container">${buildTeamsHtml(classData, p.isEvent)}</div>
                   </div>`);
               }
-              if (showPreviewAtsumi) {
-                blocks.push(buildAtsumiDepartureHtml(currentTotalSec, now));
-              }
+              if (showPreviewAtsumi) blocks.push(buildAtsumiDepartureHtml(currentTotalSec, now));
               container.innerHTML = blocks.join('');
             }
           }
@@ -5568,9 +3928,7 @@
         let furikaeLabel = (todayTimetableDay !== dayStr) ? ` (${todayTimetableDay}曜時間割)` : "";
         const dispDateElem = document.getElementById('display-date');
         const dispSubElem = document.getElementById('display-sub-date');
-        if (dispDateElem) {
-          dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}${(!isStudentMode && simulatedDateObj) ? " [テスト]" : ""}`;
-        }
+        if (dispDateElem) dispDateElem.textContent = `授業案内【${gradeTitlePrefix}】 (${now.getMonth()+1}月${now.getDate()}日 ${dayStr}曜日${furikaeLabel})${autoLabel}`;
         if (dispSubElem) dispSubElem.textContent = `Jishukan J.H.S. Lesson Information (${now.toLocaleString('en-US', { month: 'short' })} ${now.getDate()}, ${dayEnStr})`;
 
         let baseNoticeParts = [];
@@ -5582,7 +3940,6 @@
           if (singleLabelBar) singleLabelBar.style.display = 'none';
           if (container) {
             container.classList.remove('preview-mode');
-
             const gridStyle = showAtsumiBoard ? 'style="height: calc(100% - var(--single-period-height, 263.6px)); flex: none;"' : '';
 
             let allGradesHtml = `
@@ -5600,7 +3957,6 @@
                           const [sh, sm] = p.start.split(':').map(Number);
                           const [eh, em] = p.end.split(':').map(Number);
                           const sMin = sh * 60 + sm; const eMin = eh * 60 + em;
-                          const sSec = sMin * 60;
                           const normP = normalize(p.period);
                           const cData = gData.lessons[normP] || { A:{subject:"---",room:"---",teacher:"---"}, B:{subject:"---",room:"---",teacher:"---"}, C:{subject:"---",room:"---",teacher:"---"} };
 
@@ -5608,33 +3964,12 @@
                           let isRunning = (currentTotalMin >= sMin && currentTotalMin < eMin);
                           let isNext = (!isRunning && idx === 0 && currentTotalMin < sMin);
 
-                          if (p.isEvent) {
-                            if (currentTotalMin === sMin && !playedEventMusics[p.period]) {
-                              playedEventMusics[p.period] = true;
-                              if (p.eventData && p.eventData.music) {
-                                playCustomEventMusic(p.eventData.music);
-                              }
-                            }
-                          }
-
                           if (isRunning) {
                             const remainMin = Math.ceil((eMin * 60 - currentTotalSec) / 60);
                             statusHtml = `<span class="ag-status-pill ag-status-running">進行中 (残り${remainMin}分)</span>`;
-
-                            if (!p.isEvent && normalize(cData.A.subject).includes("自考自成")) {
-                              const elapsedSec = currentTotalSec - (sMin * 60);
-                              if (elapsedSec >= 120 && !playedJikoAlerts[p.period]) {
-                                playedJikoAlerts[p.period] = true;
-                                playJikoMusic();
-                              }
-                            }
                           } else if (isNext) {
                             if (!p.isEvent && currentTotalMin >= sMin - 3) {
                               statusHtml = `<span class="ag-status-pill ag-status-warn">まもなく開始</span>`;
-                              if (!playedAlerts[p.period]) {
-                                playedAlerts[p.period] = true;
-                                playAlertChime(p.period);
-                              }
                             } else {
                               const remainToStart = Math.ceil((sMin * 60 - currentTotalSec) / 60);
                               statusHtml = `<span class="ag-status-pill ag-status-next">開始前 (${remainToStart}分前)</span>`;
@@ -5662,9 +3997,7 @@
                 }).join('')}
               </div>`;
 
-            if (showAtsumiBoard) {
-              allGradesHtml += buildAtsumiDepartureHtml(currentTotalSec, now);
-            }
+            if (showAtsumiBoard) allGradesHtml += buildAtsumiDepartureHtml(currentTotalSec, now);
             container.innerHTML = allGradesHtml;
           }
 
@@ -5686,10 +4019,7 @@
             targetSchedule.forEach(p => {
               const [sh, sm] = p.start.split(':').map(Number);
               const [eh, em] = p.end.split(':').map(Number);
-              if (currentTotalMin >= (sh*60+sm) && currentTotalMin < (eh*60+em)) { 
-                isPeriodActive = true; 
-                delete playedAlerts[p.period]; 
-              }
+              if (currentTotalMin >= (sh*60+sm) && currentTotalMin < (eh*60+em)) isPeriodActive = true;
             });
 
             let nextDetected = false;
@@ -5707,15 +4037,6 @@
               let badgeHtml = "";
               let isCurrentRunning = false;
               let progressPercent = 0;
-
-              if (p.isEvent) {
-                if (currentTotalMin === sMin && !playedEventMusics[p.period]) {
-                  playedEventMusics[p.period] = true;
-                  if (p.eventData && p.eventData.music) {
-                    playCustomEventMusic(p.eventData.music);
-                  }
-                }
-              }
 
               if (currentTotalMin >= sMin && currentTotalMin < eMin) { 
                 isCurrentRunning = true;
@@ -5743,10 +4064,6 @@
                     <div class="warn-title">まもなく</div>
                     <div class="warn-sub-badge">開始</div>
                   </div>`;
-                  if (!playedAlerts[p.period]) { 
-                    playedAlerts[p.period] = true;
-                    playAlertChime(p.period); 
-                  }
                 } else {
                   const remainToStartMin = Math.ceil((sSec - currentTotalSec) / 60);
                   badgeHtml = `
@@ -5763,7 +4080,6 @@
                         </div>
                       </div>
                     </div>`;
-                  delete playedAlerts[p.period];
                 }
                 nextDetected = true;
               } else {
@@ -5776,17 +4092,7 @@
                 (classData.B && classData.B.subject && classData.B.subject !== '---') ||
                 (classData.C && classData.C.subject && classData.C.subject !== '---')
               )) {
-                const finalData = classData;
                 renderedCount++;
-                
-                if (!p.isEvent && isCurrentRunning && normalize(finalData.A.subject).includes("自考自成")) {
-                  const elapsedSec = currentTotalSec - sSec;
-                  if (elapsedSec >= 120 && !playedJikoAlerts[p.period]) {
-                    playedJikoAlerts[p.period] = true;
-                    playJikoMusic();
-                  }
-                }
-
                 const progressBarHtml = isCurrentRunning 
                   ? `<div class="progress-bar-track"><div class="progress-bar-fill" style="width: ${progressPercent}%;"></div></div>` 
                   : '';
@@ -5801,7 +4107,7 @@
                         <div class="time-arrow-end"><span class="time-arrow">▶</span>${formatTimeWithoutLeadingZero(p.end)}</div>
                       </div>
                     </div>
-                    <div class="teams-container">${buildTeamsHtml(finalData, p.isEvent)}</div>
+                    <div class="teams-container">${buildTeamsHtml(classData, p.isEvent)}</div>
                     ${progressBarHtml}
                   </div>`);
               }
