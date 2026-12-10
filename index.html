@@ -4797,6 +4797,14 @@
       };
     }
 
+    function getEventTrackLabel(content) {
+      const c = normalize(content || "");
+      if (c.includes("給食")) return "🍱";
+      if (c.includes("清掃") || c.includes("片づけ") || c.includes("片付け")) return "🧹";
+      if (c === "ST" || c.startsWith("ST") || c.includes("学活")) return "ST";
+      return "行事";
+    }
+
     function buildGradeLessonsData(gradeNum, scheduleType, timetableDay, hasEvent = false, eventTitle = "") {
       let targetSchedule = [];
       let lessons = {};
@@ -4851,6 +4859,7 @@
             start: ev.start || "00:00",
             end: ev.end || "00:00",
             period: p,
+            displayPeriod: getEventTrackLabel(ev.content),
             isEvent: true,
             eventData: ev
           });
@@ -4953,6 +4962,7 @@
             start: ev.start || "00:00",
             end: ev.end || "00:00",
             period: p,
+            displayPeriod: getEventTrackLabel(ev.content),
             isEvent: true,
             eventData: ev
           });
@@ -5308,7 +5318,7 @@
                           return `
                             <div class="ag-card" ${cardStyle}>
                               <div class="ag-top-bar">
-                                <span class="ag-period-badge">${p.period}</span>
+                                <span class="ag-period-badge">${p.displayPeriod || p.period}</span>
                                 <span class="ag-time-text">${formatTimeWithoutLeadingZero(p.start)} ▶ ${formatTimeWithoutLeadingZero(p.end)}</span>
                                 <span class="ag-status-pill ag-status-sched">予定</span>
                               </div>
@@ -5374,7 +5384,7 @@
 
                 blocks.push(`
                   <div class="period-block">
-                    <div class="cell period-cell col-period"><div class="track-box-meitetsu">${p.period}</div></div>
+                    <div class="cell period-cell col-period"><div class="track-box-meitetsu">${p.displayPeriod || p.period}</div></div>
                     <div class="cell status-cell col-status"><div class="badge-scheduled">予定</div></div>
                     <div class="cell time-cell col-time">
                       <div class="time-display-wrap">
@@ -5454,7 +5464,7 @@
                           return `
                             <div class="ag-card" ${cardStyle}>
                               <div class="ag-top-bar">
-                                <span class="ag-period-badge">${p.period}</span>
+                                <span class="ag-period-badge">${p.displayPeriod || p.period}</span>
                                 <span class="ag-time-text">${formatTimeWithoutLeadingZero(p.start)} ▶ ${formatTimeWithoutLeadingZero(p.end)}</span>
                                 <span class="ag-status-pill ag-status-sched">予定</span>
                               </div>
@@ -5535,7 +5545,7 @@
 
                 blocks.push(`
                   <div class="period-block">
-                    <div class="cell period-cell col-period"><div class="track-box-meitetsu">${p.period}</div></div>
+                    <div class="cell period-cell col-period"><div class="track-box-meitetsu">${p.displayPeriod || p.period}</div></div>
                     <div class="cell status-cell col-status">${badgeHtml}</div>
                     <div class="cell time-cell col-time">
                       <div class="time-display-wrap">
@@ -5647,7 +5657,7 @@
                           return `
                             <div class="ag-card" ${cardStyle}>
                               <div class="ag-top-bar">
-                                <span class="ag-period-badge">${p.period}</span>
+                                <span class="ag-period-badge">${p.displayPeriod || p.period}</span>
                                 <span class="ag-time-text">${formatTimeWithoutLeadingZero(p.start)} ▶ ${formatTimeWithoutLeadingZero(p.end)}</span>
                                 ${statusHtml}
                               </div>
@@ -5792,7 +5802,7 @@
 
                 singleBlocks.push(`
                   <div class="period-block">
-                    <div class="cell period-cell col-period"><div class="track-box-meitetsu">${p.period}</div></div>
+                    <div class="cell period-cell col-period"><div class="track-box-meitetsu">${p.displayPeriod || p.period}</div></div>
                     <div class="cell status-cell col-status">${badgeHtml}</div>
                     <div class="cell time-cell col-time">
                       <div class="time-display-wrap">
